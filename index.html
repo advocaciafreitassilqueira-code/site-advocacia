@@ -1,3 +1,4 @@
+<!-- Desenvolvido por Stefania Freitas | Freitas Silqueira Engenharia * Gestão e Consultoria Estrategica -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -24,8 +25,8 @@
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-        body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-preto); color: var(--cor-texto); line-height: 1.8; overflow-x: hidden; }
+        html { scroll-behavior: smooth; overflow-x: hidden; width: 100%; }
+        body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-preto); color: var(--cor-texto); line-height: 1.8; overflow-x: hidden; width: 100%; }
         h1, h2, h3, h4, h5 { font-family: 'Cinzel', serif; color: var(--cor-branco); letter-spacing: 1px; }
 
         /* MENU FIXO NO TOPO */
@@ -39,11 +40,13 @@
         .logo-area { display: flex; align-items: center; gap: 15px; }
         .logo-area img { height: 50px; object-fit: contain; }
         .logo-text h1 { font-size: 15px; letter-spacing: 2px; color: var(--cor-branco); margin-bottom: 2px; }
-        .logo-text span { font-size: 9px; color: var(--cor-dourado); letter-spacing: 3px; text-transform: uppercase; }
+        .logo-text span { font-size: 9px; color: var(--cor-dourado); letter-spacing: 3px; text-transform: uppercase; display: block; }
 
         nav ul { list-style: none; display: flex; gap: 35px; align-items: center; }
         nav ul li a { text-decoration: none; color: var(--cor-texto); font-size: 12px; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: color 0.3s, transform 0.3s; display: inline-block; }
         nav ul li a:hover { color: var(--cor-dourado); transform: scale(1.1); }
+
+        .header-acoes { display: flex; align-items: center; gap: 12px; }
 
         .btn-contato-topo {
             background-color: var(--cor-dourado); border: 1px solid var(--cor-dourado); color: var(--bg-preto);
@@ -52,10 +55,27 @@
         }
         .btn-contato-topo:hover { transform: scale(1.05); background-color: #AA841B; color: #fff; }
 
+        .btn-menu-mobile {
+            display: none;
+            background: transparent;
+            border: 1px solid rgba(197, 160, 89, 0.5);
+            color: var(--cor-dourado);
+            width: 38px;
+            height: 38px;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .btn-menu-mobile:hover { background-color: var(--cor-dourado); color: var(--bg-preto); }
+
         /* HERO SECTION */
         .hero {
-            height: 100vh; background: linear-gradient(rgba(12, 12, 12, 0.75), rgba(12, 12, 12, 0.92)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
-            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 20px;
+            width: 100%; max-width: 100%; min-height: 100vh; min-height: 100svh;
+            background: linear-gradient(rgba(12, 12, 12, 0.72), rgba(12, 12, 12, 0.90)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 110px 20px 60px 20px;
         }
         .hero h2 { font-size: 46px; max-width: 950px; margin-bottom: 25px; line-height: 1.25; font-weight: 600; }
         .hero h2 span { color: var(--cor-dourado); }
@@ -109,7 +129,7 @@
 
         /* LOCALIZAÇÃO HOME */
         .info-localizacao-section { background-color: var(--bg-preto); padding: 100px 60px; border-top: 1px solid #222; text-align: center; }
-        .localizacao-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; max-width: 1300px; margin: 0 auto 60px auto; }
+        .localizacao-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1300px; margin: 0 auto 60px auto; }
         .localizacao-card { background-color: var(--bg-grafite); border: 1px solid #222; padding: 40px 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
         .localizacao-card i { font-size: 28px; color: var(--cor-dourado); margin-bottom: 20px; }
         .localizacao-card h3 { font-size: 18px; margin-bottom: 20px; color: var(--cor-branco); }
@@ -130,7 +150,7 @@
         .filter-btn:hover { border-color: var(--cor-dourado); color: #fff; }
         .filter-btn.active { background-color: var(--cor-dourado); border-color: var(--cor-dourado); color: var(--bg-preto); font-weight: 600; }
 
-        .blog-grid-completo { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 30px; }
+        .blog-grid-completo { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 30px; }
         .blog-card-item { background-color: rgba(20, 20, 20, 0.85); border: 1px solid #222; border-top: 3px solid var(--cor-dourado); border-radius: 4px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; transition: transform 0.3s; }
         .blog-card-item:hover { transform: translateY(-5px); }
         
@@ -174,7 +194,7 @@
         .lista-canais-diretos { margin-bottom: 40px; }
         .canal-item { display: flex; align-items: center; gap: 15px; margin-bottom: 18px; }
         .canal-item .icon-circle { width: 42px; height: 42px; border-radius: 50%; border: 1px solid rgba(197, 160, 89, 0.4); display: flex; align-items: center; justify-content: center; color: var(--cor-dourado); font-size: 16px; flex-shrink: 0; }
-        .canal-item a, .canal-item span { color: var(--cor-branco); font-size: 14px; text-decoration: none; transition: color 0.3s; }
+        .canal-item a, .canal-item span { color: var(--cor-branco); font-size: 14px; text-decoration: none; transition: color 0.3s; word-break: break-word; }
         .canal-item a:hover { color: var(--cor-dourado); }
         .bloco-unidades-locais { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 25px; }
         .bloco-unidades-locais h4 { font-size: 11px; color: var(--cor-dourado); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; }
@@ -250,14 +270,6 @@
         .campo-wpp-fale-conosco h4 { font-size: 20px; margin-bottom: 10px; color: var(--cor-branco); }
         .campo-wpp-fale-conosco p { font-size: 13px; color: #aaa; margin-bottom: 25px; }
 
-        /* 📌 BLOCO DE INFORMAÇÕES DO ESCRITÓRIO NO RODAPÉ */
-        .bloco-info-escritorio-rodape { background-color: var(--bg-grafite); border-top: 1px solid var(--cor-dourado); padding: 50px 60px; margin-top: 70px; }
-        .grid-info-escritorio { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 40px; text-align: center; }
-        .item-info-escritorio i { font-size: 24px; color: var(--cor-dourado); margin-bottom: 12px; }
-        .item-info-escritorio h4 { font-size: 14px; margin-bottom: 8px; color: var(--cor-branco); text-transform: uppercase; letter-spacing: 1.5px; }
-        .item-info-escritorio p, .item-info-escritorio a { font-size: 12px; color: #aaa; text-decoration: none; line-height: 1.8; }
-        .item-info-escritorio a:hover { color: var(--cor-dourado); }
-
         .btn-voltar-site { display: inline-block; margin-bottom: 25px; color: var(--cor-dourado); text-decoration: none; font-size: 12px; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; }
         .btn-voltar-site:hover { text-decoration: underline; }
 
@@ -281,17 +293,115 @@
         .btn-topo-float:hover { background-color: var(--cor-dourado); color: var(--bg-preto); transform: translateY(-3px); }
         .btn-topo-float i { font-size: 16px; }
 
+        /* RESPONSIVIDADE PARA TABLETS E CELULARES */
         @media (max-width: 900px) {
-            header { padding: 12px 20px; }
-            nav { display: none; }
-            section, #secaoBlogCompleta, .blog-container-principal { padding: 70px 20px; }
-            #leitorArtigoCompleto { padding: 25px; }
-            .artigo-titulo-full { font-size: 24px; }
+            header {
+                padding: 12px 16px;
+                flex-wrap: wrap;
+            }
+            .logo-area { gap: 10px; }
+            .logo-area img { height: 38px; }
+            .logo-text h1 { font-size: 13px; letter-spacing: 1.2px; }
+            .logo-text span { font-size: 7.5px; letter-spacing: 1.5px; }
+
+            .btn-contato-topo {
+                padding: 8px 12px;
+                font-size: 10px;
+                letter-spacing: 1px;
+            }
+            .btn-menu-mobile {
+                display: flex;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                order: 3;
+                margin-top: 12px;
+                padding-top: 12px;
+                border-top: 1px solid rgba(197, 160, 89, 0.25);
+            }
+            nav.aberto {
+                display: block;
+            }
+            nav ul {
+                flex-direction: column;
+                gap: 0;
+                align-items: stretch;
+            }
+            nav ul li a {
+                display: block;
+                padding: 12px 6px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+                font-size: 12px;
+                transform: none !important;
+            }
+            nav ul li:last-child a {
+                border-bottom: none;
+            }
+
+            .hero {
+                padding: 115px 20px 60px 20px;
+                background-position: center center;
+                background-size: cover;
+            }
+            .hero h2 { font-size: 28px; line-height: 1.3; margin-bottom: 18px; }
+            .hero p { font-size: 14px; margin-bottom: 30px; }
+            .btn-gold { padding: 14px 22px; font-size: 11px; letter-spacing: 1.5px; width: 100%; max-width: 340px; text-align: center; }
+
+            section, .servicos-section, .escritorio-unificado-section, .info-localizacao-section {
+                padding: 70px 20px;
+            }
+            .section-header { margin-bottom: 40px; }
+            .section-header h2 { font-size: 26px; }
+
+            .grid-atuacao, .grid-servicos, .localizacao-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .escritorio-unificado-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                align-items: center;
+                padding-top: 0;
+            }
+            .foto-dra-deslocada {
+                height: 340px;
+                margin-top: 0;
+            }
+            .escritorio-unificado-texto h2 { font-size: 26px; text-align: center; }
+            .escritorio-unificado-texto p:first-child { text-align: center; }
+
+            #secaoBlogCompleta {
+                background-attachment: scroll;
+                padding-top: 95px;
+            }
+            .blog-container-principal { padding: 0 20px 60px 20px; }
+            #leitorArtigoCompleto { padding: 22px 18px; }
+            .artigo-titulo-full { font-size: 22px; }
             .artigo-banner-container { padding: 10px; }
-            .container-contato-duplo { grid-template-columns: 1fr; gap: 40px; }
-            .bloco-info-escritorio-rodape { padding: 40px 20px; }
+
+            .container-contato-duplo { grid-template-columns: 1fr; gap: 35px; }
+            .contato-info-lado { padding-right: 0; }
+            .contato-info-lado h2 { font-size: 28px; }
+            .card-formulario-claro { padding: 30px 20px; }
+            .form-row-duplo { grid-template-columns: 1fr; gap: 0; }
+
+            .secao-redes-sociais-blog { padding: 35px 20px; margin-top: 50px; }
             .grid-posts-instagram { grid-template-columns: 1fr; max-width: 320px; }
-            .btn-topo-float { left: 15px; bottom: 25px; width: 40px; height: 40px; }
+            .campo-wpp-fale-conosco { padding: 30px 20px; }
+
+            footer { padding: 25px 20px; }
+            .btn-wpp-float { right: 15px; bottom: 20px; height: 50px; min-width: 50px; padding: 0 13px; }
+            .btn-wpp-float i { font-size: 24px; }
+            .btn-topo-float { left: 15px; bottom: 22px; width: 42px; height: 42px; }
+        }
+
+        @media (max-width: 380px) {
+            .logo-text span { display: none; }
+            .logo-text h1 { font-size: 12px; }
+            .btn-contato-topo { padding: 7px 10px; font-size: 9px; }
         }
     </style>
 </head>
@@ -308,7 +418,15 @@
                 </div>
             </div>
         </a>
-        <nav>
+
+        <div class="header-acoes">
+            <a href="https://wa.me/5511915270860?text=Olá,%20estou%20vindo%20do%20site%20Freitas%20Silqueira%20e%20gostaria%20de%20agendar%20um%20atendimento%20jurídico." target="_blank" class="btn-contato-topo"><strong>Fale Conosco</strong></a>
+            <button type="button" class="btn-menu-mobile" id="btnMenuMobile" onclick="toggleMenuMobile()" aria-label="Abrir menu de navegação">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav id="menuPrincipalNav">
             <ul>
                 <li><a href="/" onclick="navegarRota(event, '/', 'inicio')">Início</a></li>
                 <li><a href="/areas" onclick="navegarRota(event, '/areas', 'atuacao')">Áreas</a></li>
@@ -318,14 +436,13 @@
                 <li><a href="/contato" onclick="navegarRota(event, '/contato', 'localizacao')">Contato</a></li>
             </ul>
         </nav>
-        <a href="https://wa.me/5511915270860?text=Olá,%20estou%20vindo%20do%20site%20Freitas%20Silqueira%20e%20gostaria%20de%20agendar%20um%20atendimento%20jurídico." target="_blank" class="btn-contato-topo"><strong>Fale Conosco</strong></a>
     </header>
 
     <!-- TELA INICIAL -->
     <div id="conteudoSitePrincipal">
 
         <!-- HERO SECTION -->
-        <section id="inicio" class="hero" style="max-width: 100%;">
+        <section id="inicio" class="hero">
             <h2>Excelência, Rigor Técnico e Defesa <span>Estratégica</span>.</h2>
             <p>Soluções jurídicas especializadas em múltiplas frentes do Direito, unindo atendimento personalizado, rigor técnico, ética e atuação digital em todo o Brasil.</p>
             <div>
@@ -405,7 +522,7 @@
                     <i class="far fa-clock"></i>
                     <h3>Horário de Atendimento</h3>
                     <p>Segunda a Sexta-feira<br>09:00 às 18:00<br>
-                    <span style="color: var(--cor-dourado); display: block; margin-top: 8px;">Atendimento mediante agendamento prévio.</span>
+                    <span style="color: var(--cor-dourado); display: block; margin-top: 8px;">Atendimento mediante agendamento prévio.</span></p>
                     <p>(Presencial ou Online).</p>
                 </div>
                 <div class="localizacao-card">
@@ -610,6 +727,27 @@
 
     <!-- SCRIPTS DE CONTROLE COM SLUGS LIMPOS -->
     <script>
+        function toggleMenuMobile() {
+            const nav = document.getElementById('menuPrincipalNav');
+            const btn = document.getElementById('btnMenuMobile');
+            if (!nav || !btn) return;
+            nav.classList.toggle('aberto');
+            const icone = btn.querySelector('i');
+            if (icone) {
+                icone.className = nav.classList.contains('aberto') ? 'fas fa-times' : 'fas fa-bars';
+            }
+        }
+
+        function fecharMenuMobile() {
+            const nav = document.getElementById('menuPrincipalNav');
+            const btn = document.getElementById('btnMenuMobile');
+            if (nav && nav.classList.contains('aberto')) {
+                nav.classList.remove('aberto');
+                const icone = btn ? btn.querySelector('i') : null;
+                if (icone) icone.className = 'fas fa-bars';
+            }
+        }
+
         const rotasSEO = {
             '/': {
                 secao: 'inicio',
@@ -664,6 +802,7 @@
 
         function navegarRota(event, rota, destino, adicionarHistorico = true) {
             if (event) event.preventDefault();
+            fecharMenuMobile();
 
             if (adicionarHistorico && window.location.pathname !== rota) {
                 window.history.pushState({ rota, destino }, '', rota);
@@ -862,53 +1001,52 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-    async function carregarPostsBlog(filtroArea) {
-    const container = document.getElementById('gridPostsBlog');
-    if (!container) return;
+        async function carregarPostsBlog(filtroArea) {
+            const container = document.getElementById('gridPostsBlog');
+            if (!container) return;
 
-    try {
-        const resposta = await fetch('dados.json');
-        const dados = await resposta.json();
-        const posts = dados.blog || [];
-        
-        const publicados = posts.filter(p => p.status === 'Publicado');
-        const postsFiltrados = publicados.filter(p => filtroArea === 'Todos' || p.area === filtroArea);
+            try {
+                const resposta = await fetch('dados.json');
+                const dados = await resposta.json();
+                const posts = dados.blog || [];
+                
+                const publicados = posts.filter(p => p.status === 'Publicado');
+                const postsFiltrados = publicados.filter(p => filtroArea === 'Todos' || p.area === filtroArea);
 
-    if (postsFiltrados.length === 0) {
-        container.innerHTML = '<p style="color: #777; text-align: center; grid-column: 1 / -1; padding: 40px;">Nenhum artigo publicado nesta área no momento.</p>';
-        return;
-    }
+                if (postsFiltrados.length === 0) {
+                    container.innerHTML = '<p style="color: #777; text-align: center; grid-column: 1 / -1; padding: 40px;">Nenhum artigo publicado nesta área no momento.</p>';
+                    return;
+                }
 
-    let html = '';
-    postsFiltrados.forEach((p, index) => {
-        const imgHtml = p.imagem ? `<div class="blog-card-img"><img src="${p.imagem}" alt="${p.titulo}"></div>` : '';
-        html += `
-            <div class="blog-card-item" onclick="abrirArtigoCompleto(${index})">
-                ${imgHtml}
-                <div class="blog-card-content">
-                    <div>
-                        <span class="tag-area">${p.area || 'Geral'}</span>
-                        <span class="data">${p.data || ''}</span>
-                        <h3>${p.titulo}</h3>
-                        <p>${p.resumo || ''}</p>
-                    </div>
-                    <span class="btn-saiba-mais-card">Saiba mais / Continue lendo <i class="fas fa-arrow-right"></i></span>
-                </div>
-            </div>
-        `;
-    });
-    container.innerHTML = html;
-    } catch (erro) {
-        container.innerHTML = '<p style="color: #777; text-align: center; grid-column: 1 / -1; padding: 40px;">Nenhum artigo publicado nesta área no momento.</p>';
-    }
-}
+                let html = '';
+                postsFiltrados.forEach((p, index) => {
+                    const imgHtml = p.imagem ? `<div class="blog-card-img"><img src="${p.imagem}" alt="${p.titulo}"></div>` : '';
+                    html += `
+                        <div class="blog-card-item" onclick="abrirArtigoCompleto(${index})">
+                            ${imgHtml}
+                            <div class="blog-card-content">
+                                <div>
+                                    <span class="tag-area">${p.area || 'Geral'}</span>
+                                    <span class="data">${p.data || ''}</span>
+                                    <h3>${p.titulo}</h3>
+                                    <p>${p.resumo || ''}</p>
+                                </div>
+                                <span class="btn-saiba-mais-card">Saiba mais / Continue lendo <i class="fas fa-arrow-right"></i></span>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            } catch (erro) {
+                container.innerHTML = '<p style="color: #777; text-align: center; grid-column: 1 / -1; padding: 40px;">Nenhum artigo publicado nesta área no momento.</p>';
+            }
+        }
 
-    async function carregarPostsInstagram() {
+        async function carregarPostsInstagram() {
             const containerInsta = document.getElementById('gridPostsInstagram');
             if (!containerInsta) return;
 
             try {
-                // Tenta buscar do dados.json unificado ou do localStorage com fallback seguro
                 let instaPosts = [];
                 try {
                     const resposta = await fetch('dados.json?v=' + new Date().getTime());

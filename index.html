@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Desenvolvido por Stefania Freitas | Freitas Silqueira Engenharia * Gestão e Consultoria Estrategica -->
+<!-- Desenvolvido por Stefania Freitas | Freitas Silqueira Advocacia e Consultoria Jurídica -->
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
@@ -30,7 +30,7 @@
         body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-preto); color: var(--cor-texto); line-height: 1.8; overflow-x: hidden; width: 100%; }
         h1, h2, h3, h4, h5 { font-family: 'Cinzel', serif; color: var(--cor-branco); letter-spacing: 1px; }
 
-        /* MENU FIXO NO TOPO */
+        /* MENU FIXO NO TOPO (DESKTOP ORIGINAL) */
         header {
             position: fixed; top: 0; left: 0; width: 100%; background-color: rgba(12, 12, 12, 0.95);
             border-bottom: 1px solid rgba(197, 160, 89, 0.25); display: flex; justify-content: space-between;
@@ -324,7 +324,7 @@
             .logo-text h1 { font-size: 13px; letter-spacing: 1.2px; }
             .logo-text span { font-size: 7.5px; letter-spacing: 1.5px; }
 
-            /* No celular, oculta o botão Fale Conosco do topo e mostra apenas o hambúrguer */
+            /* No celular: oculta o botão Fale Conosco do topo e mostra apenas o hambúrguer */
             .btn-contato-topo {
                 display: none;
             }
@@ -458,12 +458,6 @@
             </div>
         </a>
 
-        <a href="https://wa.me/5511915270860?text=Olá,%20estou%20vindo%20do%20site%20Freitas%20Silqueira%20e%20gostaria%20de%20agendar%20um%20atendimento%20jurídico." target="_blank" class="btn-contato-topo"><strong>Fale Conosco</strong></a>
-
-        <button type="button" class="btn-menu-mobile" id="btnMenuMobile" onclick="toggleMenuMobile()" aria-label="Abrir menu de navegação">
-            <i class="fas fa-bars"></i>
-        </button>
-
         <nav id="menuPrincipalNav">
             <ul>
                 <li><a href="/" onclick="navegarRota(event, '/', 'inicio')">Início</a></li>
@@ -474,6 +468,12 @@
                 <li><a href="/contato" onclick="navegarRota(event, '/contato', 'localizacao')">Contato</a></li>
             </ul>
         </nav>
+
+        <a href="https://wa.me/5511915270860?text=Olá,%20estou%20vindo%20do%20site%20Freitas%20Silqueira%20e%20gostaria%20de%20agendar%20um%20atendimento%20jurídico." target="_blank" class="btn-contato-topo"><strong>Fale Conosco</strong></a>
+
+        <button type="button" class="btn-menu-mobile" id="btnMenuMobile" onclick="toggleMenuMobile()" aria-label="Abrir menu de navegação">
+            <i class="fas fa-bars"></i>
+        </button>
     </header>
 
     <!-- TELA INICIAL -->

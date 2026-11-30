@@ -1,9 +1,11 @@
 <!-- Desenvolvido por Stefania Freitas | Freitas Silqueira Engenharia * Gestão e Consultoria Estrategica -->
 <!DOCTYPE html>
+<!-- Desenvolvido por Stefania Freitas | Freitas Silqueira Advocacia e Consultoria Jurídica -->
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Stefania Freitas — Freitas Silqueira Advocacia">
     <title>Freitas Silqueira | Advocacia e Consultoria Jurídica</title>
     <meta name="description" content="Soluções jurídicas especializadas em múltiplas frentes do Direito, unindo atendimento personalizado, rigor técnico, ética e atuação digital em todo o Brasil.">
     <link rel="canonical" href="https://freitassilqueira.com.br/">
@@ -46,8 +48,6 @@
         nav ul li a { text-decoration: none; color: var(--cor-texto); font-size: 12px; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: color 0.3s, transform 0.3s; display: inline-block; }
         nav ul li a:hover { color: var(--cor-dourado); transform: scale(1.1); }
 
-        .header-acoes { display: flex; align-items: center; gap: 12px; }
-
         .btn-contato-topo {
             background-color: var(--cor-dourado); border: 1px solid var(--cor-dourado); color: var(--bg-preto);
             padding: 10px 25px; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; cursor: pointer;
@@ -60,8 +60,8 @@
             background: transparent;
             border: 1px solid rgba(197, 160, 89, 0.5);
             color: var(--cor-dourado);
-            width: 38px;
-            height: 38px;
+            width: 40px;
+            height: 40px;
             align-items: center;
             justify-content: center;
             font-size: 18px;
@@ -144,6 +144,27 @@
         /* 🗂️ SEÇÃO DO BLOG COMPLETA */
         #secaoBlogCompleta { display: none; min-height: 100vh; background: linear-gradient(rgba(12, 12, 12, 0.88), rgba(12, 12, 12, 0.96)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover; background-attachment: fixed; padding-top: 150px; }
         .blog-container-principal { max-width: 1300px; margin: 0 auto; padding: 0 60px 80px 60px; }
+
+        .btn-areas-mobile {
+            display: none;
+            width: 100%;
+            background-color: rgba(20, 20, 20, 0.9);
+            border: 1px solid var(--cor-dourado);
+            color: var(--cor-branco);
+            padding: 13px 18px;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        .btn-areas-mobile i { color: var(--cor-dourado); }
+
         .blog-filter-bar { display: flex; gap: 12px; padding: 20px; margin-bottom: 40px; overflow-x: auto; white-space: nowrap; align-items: center; border-bottom: 1px solid var(--cor-borda); border-top: 1px solid var(--cor-borda); background-color: rgba(20, 20, 20, 0.6); backdrop-filter: blur(5px); }
         .filter-title { font-size: 11px; color: var(--cor-dourado); text-transform: uppercase; letter-spacing: 2px; font-weight: 700; margin-right: 10px; }
         .filter-btn { background-color: transparent; border: 1px solid #444; color: #ccc; padding: 8px 20px; border-radius: 20px; font-size: 12px; cursor: pointer; font-family: 'Montserrat', sans-serif; transition: all 0.3s; }
@@ -293,10 +314,10 @@
         .btn-topo-float:hover { background-color: var(--cor-dourado); color: var(--bg-preto); transform: translateY(-3px); }
         .btn-topo-float i { font-size: 16px; }
 
-        /* RESPONSIVIDADE PARA TABLETS E CELULARES */
-        @media (max-width: 900px) {
+        /* APARELHOS MÓVEIS (CELULARES) */
+        @media (max-width: 768px) {
             header {
-                padding: 12px 16px;
+                padding: 12px 18px;
                 flex-wrap: wrap;
             }
             .logo-area { gap: 10px; }
@@ -304,10 +325,9 @@
             .logo-text h1 { font-size: 13px; letter-spacing: 1.2px; }
             .logo-text span { font-size: 7.5px; letter-spacing: 1.5px; }
 
+            /* No celular, oculta o botão Fale Conosco do topo e mostra apenas o hambúrguer */
             .btn-contato-topo {
-                padding: 8px 12px;
-                font-size: 10px;
-                letter-spacing: 1px;
+                display: none;
             }
             .btn-menu-mobile {
                 display: flex;
@@ -318,7 +338,7 @@
                 width: 100%;
                 order: 3;
                 margin-top: 12px;
-                padding-top: 12px;
+                padding-top: 10px;
                 border-top: 1px solid rgba(197, 160, 89, 0.25);
             }
             nav.aberto {
@@ -331,7 +351,7 @@
             }
             nav ul li a {
                 display: block;
-                padding: 12px 6px;
+                padding: 12px 4px;
                 border-bottom: 1px solid rgba(255, 255, 255, 0.06);
                 font-size: 12px;
                 transform: none !important;
@@ -341,7 +361,7 @@
             }
 
             .hero {
-                padding: 115px 20px 60px 20px;
+                padding: 105px 20px 60px 20px;
                 background-position: center center;
                 background-size: cover;
             }
@@ -375,9 +395,35 @@
 
             #secaoBlogCompleta {
                 background-attachment: scroll;
-                padding-top: 95px;
+                padding-top: 90px;
             }
             .blog-container-principal { padding: 0 20px 60px 20px; }
+
+            /* Botão de Áreas no Blog no celular */
+            .btn-areas-mobile {
+                display: flex;
+            }
+            .blog-filter-bar {
+                display: none;
+                flex-wrap: wrap;
+                white-space: normal;
+                overflow-x: visible;
+                gap: 8px;
+                padding: 14px;
+                margin-bottom: 25px;
+                border-radius: 4px;
+            }
+            .blog-filter-bar.aberto-mobile {
+                display: flex;
+            }
+            .filter-title {
+                display: none;
+            }
+            .filter-btn {
+                padding: 7px 14px;
+                font-size: 11px;
+            }
+
             #leitorArtigoCompleto { padding: 22px 18px; }
             .artigo-titulo-full { font-size: 22px; }
             .artigo-banner-container { padding: 10px; }
@@ -397,12 +443,6 @@
             .btn-wpp-float i { font-size: 24px; }
             .btn-topo-float { left: 15px; bottom: 22px; width: 42px; height: 42px; }
         }
-
-        @media (max-width: 380px) {
-            .logo-text span { display: none; }
-            .logo-text h1 { font-size: 12px; }
-            .btn-contato-topo { padding: 7px 10px; font-size: 9px; }
-        }
     </style>
 </head>
 <body>
@@ -419,12 +459,11 @@
             </div>
         </a>
 
-        <div class="header-acoes">
-            <a href="https://wa.me/5511915270860?text=Olá,%20estou%20vindo%20do%20site%20Freitas%20Silqueira%20e%20gostaria%20de%20agendar%20um%20atendimento%20jurídico." target="_blank" class="btn-contato-topo"><strong>Fale Conosco</strong></a>
-            <button type="button" class="btn-menu-mobile" id="btnMenuMobile" onclick="toggleMenuMobile()" aria-label="Abrir menu de navegação">
-                <i class="fas fa-bars"></i>
-            </button>
-        </div>
+        <a href="https://wa.me/5511915270860?text=Olá,%20estou%20vindo%20do%20site%20Freitas%20Silqueira%20e%20gostaria%20de%20agendar%20um%20atendimento%20jurídico." target="_blank" class="btn-contato-topo"><strong>Fale Conosco</strong></a>
+
+        <button type="button" class="btn-menu-mobile" id="btnMenuMobile" onclick="toggleMenuMobile()" aria-label="Abrir menu de navegação">
+            <i class="fas fa-bars"></i>
+        </button>
 
         <nav id="menuPrincipalNav">
             <ul>
@@ -551,7 +590,12 @@
                     <h2>Blog Jurídico</h2>
                 </div>
 
-                <div class="blog-filter-bar">
+                <button type="button" class="btn-areas-mobile" id="btnAreasMobile" onclick="toggleAreasMobile()">
+                    <span id="textoBotaoAreasMobile"><i class="fas fa-filter"></i> &nbsp; Áreas: Todos</span>
+                    <i class="fas fa-chevron-down" id="iconeBotaoAreasMobile"></i>
+                </button>
+
+                <div class="blog-filter-bar" id="barraFiltrosBlog">
                     <span class="filter-title">Áreas:</span>
                     <button class="filter-btn active" onclick="filtrarBlog('Todos', this)">Todos</button>
                     <button class="filter-btn" onclick="filtrarBlog('Cível', this)">Cível</button>
@@ -712,6 +756,7 @@
     <!-- 📌 RODAPÉ FINAL -->
     <footer>
         <p>&copy; Freitas Silqueira Advocacia e Consultoria Jurídica. Todos os direitos reservados.</p>
+        <p style="margin-top: 6px; font-size: 10px; color: #555;">Desenvolvido por Stefania Freitas</p>
     </footer>
 
     <!-- BOTÃO FLUTUANTE WHATSAPP (DIREITA) -->
@@ -745,6 +790,29 @@
                 nav.classList.remove('aberto');
                 const icone = btn ? btn.querySelector('i') : null;
                 if (icone) icone.className = 'fas fa-bars';
+            }
+        }
+
+        function toggleAreasMobile() {
+            const barra = document.getElementById('barraFiltrosBlog');
+            const icone = document.getElementById('iconeBotaoAreasMobile');
+            if (!barra) return;
+            barra.classList.toggle('aberto-mobile');
+            if (icone) {
+                icone.className = barra.classList.contains('aberto-mobile') ? 'fas fa-chevron-up' : 'fas fa-chevron-down';
+            }
+        }
+
+        function atualizarLabelBotaoAreasMobile(categoria) {
+            const textoEl = document.getElementById('textoBotaoAreasMobile');
+            const barra = document.getElementById('barraFiltrosBlog');
+            const icone = document.getElementById('iconeBotaoAreasMobile');
+            if (textoEl) {
+                textoEl.innerHTML = `<i class="fas fa-filter"></i> &nbsp; Áreas: ${categoria}`;
+            }
+            if (barra && window.innerWidth <= 768) {
+                barra.classList.remove('aberto-mobile');
+                if (icone) icone.className = 'fas fa-chevron-down';
             }
         }
 
@@ -881,6 +949,7 @@
             document.getElementById('secaoBlogCompleta').style.display = 'block';
             fecharLeitorArtigo();
             window.scrollTo(0, 0);
+            atualizarLabelBotaoAreasMobile('Todos');
             carregarPostsBlog('Todos');
             carregarPostsInstagram();
         }
@@ -968,7 +1037,8 @@
 
         function filtrarBlog(categoria, elementoBotao) {
             document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
-            elementoBotao.classList.add('active');
+            if (elementoBotao) elementoBotao.classList.add('active');
+            atualizarLabelBotaoAreasMobile(categoria);
             carregarPostsBlog(categoria);
         }
 

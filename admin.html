@@ -1,337 +1,2738 @@
 <!DOCTYPE html>
+<!-- Desenvolvido por Stefania Freitas | Freitas Silqueira Advocacia e Consultoria Jurídica -->
+<!-- site criado por @Stefania freitas -->
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel Administrativo | Freitas Silqueira Advocacia</title>
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <!-- FontAwesome para Ícones -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="author" content="Stefania Freitas — Freitas Silqueira Advocacia">
+    <title>Painel de Controle Administrativo do Blog · Freitas Silqueira</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-preto: #0c0c0c;
+            --bg-preto: #0b0d14;
+            --bg-marinho: #0f172a;
             --bg-grafite: #141414;
             --bg-grafite-claro: #1c1c1c;
             --cor-dourado: #C5A059;
-            --cor-dourado-hover: #d4af6a;
-            --cor-texto: #cccccc;
+            --cor-dourado-hover: #d8b56e;
+            --cor-texto: #d1d5db;
             --cor-branco: #ffffff;
-            --cor-borda: #2a2a2a;
+            --cor-borda: #2a2f3d;
             --cor-sucesso: #27ae60;
             --cor-erro: #e74c3c;
+            --cor-aviso: #f39c12;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-preto); color: var(--cor-texto); line-height: 1.6; }
-        h1, h2, h3, h4 { font-family: 'Cinzel', serif; color: var(--cor-branco); }
+        html { scroll-behavior: smooth; overflow-x: hidden; width: 100%; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-preto);
+            color: var(--cor-texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+            width: 100%;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--cor-branco);
+            letter-spacing: 0.4px;
+        }
 
         /* TELA DE LOGIN */
         #loginScreen {
-            display: flex; justify-content: center; align-items: center; height: 100vh;
-            background: linear-gradient(rgba(12, 12, 12, 0.85), rgba(12, 12, 12, 0.95)), url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            background: linear-gradient(rgba(11, 13, 20, 0.88), rgba(11, 13, 20, 0.96)),
+                        none no-repeat center center/cover;
         }
         .login-card {
-            background-color: var(--bg-grafite); border: 1px solid var(--cor-dourado); padding: 40px;
-            width: 100%; max-width: 400px; border-radius: 4px; box-shadow: 0 15px 35px rgba(0,0,0,0.8); text-align: center;
+            background-color: var(--bg-grafite);
+            border: 1px solid var(--cor-dourado);
+            padding: 36px 30px;
+            width: 100%;
+            max-width: 450px;
+            border-radius: 6px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
+            text-align: center;
         }
-        .login-card h2 { margin-bottom: 25px; font-size: 22px; color: var(--cor-branco); }
-        .form-group { margin-bottom: 20px; text-align: left; }
-        .form-group label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--cor-dourado); margin-bottom: 8px; }
+        .login-brand {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .login-card h2 { font-size: 21px; margin-bottom: 6px; }
+        .login-sub {
+            font-size: 11px;
+            color: var(--cor-dourado);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+        }
+        .form-group { margin-bottom: 16px; text-align: left; }
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--cor-dourado);
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
         .form-group input, .form-group select, .form-group textarea {
-            width: 100%; background-color: var(--bg-preto); border: 1px solid var(--cor-borda); padding: 12px;
-            color: var(--cor-branco); font-family: 'Montserrat', sans-serif; font-size: 13px; border-radius: 2px; outline: none;
+            width: 100%;
+            background-color: var(--bg-preto);
+            border: 1px solid var(--cor-borda);
+            padding: 11px 13px;
+            color: var(--cor-branco);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 13px;
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.25s;
         }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--cor-dourado); }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--cor-dourado);
+        }
+
         .btn-admin {
-            width: 100%; background-color: var(--cor-dourado); color: var(--bg-preto); border: none;
-            padding: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; cursor: pointer; transition: background 0.3s;
+            background-color: var(--cor-dourado);
+            color: var(--bg-preto);
+            border: none;
+            padding: 10px 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.25s;
+            border-radius: 4px;
+            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
         }
         .btn-admin:hover { background-color: var(--cor-dourado-hover); }
+        .btn-admin-full { width: 100%; }
 
-        /* PAINEL PRINCIPAL */
-        #adminPanel { display: none; min-height: 100vh; padding: 40px; max-width: 1200px; margin: 0 auto; }
-        .admin-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--cor-borda); padding-bottom: 20px; margin-bottom: 30px; }
-        .admin-header h1 { font-size: 24px; color: var(--cor-dourado); }
-        .btn-sair { background: transparent; border: 1px solid var(--cor-erro); color: var(--cor-erro); padding: 8px 16px; cursor: pointer; font-size: 12px; text-transform: uppercase; transition: all 0.3s; }
+        .btn-secundario {
+            background-color: transparent;
+            border: 1px solid var(--cor-dourado);
+            color: var(--cor-dourado);
+            padding: 10px 15px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.25s;
+            border-radius: 4px;
+            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+        .btn-secundario:hover { background-color: var(--cor-dourado); color: var(--bg-preto); }
+
+        .demo-box {
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid var(--cor-borda);
+            text-align: left;
+            font-size: 11px;
+            color: #9ca3af;
+        }
+        .demo-box strong { color: var(--cor-dourado); }
+        .demo-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .chip-perfil {
+            background: var(--bg-preto);
+            border: 1px solid #374151;
+            color: #d1d5db;
+            padding: 4px 8px;
+            border-radius: 3px;
+            font-size: 10px;
+            cursor: pointer;
+        }
+        .chip-perfil:hover { border-color: var(--cor-dourado); color: var(--cor-dourado); }
+
+        /* CABEÇALHO FIXO SUPERIOR */
+        #adminPanel { display: none; min-height: 100vh; padding-top: 76px; padding-bottom: 84px; }
+
+        .topbar-fixo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 70px;
+            background-color: rgba(11, 13, 20, 0.97);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+            backdrop-filter: blur(8px);
+            z-index: 1200;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 22px;
+            gap: 14px;
+        }
+
+        .topbar-esquerda {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+        .btn-menu-mobile {
+            display: none;
+            background: var(--bg-grafite-claro);
+            border: 1px solid var(--cor-dourado);
+            color: var(--cor-dourado);
+            padding: 7px 10px;
+            border-radius: 4px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .logo-svg-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 6px;
+            background: linear-gradient(145deg, #121c33, #0b101d);
+            border: 1px solid var(--cor-dourado);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .titulo-topo-painel {
+            font-family: 'Cinzel', serif;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--cor-dourado);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .topbar-direita {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+        .sessao-topo-texto {
+            font-size: 12px;
+            color: var(--cor-branco);
+            white-space: nowrap;
+        }
+        .sessao-topo-texto span.perfil-sep { color: var(--cor-dourado); margin: 0 6px; }
+        .sessao-topo-texto span.perfil-nome { color: var(--cor-dourado); font-weight: 600; }
+
+        .btn-sair {
+            background: transparent;
+            border: 1px solid var(--cor-erro);
+            color: var(--cor-erro);
+            padding: 7px 13px;
+            cursor: pointer;
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 700;
+            border-radius: 4px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
         .btn-sair:hover { background: var(--cor-erro); color: #fff; }
 
-        .admin-section { background-color: var(--bg-grafite); border: 1px solid var(--cor-borda); padding: 30px; border-radius: 4px; margin-bottom: 30px; }
-        .admin-section h3 { margin-bottom: 20px; font-size: 18px; border-bottom: 1px solid var(--cor-borda); padding-bottom: 10px; color: var(--cor-branco); }
-        
-        .lista-gerenciamento { margin-top: 20px; display: grid; gap: 15px; }
-        .item-gerenciado { background-color: var(--bg-preto); border: 1px solid var(--cor-borda); padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-radius: 2px; }
-        .item-gerenciado h4 { font-size: 15px; color: var(--cor-branco); font-family: 'Montserrat', sans-serif; font-weight: 600; }
-        .item-gerenciado span { font-size: 12px; color: #888; }
-        .acoes-item { display: flex; gap: 10px; }
-        .btn-acao { background: transparent; border: 1px solid var(--cor-borda); color: var(--cor-texto); padding: 6px 12px; cursor: pointer; font-size: 11px; transition: all 0.3s; }
-        .btn-acao.deletar:hover { border-color: var(--cor-erro); color: var(--cor-erro); }
-        .btn-acao.editar:hover { border-color: var(--cor-dourado); color: var(--cor-dourado); }
+        /* ESTRUTURA LATERAL ESQUERDA + CONTEÚDO */
+        .layout-principal {
+            display: flex;
+            min-height: calc(100vh - 76px);
+            position: relative;
+        }
+
+        .menu-lateral-esquerdo {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            bottom: 0;
+            width: 255px;
+            background-color: var(--bg-marinho);
+            border-right: 1px solid var(--cor-borda);
+            padding: 20px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 1050;
+            overflow-y: auto;
+            transition: transform 0.25s ease;
+        }
+        .menu-lateral-titulo {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #9ca3af;
+            padding: 0 8px 8px 8px;
+            border-bottom: 1px solid var(--cor-borda);
+            margin-bottom: 6px;
+        }
+        .nav-lateral-btn {
+            width: 100%;
+            text-align: left;
+            background-color: transparent;
+            border: 1px solid transparent;
+            color: var(--cor-texto);
+            padding: 12px 14px;
+            border-radius: 5px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s;
+        }
+        .nav-lateral-btn:hover {
+            background-color: rgba(197, 160, 89, 0.1);
+            border-color: rgba(197, 160, 89, 0.35);
+            color: var(--cor-branco);
+        }
+        .nav-lateral-btn.ativa {
+            background-color: var(--cor-dourado);
+            color: var(--bg-preto);
+            font-weight: 700;
+        }
+
+        .conteudo-principal {
+            margin-left: 255px;
+            flex: 1;
+            min-width: 0;
+            padding: 24px 30px 40px 30px;
+            max-width: 1280px;
+        }
+
+        .admin-section {
+            background-color: var(--bg-grafite);
+            border: 1px solid var(--cor-borda);
+            padding: 22px;
+            border-radius: 6px;
+            margin-bottom: 24px;
+        }
+        .admin-section h3 {
+            margin-bottom: 12px;
+            font-size: 16px;
+            border-bottom: 1px solid var(--cor-borda);
+            padding-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .admin-section h4 {
+            margin: 16px 0 10px 0;
+            font-size: 14px;
+            color: var(--cor-dourado);
+        }
+
+        /* BOAS-VINDAS E CAIXINHA EXPANSÍVEL QUEM ESTÁ ONLINE */
+        .boas-vindas-box {
+            background: linear-gradient(135deg, rgba(197, 160, 89, 0.12), rgba(20, 20, 20, 0.96));
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            border-radius: 6px;
+            padding: 20px 22px;
+            margin-bottom: 22px;
+        }
+        .boas-vindas-box h2 { font-size: 21px; margin-bottom: 8px; }
+        .boas-vindas-box h2 span { color: var(--cor-dourado); }
+        .boas-vindas-box p { font-size: 13px; color: #e5e7eb; }
+        .link-guia-inline {
+            color: var(--cor-dourado);
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: inherit;
+            padding: 0;
+        }
+
+        .caixinha-online-expansivel {
+            margin-top: 14px;
+            background-color: var(--bg-preto);
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        .caixinha-online-topo {
+            width: 100%;
+            background: #12151f;
+            border: none;
+            color: var(--cor-branco);
+            padding: 11px 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .caixinha-online-topo:hover { background: #181d2b; }
+        .caixinha-online-corpo {
+            display: none;
+            padding: 12px 15px;
+            border-top: 1px solid var(--cor-borda);
+        }
+        .caixinha-online-corpo.aberto { display: block; }
+        .lista-online-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+        .chip-online {
+            background-color: var(--bg-grafite-claro);
+            border: 1px solid #374151;
+            padding: 5px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            color: var(--cor-branco);
+        }
+        .chip-online small { color: var(--cor-dourado); margin-left: 4px; }
+
+        .grid-duplo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
+
+        /* FILTROS */
+        .barra-filtros {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+            align-items: center;
+        }
+        .barra-filtros select, .barra-filtros input {
+            background-color: var(--bg-preto);
+            border: 1px solid var(--cor-borda);
+            color: var(--cor-branco);
+            padding: 7px 10px;
+            font-size: 11px;
+            border-radius: 4px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* CALENDÁRIO SEMANA ATUAL (SOMENTE 7 DIAS) */
+        .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+        .cal-header h4 { margin: 0; font-size: 13px; color: var(--cor-dourado); }
+        .cal-grid-semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
+        .cal-dia-semana { font-size: 10px; font-weight: 700; color: var(--cor-dourado); text-transform: uppercase; padding: 4px 2px; }
+        .cal-dia {
+            background-color: var(--bg-preto);
+            border: 1px solid #262a36;
+            padding: 8px 4px;
+            border-radius: 4px;
+            font-size: 12px;
+            cursor: pointer;
+            min-height: 54px;
+            color: #e5e7eb;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            transition: all 0.2s;
+        }
+        .cal-dia:hover { border-color: var(--cor-dourado); }
+        .cal-dia.hoje { border-color: var(--cor-dourado); font-weight: 700; color: var(--cor-dourado); }
+        .cal-dia.selecionado { background-color: var(--cor-dourado); color: var(--bg-preto); font-weight: 700; }
+        .cal-badge-evento {
+            font-size: 9px;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 8px;
+            background: rgba(39, 174, 96, 0.22);
+            color: #2ecc71;
+        }
+        .cal-dia.selecionado .cal-badge-evento {
+            background: rgba(11, 13, 20, 0.25);
+            color: var(--bg-preto);
+        }
+
+        /* SELETOR DE PERÍODO OCULTO ATÉ CLICAR EM "PERÍODO" */
+        .seletor-periodo-oculto {
+            display: none;
+            margin-bottom: 12px;
+            padding: 10px 12px;
+            background-color: #10131c;
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            border-radius: 5px;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 12px;
+        }
+        .seletor-periodo-oculto.aberto { display: flex; }
+        .seletor-periodo-oculto input[type="date"] {
+            background-color: var(--bg-preto);
+            border: 1px solid var(--cor-borda);
+            color: var(--cor-branco);
+            padding: 6px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* FORMULÁRIO NOVO AGENDAMENTO / EDIÇÃO E GAVETA DO DIA */
+        .formulario-dia-agenda {
+            display: none;
+            margin-top: 14px;
+            background-color: #10131c;
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            border-radius: 5px;
+            padding: 14px;
+        }
+        .formulario-dia-agenda.aberto { display: block; }
+
+        .detalhes-dia-selecionado {
+            display: none;
+            margin-top: 14px;
+            background-color: #10131c;
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            border-radius: 5px;
+            padding: 14px;
+        }
+        .detalhes-dia-selecionado.aberto { display: block; }
+        .detalhes-dia-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--cor-borda);
+        }
+        .detalhes-dia-topo h4 {
+            margin: 0;
+            font-size: 14px;
+            color: var(--cor-dourado);
+        }
+
+        /* LEMBRETES LIMPOS */
+        .lembrete-item-limpo {
+            background-color: var(--bg-preto);
+            border: 1px solid var(--cor-borda);
+            border-left: 3px solid var(--cor-dourado);
+            border-radius: 5px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        .lembrete-cabecalho-clicavel {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 11px 14px;
+            text-align: left;
+            cursor: pointer;
+            color: var(--cor-branco);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .lembrete-cabecalho-clicavel:hover { background-color: rgba(197, 160, 89, 0.06); }
+        .lembrete-linha-superior {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .lembrete-resumo-linha {
+            font-size: 12px;
+            color: #d1d5db;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .lembrete-gaveta-acoes {
+            display: none;
+            padding: 10px 14px 13px 14px;
+            border-top: 1px solid var(--cor-borda);
+            background-color: #111520;
+        }
+        .lembrete-gaveta-acoes.aberto { display: block; }
+        .lembrete-nota-exibida {
+            margin-bottom: 10px;
+            padding: 7px 10px;
+            background: var(--bg-preto);
+            border-left: 2px solid var(--cor-dourado);
+            font-size: 11px;
+            color: #e5e7eb;
+            border-radius: 2px;
+        }
+
+        /* CARDS ATUAIS VISÍVEIS NO SITE (MÁX. 3) EM LINHA ÚNICA */
+        .cards-linha-unica {
+            display: flex;
+            flex-wrap: nowrap;
+            gap: 14px;
+            overflow-x: auto;
+            margin-top: 12px;
+            padding-bottom: 4px;
+        }
+        .cards-linha-unica > .card-visivel-item {
+            flex: 1 1 0;
+            min-width: 240px;
+            max-width: calc(33.333% - 10px);
+            background-color: var(--bg-preto);
+            border: 1px solid var(--cor-borda);
+            border-top: 3px solid var(--cor-dourado);
+            border-radius: 5px;
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        /* TABELAS (HISTÓRICO E MEMBROS) */
+        .tabela-responsiva {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 10px;
+            border: 1px solid var(--cor-borda);
+            border-radius: 5px;
+        }
+        table.tabela-historico {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--bg-preto);
+            font-size: 12px;
+        }
+        table.tabela-historico th {
+            background-color: #121622;
+            color: var(--cor-dourado);
+            text-align: left;
+            padding: 10px 12px;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            border-bottom: 1px solid var(--cor-borda);
+            white-space: nowrap;
+        }
+        table.tabela-historico td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #1f2433;
+            color: #e5e7eb;
+            vertical-align: middle;
+        }
+        table.tabela-historico tr:hover td { background-color: rgba(197, 160, 89, 0.04); }
+
+        /* ITENS E BOTÕES */
+        .lista-gerenciamento { margin-top: 12px; display: grid; gap: 11px; }
+        .item-gerenciado {
+            background-color: var(--bg-preto);
+            border: 1px solid var(--cor-borda);
+            border-left: 3px solid var(--cor-dourado);
+            padding: 14px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            border-radius: 4px;
+        }
+        .item-gerenciado.rascunho { border-left-color: var(--cor-aviso); }
+        .item-gerenciado.oculto { border-left-color: #6b7280; opacity: 0.88; }
+        .item-info { flex: 1; min-width: 0; }
+        .item-topo-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+            margin-bottom: 5px;
+            font-size: 11px;
+        }
+        .tag-tipo {
+            background: rgba(197, 160, 89, 0.16);
+            color: var(--cor-dourado);
+            border: 1px solid rgba(197, 160, 89, 0.4);
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 10px;
+        }
+        .tag-status {
+            padding: 2px 8px;
+            border-radius: 3px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 10px;
+        }
+        .status-publicado, .status-feito, .status-ativo {
+            background: rgba(39, 174, 96, 0.18);
+            color: #2ecc71;
+            border: 1px solid rgba(39, 174, 96, 0.4);
+        }
+        .status-rascunho, .status-pendente {
+            background: rgba(243, 156, 18, 0.18);
+            color: #f1c40f;
+            border: 1px solid rgba(243, 156, 18, 0.4);
+        }
+        .status-oculto {
+            background: rgba(136, 136, 136, 0.2);
+            color: #cbd5e1;
+            border: 1px solid #555;
+        }
+        .status-naorealizado, .status-bloqueado {
+            background: rgba(231, 76, 60, 0.18);
+            color: #ff7675;
+            border: 1px solid rgba(231, 76, 60, 0.45);
+        }
+
+        .item-gerenciado h4, .card-visivel-item h4 {
+            font-size: 14px;
+            color: var(--cor-branco);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            margin-bottom: 4px;
+            word-break: break-word;
+        }
+        .item-resumo { font-size: 12px; color: #b5bcc7; margin-bottom: 5px; word-break: break-word; }
+        .item-autor-data { font-size: 11px; color: #9ca3af; }
+
+        .acoes-item { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex-shrink: 0; }
+        .btn-emoji {
+            background-color: var(--bg-grafite-claro);
+            border: 1px solid #374151;
+            color: var(--cor-branco);
+            padding: 6px 10px;
+            cursor: pointer;
+            font-size: 11px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+        .btn-emoji:hover:not(:disabled) {
+            border-color: var(--cor-dourado);
+            background-color: #262b38;
+        }
+        .btn-emoji:disabled { opacity: 0.35; cursor: not-allowed; }
+
+        /* EDITOR ESTILO WORD */
+        .editor-word-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            background-color: #111520;
+            border: 1px solid #374151;
+            border-bottom: none;
+            padding: 8px 10px;
+            border-radius: 4px 4px 0 0;
+        }
+        .editor-word-toolbar select, .editor-word-toolbar button {
+            background-color: var(--bg-grafite-claro);
+            border: 1px solid #4b5563;
+            color: var(--cor-branco);
+            padding: 5px 9px;
+            border-radius: 3px;
+            font-size: 12px;
+            cursor: pointer;
+            font-family: 'Montserrat', sans-serif;
+        }
+        .editor-word-toolbar button:hover, .editor-word-toolbar select:hover {
+            border-color: var(--cor-dourado);
+        }
+        .editor-word-area {
+            min-height: 170px;
+            background-color: var(--bg-preto);
+            border: 1px solid var(--cor-borda);
+            border-radius: 0 0 4px 4px;
+            padding: 14px;
+            color: var(--cor-branco);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            line-height: 1.75;
+            outline: none;
+            overflow-y: auto;
+        }
+        .editor-word-area:focus { border-color: var(--cor-dourado); }
+
+        .preview-upload-img {
+            max-width: 240px;
+            max-height: 170px;
+            object-fit: contain;
+            display: none;
+            margin-top: 8px;
+            border: 1px solid #374151;
+            border-radius: 4px;
+            background: #0b0d14;
+            padding: 5px;
+        }
+
+        /* QUADRO EXPANSÍVEL GUIA DE NAVEGAÇÃO */
+        .guia-expansivel {
+            background-color: var(--bg-grafite);
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            border-radius: 6px;
+            margin-top: 22px;
+            overflow: hidden;
+        }
+        .guia-cabecalho {
+            width: 100%;
+            background-color: var(--bg-grafite-claro);
+            border: none;
+            color: var(--cor-branco);
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            font-family: 'Cinzel', serif;
+            font-size: 15px;
+            text-align: left;
+        }
+        .guia-cabecalho:hover { background-color: #242938; }
+        .guia-corpo { display: none; padding: 18px 22px; border-top: 1px solid var(--cor-borda); }
+        .guia-corpo.aberto { display: block; }
+        .guia-corpo ul { margin-left: 18px; margin-top: 8px; }
+        .guia-corpo li { font-size: 13px; color: #d1d5db; margin-bottom: 8px; }
+        .guia-corpo strong { color: var(--cor-dourado); }
+
+        .aviso-permissao {
+            background-color: rgba(197, 160, 89, 0.1);
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            color: #f3e2b8;
+            padding: 11px 14px;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-bottom: 14px;
+        }
+
+        /* BOTÃO FIXO VOLTAR AO TOPO */
+        .btn-voltar-topo {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 1150;
+            background-color: var(--cor-dourado);
+            color: var(--bg-preto);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+            transition: transform 0.2s, background 0.2s;
+        }
+        .btn-voltar-topo:hover {
+            background-color: var(--cor-dourado-hover);
+            transform: translateY(-2px);
+        }
+
+        /* MODAL */
+        .modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .modal-backdrop.aberto { display: flex; }
+        .modal-box {
+            background-color: var(--bg-grafite-claro);
+            border: 1px solid var(--cor-dourado);
+            border-radius: 6px;
+            max-width: 720px;
+            width: 100%;
+            max-height: 88vh;
+            overflow-y: auto;
+            padding: 24px;
+        }
+        .modal-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--cor-borda);
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        .modal-fechar {
+            background: transparent;
+            border: 1px solid #6b7280;
+            color: #fff;
+            padding: 5px 11px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .modal-fechar:hover { border-color: var(--cor-erro); color: var(--cor-erro); }
+        .previa-img {
+            max-width: 100%;
+            max-height: 300px;
+            object-fit: contain;
+            display: block;
+            margin: 12px auto;
+            border-radius: 4px;
+            border: 1px solid #374151;
+            background: #0b0d14;
+            padding: 6px;
+        }
+        .previa-texto { font-size: 14px; color: #e5e7eb; line-height: 1.75; margin-top: 10px; }
+
+
+        .campo-senha-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+        .campo-senha-wrap input {
+            padding-right: 42px !important;
+        }
+        .btn-olho-senha {
+            position: absolute;
+            right: 8px;
+            background: transparent;
+            border: none;
+            color: var(--cor-dourado);
+            font-size: 16px;
+            cursor: pointer;
+            padding: 4px 6px;
+            line-height: 1;
+            border-radius: 4px;
+        }
+        .btn-olho-senha:hover {
+            background-color: rgba(197, 160, 89, 0.14);
+        }
+
+        /* RESPONSIVIDADE */
+        @media (max-width: 960px) {
+            .grid-duplo { grid-template-columns: 1fr; }
+            .btn-menu-mobile { display: inline-flex; align-items: center; justify-content: center; }
+            .menu-lateral-esquerdo { transform: translateX(-100%); }
+            .menu-lateral-esquerdo.aberto-mobile { transform: translateX(0); box-shadow: 8px 0 28px rgba(0,0,0,0.8); }
+            .conteudo-principal { margin-left: 0; padding: 18px 14px 40px 14px; }
+        }
+        @media (max-width: 720px) {
+            .topbar-fixo { padding: 0 12px; height: 66px; }
+            #adminPanel { padding-top: 72px; }
+            .menu-lateral-esquerdo { top: 66px; }
+            .titulo-topo-painel { font-size: 11px; }
+            .sessao-topo-texto { display: none; }
+            .item-gerenciado { flex-direction: column; align-items: stretch; }
+            .btn-voltar-topo { right: 14px; bottom: 14px; padding: 9px 12px; font-size: 10px; }
+        }
+    
+        .barra-acoes-topo-lembretes {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+        .cal-grid-semana-uteis {
+            display: grid;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 8px;
+            text-align: center;
+        }
+        .card-visivel-item .acoes-item {
+            margin-top: 8px;
+            justify-content: flex-start;
+        }
+
     </style>
 </head>
 <body>
 
-    <!-- TELA DE LOGIN DO ADMIN -->
+    <!-- LOGO SVG OFICIAL DO ESCRITÓRIO (FREITAS SILQUEIRA ADVOCACIA) -->
+    <template id="tmplLogoEscritorio">
+        <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Freitas Silqueira Advocacia">
+            <path d="M32 6L52 14V31C52 44.5 43.4 54.8 32 58C20.6 54.8 12 44.5 12 31V14L32 6Z" stroke="#C5A059" stroke-width="2.5" fill="#0d1526"/>
+            <path d="M32 14V46" stroke="#C5A059" stroke-width="2" stroke-linecap="round"/>
+            <path d="M21 21H43" stroke="#C5A059" stroke-width="2" stroke-linecap="round"/>
+            <path d="M21 21L16 32H26L21 21Z" stroke="#C5A059" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M43 21L38 32H48L43 21Z" stroke="#C5A059" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M24 46H40" stroke="#C5A059" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+    </template>
+
+    <!-- TELA DE LOGIN -->
     <div id="loginScreen">
         <div class="login-card">
+            <div class="login-brand" id="loginLogoContainer">
+                <img src="logosemfundo.png" alt="Logo Freitas Silqueira Advocacia" class="login-logo-img" style="height: 56px; max-height: 68px; width: auto; max-width: 220px; object-fit: contain; display: block; margin: 0 auto 6px auto;">
+            </div>
             <h2>Área Administrativa</h2>
+            <p class="login-sub">Painel de Controle Administrativo do Blog · Freitas Silqueira</p>
             <form onsubmit="fazerLogin(event)">
                 <div class="form-group">
                     <label for="adminUser">Usuário</label>
-                    <input type="text" id="adminUser" required placeholder="Digite o usuário">
+                    <input type="text" id="adminUser" required placeholder="Digite seu usuário">
                 </div>
                 <div class="form-group">
                     <label for="adminSenha">Senha</label>
-                    <input type="password" id="adminSenha" required placeholder="Digite a senha">
+                    <div class="campo-senha-wrap">
+                        <input type="password" id="adminSenha" required placeholder="Digite sua senha">
+                        <button type="button" class="btn-olho-senha" onclick="alternarVisibilidadeSenha('adminSenha', this)" title="Exibir ou ocultar senha" aria-label="Exibir ou ocultar senha">👁️</button>
+                    </div>
                 </div>
-                <button type="submit" class="btn-admin">Entrar no Painel</button>
+                <button type="submit" class="btn-admin btn-admin-full">Entrar no Painel</button>
             </form>
         </div>
     </div>
 
-    <!-- PAINEL DE GESTÃO -->
+    <!-- PAINEL PRINCIPAL -->
     <div id="adminPanel">
-        <div class="admin-header">
-            <h1>Painel de Controle · Freitas Silqueira</h1>
-            <button onclick="fazerLogout()" class="btn-sair">Sair do Painel</button>
+        <!-- CABEÇALHO FIXO SUPERIOR -->
+        <header class="topbar-fixo">
+            <div class="topbar-esquerda">
+                <button type="button" class="btn-menu-mobile" onclick="alternarMenuMobile()" aria-label="Abrir menu">☰</button>
+                <img src="logosemfundo.png" alt="Logo Freitas Silqueira Advocacia" style="height: 40px; width: auto; max-height: 48px; object-fit: contain; display: block; flex-shrink: 0;">
+                <span class="titulo-topo-painel">Painel de Controle Administrativo do Blog · Freitas Silqueira</span>
+            </div>
+            <div class="topbar-direita">
+                <div class="sessao-topo-texto">
+                    <span id="nomeTopoUsuario">Stefania Freitas</span>
+                    <span class="perfil-sep">|</span>
+                    <span class="perfil-nome" id="perfilTopoUsuario">Master</span>
+                </div>
+                <button type="button" onclick="fazerLogout()" class="btn-sair">🚪 Sair</button>
+            </div>
+        </header>
+
+        <div class="layout-principal">
+            <!-- MENU NA LATERAL ESQUERDA -->
+            <aside class="menu-lateral-esquerdo" id="menuLateralEsquerdo">
+                <div class="menu-lateral-titulo">Navegação do Painel</div>
+                <button type="button" class="nav-lateral-btn ativa" data-aba="inicioPainel" onclick="trocarAba('inicioPainel', this)">📅 Agenda & Histórico</button>
+                <button type="button" class="nav-lateral-btn" data-aba="abaBlog" onclick="trocarAba('abaBlog', this)">📝 Blog Jurídico</button>
+                <button type="button" class="nav-lateral-btn" data-aba="abaInstagram" onclick="trocarAba('abaInstagram', this)">📸 Cards Instagram</button>
+                <button type="button" class="nav-lateral-btn" id="btnAbaMembros" data-aba="abaMembros" onclick="trocarAba('abaMembros', this)">👥 Gestão de Membros</button>
+            </aside>
+
+            <!-- ÁREA DE CONTEÚDO -->
+            <main class="conteudo-principal" id="topoConteudo">
+
+                <!-- ABA 1: AGENDA & HISTÓRICO -->
+                <div id="inicioPainel" class="conteudo-aba">
+                    <!-- 1. QUADRO DE BOAS-VINDAS -->
+                    <div class="boas-vindas-box">
+                        <h2>Seja bem-vindo(a), <span id="nomeBoasVindas"></span>!</h2>
+                        <p>
+                            Aqui você pode gerenciar a área do blog e os conteúdos do escritório; caso tenha dúvidas, consulte o
+                            <button type="button" class="link-guia-inline" onclick="abrirGuiaDeNavegacao()">Guia de Navegação clicando aqui</button>.
+                        </p>
+
+                        <div id="blocoQuemEstaOnlineMasterCeo" class="caixinha-online-expansivel" style="display: none;">
+                            <button type="button" class="caixinha-online-topo" onclick="alternarCaixaOnline()">
+                                <span>🟢 Quem está online no painel (Master & Advogada CEO)</span>
+                                <span id="setaCaixaOnline">▼ Expandir</span>
+                            </button>
+                            <div id="conteudoCaixaOnline" class="caixinha-online-corpo">
+                                <div id="listaQuemEstaOnline" class="lista-online-chips"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- BOTÕES +Lembrete e +Agendamento ACIMA DO QUADRO DE LEMBRETES -->
+                    <div class="barra-acoes-topo-lembretes">
+                        <button type="button" class="btn-admin" onclick="toggleFormNovoLembrete()">➕ +Lembrete</button>
+                        <button type="button" class="btn-admin" onclick="abrirFormNovoAgendamento()">➕ +Agendamento</button>
+                    </div>
+
+                    <!-- FORMULÁRIO NOVO AGENDAMENTO / EDIÇÃO -->
+                    <div id="formAgendaDiaExpandido" class="formulario-dia-agenda" style="margin-top: 0; margin-bottom: 18px;">
+                        <h4 style="margin-top: 0;" id="tituloFormAgendamento">Novo Agendamento</h4>
+                        <form onsubmit="salvarAgendamentoDia(event)">
+                            <input type="hidden" id="editAgendaItemId" value="">
+                            <input type="hidden" id="editAgendaItemTipoOriginal" value="">
+                            <div class="grid-duplo" style="gap: 10px; margin-bottom: 10px;">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>Data *</label>
+                                    <input type="date" id="dataAgendaSelecionada" value="2026-11-30" required>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label>Tipo *</label>
+                                    <select id="tipoAgendaDia">
+                                        <option value="Blog">📝 Blog</option>
+                                        <option value="Instagram">📸 Instagram</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group" style="margin-bottom: 10px;">
+                                <label>Título da Postagem *</label>
+                                <input type="text" id="tituloAgendaDia" required placeholder="Ex.: Artigo sobre Direito de Família">
+                            </div>
+                            <div class="form-group" style="margin-bottom: 12px;">
+                                <label>Status *</label>
+                                <select id="statusAgendaDia">
+                                    <option value="Rascunho">⏳ Rascunho</option>
+                                    <option value="Publicado">✅ Publicado</option>
+                                    <option value="Oculto">🙈 Oculto</option>
+                                </select>
+                            </div>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <button type="submit" class="btn-admin">💾 Salvar na Agenda</button>
+                                <button type="button" class="btn-emoji" onclick="fecharFormAgendaDia()">✖️ Fechar</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- 2. LEMBRETES DE HOJE -->
+                    <div class="admin-section">
+                        <h3><span>🔔 Lembretes de hoje</span></h3>
+
+                        <div id="boxNovoLembrete" class="formulario-dia-agenda">
+                            <h4 style="margin-top: 0;">Cadastrar Lembrete</h4>
+                            <form onsubmit="criarNovoLembrete(event)">
+                                <div class="form-group" style="margin-bottom: 10px;">
+                                    <label>Data *</label>
+                                    <input type="date" id="novoLembreteData" value="2026-11-30" required>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 10px;">
+                                    <label>Resumo do que deve ser feito *</label>
+                                    <input type="text" id="novoLembreteTexto" required placeholder="Ex.: Revisar postagens da semana e conferir agenda no painel.">
+                                </div>
+                                <div style="display: flex; gap: 8px;">
+                                    <button type="submit" class="btn-admin">💾 Salvar</button>
+                                    <button type="button" class="btn-emoji" onclick="toggleFormNovoLembrete(false)">✖️ Cancelar</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div id="listaLembretesLimpa" style="margin-top: 10px;"></div>
+                    </div>
+
+                    <!-- 3. AGENDA DE POSTAGENS -->
+                    <div class="admin-section">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid var(--cor-borda); padding-bottom: 10px; margin-bottom: 12px;">
+                            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
+                                <h3 style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;"><span>🗓️ Agenda de Postagens</span></h3>
+                                <select id="filtroModoAgenda" onchange="aoMudarModoAgenda()" style="background-color: var(--bg-preto); border: 1px solid var(--cor-dourado); color: var(--cor-branco); padding: 6px 10px; font-size: 11px; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-weight: 600;">
+                                    <option value="Semana" selected>Semana</option>
+                                    <option value="Mes">Mês</option>
+                                    <option value="Periodo">Período</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <p style="font-size: 12px; color: #b5bcc7; margin-bottom: 10px;">
+                            Clique em um dia de <strong>Seg (30/11/26)</strong> a <strong>Sex (04/12/26)</strong> para exibir as informações daquela data.
+                        </p>
+
+                        <div id="seletorPeriodoAgenda" class="seletor-periodo-oculto">
+                            <strong style="color: var(--cor-dourado); font-size: 11px; text-transform: uppercase;">Calendário de Período:</strong>
+                            <label for="periodoDataInicio">Início:</label>
+                            <input type="date" id="periodoDataInicio" onchange="renderizarAgendaSemanaAtual()">
+                            <label for="periodoDataFim">Fim:</label>
+                            <input type="date" id="periodoDataFim" onchange="renderizarAgendaSemanaAtual()">
+                            <button type="button" class="btn-emoji" onclick="limparFiltroPeriodoAgenda()">✖️ Limpar período</button>
+                        </div>
+
+                        <div id="seletorMesAgenda" class="seletor-periodo-oculto">
+                            <label for="filtroMesAgenda">Mês:</label>
+                            <input type="month" id="filtroMesAgenda" value="2026-12" onchange="renderizarAgendaSemanaAtual()" style="background-color: var(--bg-preto); border: 1px solid var(--cor-borda); color: var(--cor-branco); padding: 6px 8px; border-radius: 4px; font-size: 11px; font-family: 'Montserrat', sans-serif;">
+                        </div>
+
+                        <div class="barra-filtros">
+                            <select id="filtroStatusAgenda" onchange="renderizarAgendaSemanaAtual()">
+                                <option value="Todos">Status: Todos</option>
+                                <option value="Publicado">✅ Publicado</option>
+                                <option value="Rascunho">⏳ Rascunho</option>
+                                <option value="Oculto">🙈 Oculto</option>
+                            </select>
+                            <select id="filtroResponsavelAgenda" onchange="renderizarAgendaSemanaAtual()">
+                                <option value="Todos">Responsável: Todos</option>
+                            </select>
+                        </div>
+
+                        <div class="cal-header" style="margin-top: 12px;">
+                            <h4 id="tituloSemanaAgenda">Seg (30/11/26) a Sex (04/12/26)</h4>
+                        </div>
+                        <div class="cal-grid-semana-uteis" id="gradeCalendarioAgenda"></div>
+
+                        <div id="painelDetalhesDiaAgenda" class="detalhes-dia-selecionado">
+                            <div class="detalhes-dia-topo">
+                                <h4 id="tituloDetalhesDiaAgenda">Informações do dia</h4>
+                                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                                    <button type="button" class="btn-admin" onclick="abrirFormNovoAgendamento(diaAgendaSelecionado)">➕ +Agendamento neste dia</button>
+                                    <button type="button" class="btn-emoji" onclick="fecharDetalhesDiaAgenda()">✖️ Fechar</button>
+                                </div>
+                            </div>
+                            <div id="listaCronologicaAgenda" class="lista-gerenciamento" style="margin-top: 0;"></div>
+                        </div>
+                    </div>
+
+                    <!-- HISTÓRICO DAS ÚLTIMAS 2 SEMANAS EM FORMATO DE TABELA -->
+                    <div class="admin-section" style="margin-top: 24px;">
+                        <h3><span>📜 Histórico das Últimas 2 Semanas</span></h3>
+                        <p style="font-size: 12px; color: #b5bcc7; margin-bottom: 10px;">
+                            Exibindo registros das últimas 2 semanas (16/11/2026 a 30/11/2026). Somente quem publicou pode mexer nos próprios itens (os demais podem visualizar), exceto CEO e Master que podem alterar, editar e realizar qualquer ação.
+                        </p>
+                        <div class="tabela-responsiva">
+                            <table class="tabela-historico">
+                                <thead>
+                                    <tr>
+                                        <th>Data</th>
+                                        <th>Tipo</th>
+                                        <th>Título / Resumo</th>
+                                        <th>Responsável</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="corpoTabelaHistorico"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- QUADRO EXPANSÍVEL GUIA DE NAVEGAÇÃO -->
+                    <div id="quadroGuiaNavegacao" class="guia-expansivel">
+                        <button type="button" class="guia-cabecalho" onclick="alternarGuiaNavegacao()">
+                            <span>📖 Guia de Navegação do Painel</span>
+                            <span id="setaGuiaNavegacao" style="color: var(--cor-dourado); font-family: 'Montserrat', sans-serif; font-size: 12px; font-weight: 700;">▼ Expandir</span>
+                        </button>
+                        <div id="conteudoGuiaNavegacao" class="guia-corpo">
+                            <ul>
+                                <li><strong>Menu Lateral Esquerdo:</strong> Navega entre <em>Agenda &amp; Histórico</em>, <em>Blog Jurídico</em>, <em>Cards Instagram</em> e <em>Gestão de Membros</em> (Master e Advogada CEO).</li>
+                                <li><strong>Lembretes de hoje:</strong> Exibe os lembretes do dia no formato <em>🔔Data - Status</em> e as informações ao clicar.</li>
+                                <li><strong>Agenda de Postagens:</strong> Linha cronológica de <em>Seg (30/11/26)</em> a <em>Sex (04/12/26)</em>, visível apenas ao clicar na data, com filtros de <em>Semana</em>, <em>Mês</em>, <em>Período</em>, <em>Status</em> e <em>Responsável</em>.</li>
+                                <li><strong>Histórico das Últimas 2 Semanas:</strong> Tabela com os registros recentes e suas ações.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 2: BLOG JURÍDICO -->
+                <div id="abaBlog" class="conteudo-aba" style="display: none;">
+                    <div class="admin-section">
+                        <h3>
+                            <span>📝 Blog Jurídico</span>
+                            <button type="button" class="btn-admin" onclick="abrirFormularioBlog()">➕ Novo</button>
+                        </h3>
+                        <div id="avisoPermissaoBlog" class="aviso-permissao" style="display: none;"></div>
+
+                        <div id="boxFormularioBlog" style="display: none; background: #10131c; border: 1px solid rgba(197, 160, 89, 0.4); padding: 18px; border-radius: 5px; margin-bottom: 22px;">
+                            <h4 style="margin-top: 0;">Preencher / Editar Artigo</h4>
+                            <form id="formBlog" onsubmit="salvarArtigoBlog(event)">
+                                <input type="hidden" id="editBlogId" value="">
+                                <div class="form-group">
+                                    <label>Título do Artigo *</label>
+                                    <input type="text" id="postTitulo" required placeholder="Título do artigo">
+                                </div>
+                                <div class="grid-duplo" style="gap: 14px;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label>Área Jurídica *</label>
+                                        <select id="postArea" required>
+                                            <option value="" disabled selected>Selecione a área...</option>
+                                            <option value="Cível">Cível</option>
+                                            <option value="Consumidor">Consumidor</option>
+                                            <option value="Família">Família</option>
+                                            <option value="Saúde">Saúde</option>
+                                            <option value="Empresarial">Empresarial</option>
+                                            <option value="Trabalhista">Trabalhista</option>
+                                            <option value="Previdenciário">Previdenciário</option>
+                                            <option value="Imobiliário">Imobiliário</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label>Data *</label>
+                                        <input type="text" id="postData" required placeholder="Ex.: 30/11/2026">
+                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-top: 14px;">
+                                    <label>Imagem de Capa (Celular, Computador etc.) *</label>
+                                    <input type="file" id="postImagemArquivo" accept="image/*" onchange="processarUploadImagem(this, 'postImagemBase64', 'previaBlogImg')">
+                                    <input type="hidden" id="postImagemBase64" value="">
+                                    <img id="previaBlogImg" class="preview-upload-img" alt="Prévia da capa">
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Resumo *</label>
+                                    <textarea id="postResumo" rows="2" required placeholder="Resumo curto do artigo"></textarea>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Conteúdo do Artigo (Estilo Word) *</label>
+                                    <div class="editor-word-toolbar">
+                                        <select id="fonteWord" onchange="aplicarFonteWord(this.value)" title="Fonte da letra">
+                                            <option value="Montserrat">Montserrat</option>
+                                            <option value="Arial">Arial</option>
+                                            <option value="Times New Roman">Times New Roman</option>
+                                            <option value="Georgia">Georgia</option>
+                                            <option value="Playfair Display">Playfair Display</option>
+                                            <option value="Cinzel">Cinzel</option>
+                                        </select>
+                                        <select id="tamanhoWord" onchange="aplicarTamanhoWord(this.value)" title="Tamanho da letra">
+                                            <option value="2">12px (Pequeno)</option>
+                                            <option value="3" selected>14px (Normal)</option>
+                                            <option value="4">16px (Médio)</option>
+                                            <option value="5">18px (Grande)</option>
+                                            <option value="6">24px (Título)</option>
+                                        </select>
+                                        <button type="button" onclick="execWord('bold')" title="Negrito"><b>N</b></button>
+                                        <button type="button" onclick="execWord('italic')" title="Itálico"><i>I</i></button>
+                                        <button type="button" onclick="execWord('underline')" title="Sublinhado"><u>S</u></button>
+                                    </div>
+                                    <div id="editorConteudoWord" class="editor-word-area" contenteditable="true"></div>
+                                </div>
+
+                                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+                                    <button type="button" class="btn-secundario" onclick="previaFormularioBlog()">👁️ Prévia</button>
+                                    <button type="button" class="btn-secundario" onclick="submeterArtigoComStatus('Rascunho')">💾 Salvar Como Rascunho</button>
+                                    <button type="submit" class="btn-admin" onclick="definirAcaoSubmitBlog('Publicado')">🚀 Publicar</button>
+                                    <button type="button" class="btn-secundario" onclick="limparFormBlog()">🧹 Limpar</button>
+                                    <button type="button" class="btn-emoji" onclick="fecharFormularioBlog()">✖️ Fechar</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <h4>Publicações Atuais do Blog</h4>
+                        <div id="listaPublicacoesBlog" class="lista-gerenciamento"></div>
+
+                        <h4>Histórico de Tudo que Já Foi Publicado no Blog</h4>
+                        <div class="tabela-responsiva">
+                            <table class="tabela-historico">
+                                <thead>
+                                    <tr>
+                                        <th>Data</th>
+                                        <th>Título</th>
+                                        <th>Autor</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="corpoTabelaBlogHistorico"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 3: CARDS INSTAGRAM -->
+                <div id="abaInstagram" class="conteudo-aba" style="display: none;">
+                    <div class="admin-section">
+                        <h3>
+                            <span>📸 Cards do Instagram</span>
+                            <button type="button" class="btn-admin" onclick="abrirFormularioInsta()">➕ Novo</button>
+                        </h3>
+                        <div id="avisoPermissaoInsta" class="aviso-permissao" style="display: none;"></div>
+
+                        <div id="boxFormularioInsta" style="display: none; background: #10131c; border: 1px solid rgba(197, 160, 89, 0.4); padding: 18px; border-radius: 5px; margin-bottom: 22px;">
+                            <h4 style="margin-top: 0;">Novo / Editar Card do Instagram</h4>
+                            <form id="formInsta" onsubmit="salvarCardInstagram(event)">
+                                <input type="hidden" id="editInstaId" value="">
+                                <div class="form-group">
+                                    <label>Título do Card *</label>
+                                    <input type="text" id="instaTitulo" required placeholder="Ex.: Orientação sobre Direito do Consumidor">
+                                </div>
+                                <div class="form-group">
+                                    <label>Imagem do Card (Celular, Computador etc.) *</label>
+                                    <input type="file" id="instaImagemArquivo" accept="image/*" onchange="processarUploadImagem(this, 'instaImagemBase64', 'previaInstaImg')">
+                                    <input type="hidden" id="instaImagemBase64" value="">
+                                    <img id="previaInstaImg" class="preview-upload-img" alt="Prévia do card">
+                                </div>
+                                <div class="form-group">
+                                    <label>Status *</label>
+                                    <select id="instaStatus" required>
+                                        <option value="Publicado">Publicado (Visível no site — máx. 3 cards)</option>
+                                        <option value="Rascunho">Rascunho</option>
+                                        <option value="Oculto">Oculto</option>
+                                    </select>
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                    <button type="submit" class="btn-admin">💾 Salvar Card</button>
+                                    <button type="button" class="btn-secundario" onclick="limparFormInsta()">🧹 Limpar</button>
+                                    <button type="button" class="btn-emoji" onclick="fecharFormularioInsta()">✖️ Fechar</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- 3. CARDS ATUAIS VISÍVEIS NO SITE (MÁX. 3) EM LINHA ÚNICA ACIMA DO HISTÓRICO -->
+                        <h4>Cards Atuais Visíveis no Site (Máximo de 3)</h4>
+                        <div id="listaCardsAtuaisInstagram" class="cards-linha-unica"></div>
+
+                        <!-- HISTÓRICO ABAIXO DOS CARDS ATUAIS (EM TABELA) -->
+                        <h4 style="margin-top: 22px;">Histórico dos Cards do Instagram</h4>
+                        <div class="tabela-responsiva">
+                            <table class="tabela-historico">
+                                <thead>
+                                    <tr>
+                                        <th>Data/Hora</th>
+                                        <th>Título</th>
+                                        <th>Responsável</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="corpoTabelaInstaHistorico"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 4: GESTÃO DE MEMBROS E ACESSOS EM TABELA -->
+                <div id="abaMembros" class="conteudo-aba" style="display: none;">
+                    <div class="admin-section">
+                        <h3>
+                            <span>👥 Gestão de Membros e Acessos</span>
+                            <button type="button" class="btn-admin" onclick="abrirFormularioMembro()">➕ Adicionar</button>
+                        </h3>
+                        <div id="avisoPermissaoMembros" class="aviso-permissao" style="display: none;"></div>
+
+                        <div id="boxFormularioMembro" style="display: none; background: #10131c; border: 1px solid rgba(197, 160, 89, 0.4); padding: 18px; border-radius: 5px; margin-bottom: 22px;">
+                            <h4 style="margin-top: 0;">Dados de Acesso do Membro</h4>
+                            <form id="formMembro" onsubmit="salvarMembroForm(event)">
+                                <input type="hidden" id="editMembroId" value="">
+                                <div class="grid-duplo" style="gap: 14px;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label>Nome Completo *</label>
+                                        <input type="text" id="membroNome" required placeholder="Nome completo">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label>Usuário de Login *</label>
+                                        <input type="text" id="membroUsuario" required placeholder="Usuário sem espaços">
+                                    </div>
+                                </div>
+                                <div class="grid-duplo" style="gap: 14px; margin-top: 12px;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label>Senha *</label>
+                                        <div class="campo-senha-wrap">
+                                        <input type="password" id="membroSenha" required placeholder="Senha de acesso">
+                                        <button type="button" class="btn-olho-senha" onclick="alternarVisibilidadeSenha('membroSenha', this)" title="Exibir ou ocultar senha" aria-label="Exibir ou ocultar senha">👁️</button>
+                                    </div>
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label>Nível de Acesso *</label>
+                                        <select id="membroPerfil" required>
+                                            <option value="Master">Master</option>
+                                            <option value="Advogada CEO">Advogada CEO</option>
+                                            <option value="Advogada/o Geral">Advogada/o Geral</option>
+                                            <option value="Marketing">Marketing</option>
+                                            <option value="Assistente">Assistente</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+                                    <button type="submit" class="btn-admin">💾 Salvar</button>
+                                    <button type="button" class="btn-secundario" onclick="limparFormMembro()">🧹 Limpar</button>
+                                    <button type="button" class="btn-emoji" onclick="cancelarFormMembro()">✖️ Cancelar</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <h4>Usuários Cadastrados (Cadastro e Último Acesso)</h4>
+                        <div class="tabela-responsiva">
+                            <table class="tabela-historico" id="tabelaMembros">
+                                <thead>
+                                    <tr>
+                                        <th>Membro</th>
+                                        <th>Usuário</th>
+                                        <th>Nível de Acesso</th>
+                                        <th>Cadastro / Último Acesso</th>
+                                        <th>Status</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="corpoTabelaMembros"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </main>
         </div>
 
-        <!-- GERENCIAR BLOG -->
-        <div class="admin-section">
-            <h3>Gerenciar Artigos do Blog</h3>
-            <form onsubmit="salvarArtigoBlog(event)" style="margin-bottom: 30px;">
-                <input type="hidden" id="editIndex" value="">
-                <div class="form-group">
-                    <label>Título do Artigo *</label>
-                    <input type="text" id="postTitulo" required placeholder="Ex.: Como funciona a liminar...">
-                </div>
-                <div class="form-group">
-                    <label>Área Jurídica *</label>
-                    <select id="postArea" required>
-                        <option value="" disabled selected>Selecione a área...</option>
-                        <option value="Cível">Cível</option>
-                        <option value="Consumidor">Consumidor</option>
-                        <option value="Família">Família</option>
-                        <option value="Saúde">Saúde</option>
-                        <option value="Empresarial">Empresarial</option>
-                        <option value="Trabalhista">Trabalhista</option>
-                        <option value="Previdenciário">Previdenciário</option>
-                        <option value="Imobiliário">Imobiliário</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label>Data de Publicação *</label>
-                    <input type="text" id="postData" required placeholder="Ex.: 06/11/2026">
-                </div>
-                <div class="form-group">
-                    <label>URL da Imagem de Capa</label>
-                    <input type="text" id="postImagem" placeholder="https://exemplo.com/imagem.jpg">
-                </div>
-                <div class="form-group">
-                    <label>Resumo (Cards) *</label>
-                    <textarea id="postResumo" rows="3" required placeholder="Breve resumo que aparece na listagem..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Conteúdo Completo do Artigo *</label>
-                    <textarea id="postConteudo" rows="6" required placeholder="Texto completo do artigo..."></textarea>
-                </div>
-                <div class="form-group">
-                    <label>Status *</label>
-                    <select id="postStatus" required>
-                        <option value="Publicado">Publicado</option>
-                        <option value="Rascunho">Rascunho</option>
-                    </select>
-                </div>
-                <button type="submit" class="btn-admin">Salvar Artigo</button>
-            </form>
+        <!-- BOTÃO VOLTAR AO TOPO -->
+        <button type="button" class="btn-voltar-topo" onclick="voltarAoTopo()">⬆️ Voltar ao topo</button>
+    </div>
 
-            <h4>Artigos Cadastrados</h4>
-            <div id="listaArtigosAdmin" class="lista-gerenciamento"></div>
-        </div>
-
-        <!-- GERENCIAR INSTAGRAM -->
-        <div class="admin-section">
-            <h3>Gerenciar Cards do Instagram (Exibidos no Blog)</h3>
-            <form onsubmit="salvarCardInstagram(event)" style="margin-bottom: 30px;">
-                <input type="hidden" id="editInstaIndex" value="">
-                <div class="form-group">
-                    <label>URL da Imagem do Post do Instagram *</label>
-                    <input type="text" id="instaImagem" required placeholder="https://exemplo.com/post.jpg">
-                </div>
-                <div class="form-group">
-                    <label>Link Direto para a Publicação no Instagram *</label>
-                    <input type="url" id="instaLink" required placeholder="https://www.instagram.com/p/...">
-                </div>
-                <button type="submit" class="btn-admin">Salvar Card do Instagram</button>
-            </form>
-
-            <h4>Cards Cadastrados</h4>
-            <div id="listaInstagramAdmin" class="lista-gerenciamento"></div>
+    <!-- MODAL DE PRÉVIA / PERFIL / NOTAS -->
+    <div id="modalGenerico" class="modal-backdrop" onclick="fecharModalBackdrop(event)">
+        <div class="modal-box">
+            <div class="modal-topo">
+                <h3 id="modalGenericoTitulo" style="font-size: 17px; color: var(--cor-dourado); margin: 0;">Detalhes</h3>
+                <button type="button" class="modal-fechar" onclick="fecharModalGenerico()">✖️ Fechar</button>
+            </div>
+            <div id="modalGenericoCorpo"></div>
         </div>
     </div>
 
-    <!-- SCRIPT DO PAINEL ADMIN -->
     <script>
-        function fazerLogin(e) {
-            e.preventDefault();
-            const usuario = document.getElementById('adminUser').value.trim();
-            const senha = document.getElementById('adminSenha').value.trim();
+        const PERFIS = {
+            MASTER: 'Master',
+            CEO: 'Advogada CEO',
+            ADVOGADA: 'Advogada/o Geral',
+            MARKETING: 'Marketing',
+            ASSISTENTE: 'Assistente'
+        };
 
-            if (usuario === 'admin' && senha === 'admin123') {
-                localStorage.setItem('fs_logado', 'true');
-                verificarSessao();
-            } else {
-                alert('Usuário ou senha incorretos.');
+        const MEMBROS_PADRAO = [
+            { id: 'u1', nome: 'Stefania Freitas', usuario: 'stefania', senha: '123'.replace('123', 'master123'), perfil: PERFIS.MASTER, status: 'Ativo', dataCadastro: '01/11/2026 08:00', ultimoAcesso: '30/11/2026 14:00', protegido: true },
+            { id: 'u2', nome: 'Dra. Eliane de Freitas Silqueira', usuario: 'eliane', senha: 'ceo123', perfil: PERFIS.CEO, status: 'Ativo', dataCadastro: '01/11/2026 08:15', ultimoAcesso: '30/11/2026 10:20', protegido: true },
+            { id: 'u3', nome: 'Advogada/o Geral', usuario: 'advogada', senha: 'adv123', perfil: PERFIS.ADVOGADA, status: 'Ativo', dataCadastro: '05/11/2026 09:00', ultimoAcesso: '29/11/2026 16:10', protegido: false },
+            { id: 'u4', nome: 'Equipe de Marketing', usuario: 'marketing', senha: 'mkt123', perfil: PERFIS.MARKETING, status: 'Ativo', dataCadastro: '05/11/2026 09:30', ultimoAcesso: '28/11/2026 11:00', protegido: false },
+            { id: 'u5', nome: 'Assistente Jurídico', usuario: 'assistente', senha: 'ass123', perfil: PERFIS.ASSISTENTE, status: 'Ativo', dataCadastro: '10/11/2026 13:00', ultimoAcesso: '27/11/2026 15:45', protegido: false }
+        ];
+
+        const POSTS_INICIAIS = [];
+
+        const INSTA_INICIAIS = [];
+
+        const LEMBRETES_INICIAIS = [
+            {
+                id: 'l1',
+                data: '2026-11-30',
+                texto: 'Revisar postagens da semana e conferir agenda no painel.',
+                statusLembrete: 'Pendente',
+                nota: ''
+            },
+            {
+                id: 'l2',
+                data: '2026-11-27',
+                texto: 'Validar pauta jurídica de Saúde e Família com a equipe.',
+                statusLembrete: 'Feito',
+                nota: 'Pauta aprovada.'
+            }
+        ];
+
+        let diaAgendaSelecionado = null; // Somente exibe informações ao clicar em um dia
+        let lembreteExpandidoId = null;
+        let acaoSubmitBlogAtual = 'Publicado';
+
+        function montarLogos() {
+            const loginEl = document.getElementById('loginLogoContainer');
+            if (loginEl && !loginEl.querySelector('img')) {
+                loginEl.innerHTML = '<img src="logosemfundo.png" alt="Logo Freitas Silqueira Advocacia" class="login-logo-img" style="height: 56px; max-height: 68px; width: auto; max-width: 220px; object-fit: contain; display: block; margin: 0 auto 6px auto;">';
             }
         }
 
-        function fazerLogout() {
-            localStorage.removeItem('fs_logado');
+        function inicializarDadosSeNecessario() {
+            if (!localStorage.getItem('fs_v6_membros')) localStorage.setItem('fs_v6_membros', JSON.stringify(MEMBROS_PADRAO));
+            if (!localStorage.getItem('fs_v6_blog')) localStorage.setItem('fs_v6_blog', JSON.stringify(POSTS_INICIAIS));
+            if (!localStorage.getItem('fs_v6_insta')) localStorage.setItem('fs_v6_insta', JSON.stringify(INSTA_INICIAIS));
+            if (!localStorage.getItem('fs_v6_lembretes')) localStorage.setItem('fs_v6_lembretes', JSON.stringify(LEMBRETES_INICIAIS));
+        }
+
+        function obterMembros() { return JSON.parse(localStorage.getItem('fs_v6_membros') || '[]'); }
+        function salvarMembros(v) { localStorage.setItem('fs_v6_membros', JSON.stringify(v)); }
+        function obterPostsBlog() { return JSON.parse(localStorage.getItem('fs_v6_blog') || '[]'); }
+        function salvarPostsBlog(v) { localStorage.setItem('fs_v6_blog', JSON.stringify(v)); }
+        function obterCardsInsta() { return JSON.parse(localStorage.getItem('fs_v6_insta') || '[]'); }
+        function salvarCardsInsta(v) { localStorage.setItem('fs_v6_insta', JSON.stringify(v)); }
+        function obterLembretes() { return JSON.parse(localStorage.getItem('fs_v6_lembretes') || '[]'); }
+        function salvarLembretes(v) { localStorage.setItem('fs_v6_lembretes', JSON.stringify(v)); }
+
+        function obterUsuarioLogado() {
+            const raw = sessionStorage.getItem('fs_v6_logado') || localStorage.getItem('fs_v6_logado');
+            return raw ? JSON.parse(raw) : null;
+        }
+
+        function agoraFormatado() {
+            const d = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+
+        function atualizarUltimoAcesso(userId) {
+            const membros = obterMembros();
+            const idx = membros.findIndex(m => m.id === userId);
+            if (idx !== -1) {
+                membros[idx].ultimoAcesso = agoraFormatado();
+                salvarMembros(membros);
+            }
+        }
+
+        function formatarDataBr(iso) {
+            if (!iso) return '-';
+            const p = iso.split('-');
+            return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+        }
+
+        function toIsoDate(d) {
+            const pad = n => String(n).padStart(2, '0');
+            return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        }
+
+        function preencherDemo(usuario, senha) {
+            document.getElementById('adminUser').value = usuario;
+            document.getElementById('adminSenha').value = senha;
+        }
+
+        function fazerLogin(e) {
+            e.preventDefault();
+            inicializarDadosSeNecessario();
+            const usuario = document.getElementById('adminUser').value.trim().toLowerCase();
+            const senha = document.getElementById('adminSenha').value.trim();
+            const encontrado = obterMembros().find(m => m.usuario.toLowerCase() === usuario && m.senha === senha);
+
+            if (!encontrado) { alert('Usuário ou senha inválidos.'); return; }
+            if (encontrado.status === 'Bloqueado') { alert('Este usuário está bloqueado.'); return; }
+
+            encontrado.ultimoAcesso = agoraFormatado();
+            salvarMembros(obterMembros().map(m => m.id === encontrado.id ? encontrado : m));
+
+            const sessao = { id: encontrado.id, nome: encontrado.nome, usuario: encontrado.usuario, perfil: encontrado.perfil };
+            sessionStorage.setItem('fs_v6_logado', JSON.stringify(sessao));
+            localStorage.setItem('fs_v6_logado', JSON.stringify(sessao));
             verificarSessao();
         }
 
+        function fazerLogout() {
+            sessionStorage.removeItem('fs_v6_logado');
+            localStorage.removeItem('fs_v6_logado');
+            verificarSessao();
+        }
+
+        function permissoesDoPerfil(perfil) {
+            const ehMasterOuCeo = (perfil === PERFIS.MASTER || perfil === PERFIS.CEO);
+            return {
+                verGestaoMembros: ehMasterOuCeo,
+                verQuemEstaOnline: ehMasterOuCeo,
+                acaoCompletaEmTodos: ehMasterOuCeo,
+                gerenciarMembros: ehMasterOuCeo,
+                podeEditarOuExcluirPerfisExistentes: perfil === PERFIS.MASTER
+            };
+        }
+
+        function itemPertenceAoUsuario(item, user) {
+            if (!user || !item) return false;
+            if (item.autorId && item.autorId === user.id) return true;
+            if (item.autor && item.autor.toLowerCase() === user.nome.toLowerCase()) return true;
+            return false;
+        }
+
+        function podeMexerNoItem(item) {
+            const user = obterUsuarioLogado();
+            if (!user) return false;
+            if (permissoesDoPerfil(user.perfil).acaoCompletaEmTodos) return true;
+            return itemPertenceAoUsuario(item, user);
+        }
+
         function verificarSessao() {
-            const logado = localStorage.getItem('fs_logado');
-            if (logado === 'true') {
+            inicializarDadosSeNecessario();
+            montarLogos();
+            const user = obterUsuarioLogado();
+            if (user) {
                 document.getElementById('loginScreen').style.display = 'none';
                 document.getElementById('adminPanel').style.display = 'block';
-                carregarListasAdmin();
+                document.getElementById('nomeTopoUsuario').innerText = user.nome;
+                document.getElementById('perfilTopoUsuario').innerText = user.perfil;
+                document.getElementById('nomeBoasVindas').innerText = user.nome;
+                aplicarRestricoes(user.perfil);
+                renderizarTudo();
             } else {
                 document.getElementById('loginScreen').style.display = 'flex';
                 document.getElementById('adminPanel').style.display = 'none';
             }
         }
 
-        function salvarArtigoBlog(e) {
-            e.preventDefault();
-            const index = document.getElementById('editIndex').value;
-            const novoPost = {
-                titulo: document.getElementById('postTitulo').value.trim(),
-                area: document.getElementById('postArea').value,
-                data: document.getElementById('postData').value.trim(),
-                imagem: document.getElementById('postImagem').value.trim(),
-                resumo: document.getElementById('postResumo').value.trim(),
-                conteudo: document.getElementById('postConteudo').value.trim(),
-                status: document.getElementById('postStatus').value
-            };
+        function aplicarRestricoes(perfil) {
+            const perm = permissoesDoPerfil(perfil);
+            const btnMembros = document.getElementById('btnAbaMembros');
+            const abaMembros = document.getElementById('abaMembros');
+            const caixaOnline = document.getElementById('blocoQuemEstaOnlineMasterCeo');
+            const avisoBlog = document.getElementById('avisoPermissaoBlog');
+            const avisoInsta = document.getElementById('avisoPermissaoInsta');
+            const avisoMembros = document.getElementById('avisoPermissaoMembros');
 
-            let posts = JSON.parse(localStorage.getItem('fs_blog_posts') || '[]');
-            if (index === '') {
-                posts.unshift(novoPost);
+            btnMembros.style.display = perm.verGestaoMembros ? 'flex' : 'none';
+            if (!perm.verGestaoMembros && abaMembros.style.display !== 'none') {
+                trocarAba('inicioPainel', document.querySelector('.nav-lateral-btn[data-aba="inicioPainel"]'));
+            }
+            caixaOnline.style.display = perm.verQuemEstaOnline ? 'block' : 'none';
+
+            if (!perm.acaoCompletaEmTodos) {
+                const msg = `🔒 Perfil <strong>${perfil}</strong>: você pode visualizar os demais itens, mas somente pode mexer/alterar/ocultar os seus próprios posts.`;
+                avisoBlog.style.display = 'block'; avisoBlog.innerHTML = msg;
+                avisoInsta.style.display = 'block'; avisoInsta.innerHTML = msg;
             } else {
-                posts[index] = novoPost;
+                avisoBlog.style.display = 'none';
+                avisoInsta.style.display = 'none';
             }
 
-            localStorage.setItem('fs_blog_posts', JSON.stringify(posts));
-            e.target.reset();
-            document.getElementById('editIndex').value = '';
-            carregarListasAdmin();
-            alert('Artigo salvo com sucesso!');
+            if (perfil === PERFIS.CEO) {
+                avisoMembros.style.display = 'block';
+                avisoMembros.innerHTML = '⚖️ <strong>Advogada CEO:</strong> você pode adicionar novos membros e alterar status; perfis já existentes (como Master) não podem ser alterados ou excluídos por este perfil.';
+            } else {
+                avisoMembros.style.display = 'none';
+            }
+        }
+
+        function trocarAba(abaId, btn) {
+            const user = obterUsuarioLogado();
+            const perm = permissoesDoPerfil(user ? user.perfil : '');
+            if (abaId === 'abaMembros' && !perm.verGestaoMembros) return;
+            document.querySelectorAll('.conteudo-aba').forEach(el => el.style.display = 'none');
+            document.querySelectorAll('.nav-lateral-btn').forEach(b => b.classList.remove('ativa'));
+            document.getElementById(abaId).style.display = 'block';
+            if (btn) btn.classList.add('ativa');
+            document.getElementById('menuLateralEsquerdo').classList.remove('aberto-mobile');
+            renderizarTudo();
+        }
+
+        function alternarMenuMobile() {
+            document.getElementById('menuLateralEsquerdo').classList.toggle('aberto-mobile');
+        }
+        function voltarAoTopo() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function alternarCaixaOnline() {
+            const corpo = document.getElementById('conteudoCaixaOnline');
+            const seta = document.getElementById('setaCaixaOnline');
+            const abrir = !corpo.classList.contains('aberto');
+            corpo.classList.toggle('aberto', abrir);
+            seta.innerText = abrir ? '▲ Recolher' : '▼ Expandir';
+        }
+
+        function renderizarQuemEstaOnline() {
+            const user = obterUsuarioLogado();
+            const perm = permissoesDoPerfil(user ? user.perfil : '');
+            const bloco = document.getElementById('blocoQuemEstaOnlineMasterCeo');
+            const lista = document.getElementById('listaQuemEstaOnline');
+            if (!perm.verQuemEstaOnline) { bloco.style.display = 'none'; return; }
+            bloco.style.display = 'block';
+            lista.innerHTML = obterMembros().filter(m => m.status === 'Ativo').map(m => {
+                const ehAtual = user && m.id === user.id;
+                return `<div class="chip-online">🟢 ${m.nome} <small>(${m.perfil}${ehAtual ? ' · Online agora' : ''})</small></div>`;
+            }).join('');
+        }
+
+        function alternarGuiaNavegacao(forcarAberto = null) {
+            const corpo = document.getElementById('conteudoGuiaNavegacao');
+            const seta = document.getElementById('setaGuiaNavegacao');
+            const abrir = forcarAberto !== null ? forcarAberto : !corpo.classList.contains('aberto');
+            corpo.classList.toggle('aberto', abrir);
+            seta.innerText = abrir ? '▲ Recolher' : '▼ Expandir';
+        }
+
+        function abrirGuiaDeNavegacao() {
+            alternarGuiaNavegacao(true);
+            const el = document.getElementById('quadroGuiaNavegacao');
+            if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function classeStatusPost(st) {
+            if (st === 'Publicado') return 'status-publicado';
+            if (st === 'Rascunho') return 'status-rascunho';
+            return 'status-oculto';
+        }
+
+        function gerarBotoesPost(tipo, item, contextoAgenda = false) {
+            const pode = podeMexerNoItem(item);
+            const st = item.status;
+            const btns = [];
+            btns.push(`<button type="button" class="btn-emoji" onclick="visualizarPreviaItem('${tipo}', '${item.id}')">👁️ <span>Visualizar</span></button>`);
+            const acaoEditar = contextoAgenda
+                ? `abrirFormEdicaoAgendamento('${tipo}', '${item.id}')`
+                : `editarItem('${tipo}', '${item.id}')`;
+
+            if (st === 'Rascunho') {
+                btns.push(`<button type="button" class="btn-emoji" ${!pode ? 'disabled' : ''} onclick="alterarStatusPost('${tipo}', '${item.id}', 'Publicado')">🚀 <span>Publicar</span></button>`);
+                btns.push(`<button type="button" class="btn-emoji" ${!pode ? 'disabled' : ''} onclick="${acaoEditar}">✏️ <span>Editar</span></button>`);
+                btns.push(`<button type="button" class="btn-emoji" ${!pode ? 'disabled' : ''} onclick="excluirPost('${tipo}', '${item.id}')">🗑️ <span>Excluir</span></button>`);
+            } else if (st === 'Publicado') {
+                btns.push(`<button type="button" class="btn-emoji" ${!pode ? 'disabled' : ''} onclick="alterarStatusPost('${tipo}', '${item.id}', 'Oculto')">🙈 <span>Ocultar</span></button>`);
+                btns.push(`<button type="button" class="btn-emoji" ${!pode ? 'disabled' : ''} onclick="${acaoEditar}">✏️ <span>Editar</span></button>`);
+            } else {
+                btns.push(`<button type="button" class="btn-emoji" ${!pode ? 'disabled' : ''} onclick="alterarStatusPost('${tipo}', '${item.id}', 'Publicado')">🚀 <span>Publicar</span></button>`);
+                btns.push(`<button type="button" class="btn-emoji" ${!pode ? 'disabled' : ''} onclick="${acaoEditar}">✏️ <span>Editar</span></button>`);
+            }
+            return `<div class="acoes-item">${btns.join('')}</div>`;
+        }
+
+        /* AGENDA: SEG (30/11/26) A SEX (04/12/26) + FILTROS SEMANA, MÊS, PERÍODO, STATUS, RESPONSÁVEL */
+        function aoMudarModoAgenda() {
+            const modo = document.getElementById('filtroModoAgenda').value;
+            const boxPeriodo = document.getElementById('seletorPeriodoAgenda');
+            const boxMes = document.getElementById('seletorMesAgenda');
+            boxPeriodo.classList.toggle('aberto', modo === 'Periodo');
+            boxMes.classList.toggle('aberto', modo === 'Mes');
+            renderizarAgendaSemanaAtual();
+        }
+
+        function limparFiltroPeriodoAgenda() {
+            document.getElementById('periodoDataInicio').value = '';
+            document.getElementById('periodoDataFim').value = '';
+            renderizarAgendaSemanaAtual();
+        }
+
+        function formatarDataCurta2Digitos(iso) {
+            if (!iso) return '';
+            const p = iso.split('-');
+            if (p.length !== 3) return iso;
+            return `${p[2]}/${p[1]}/${p[0].slice(-2)}`;
+        }
+
+        function obterDiasSemanaAtual(isoReferencia = '2026-11-30') {
+            const base = new Date(isoReferencia + 'T12:00:00');
+            const diaSemana = base.getDay(); // 0 = Dom, 1 = Seg...
+            const diffParaSegunda = diaSemana === 0 ? -6 : 1 - diaSemana;
+            const segunda = new Date(base);
+            segunda.setDate(base.getDate() + diffParaSegunda);
+
+            const labelsUteis = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
+            return Array.from({ length: 5 }, (_, idx) => {
+                const d = new Date(segunda);
+                d.setDate(segunda.getDate() + idx);
+                const iso = toIsoDate(d);
+                return {
+                    data: d,
+                    iso,
+                    diaMes: d.getDate(),
+                    nomeCurto: labelsUteis[idx],
+                    rotuloCronologico: `${labelsUteis[idx]} (${formatarDataCurta2Digitos(iso)})`
+                };
+            });
+        }
+
+        function preencherSelectResponsavel() {
+            const sel = document.getElementById('filtroResponsavelAgenda');
+            const atual = sel.value;
+            const todos = [...obterPostsBlog(), ...obterCardsInsta()];
+            const nomes = [...new Set(todos.map(x => x.autor).filter(Boolean))];
+            sel.innerHTML = `<option value="Todos">Responsável: Todos</option>` + nomes.map(n => `<option value="${n}">${n}</option>`).join('');
+            if (nomes.includes(atual)) sel.value = atual;
+        }
+
+        function obterItensAgendaFiltrados() {
+            const modo = document.getElementById('filtroModoAgenda').value;
+            const resp = document.getElementById('filtroResponsavelAgenda').value;
+            const st = document.getElementById('filtroStatusAgenda').value;
+            const dtIni = document.getElementById('periodoDataInicio').value;
+            const dtFim = document.getElementById('periodoDataFim').value;
+            const mesSel = document.getElementById('filtroMesAgenda').value;
+            const diasSemana = obterDiasSemanaAtual('2026-11-30');
+            const semInicio = diasSemana[0].iso;
+            const semFim = diasSemana[4].iso;
+
+            return [...obterPostsBlog().map(p => ({ ...p, tipo: 'Blog' })), ...obterCardsInsta().map(i => ({ ...i, tipo: 'Instagram' }))]
+                .filter(item => {
+                    const okResp = (resp === 'Todos' || item.autor === resp);
+                    const okSt = (st === 'Todos' || item.status === st);
+                    const dItem = item.dataIso || '';
+                    let okModo = true;
+                    if (modo === 'Semana') {
+                        okModo = (!dItem || (dItem >= semInicio && dItem <= semFim));
+                    } else if (modo === 'Mes') {
+                        okModo = (!mesSel || dItem.startsWith(mesSel));
+                    } else if (modo === 'Periodo') {
+                        okModo = (!dtIni || dItem >= dtIni) && (!dtFim || dItem <= dtFim);
+                    }
+                    return okResp && okSt && okModo;
+                })
+                .sort((a, b) => (a.dataIso || '').localeCompare(b.dataIso || ''));
+        }
+
+        function renderizarAgendaSemanaAtual() {
+            preencherSelectResponsavel();
+            const diasSemana = obterDiasSemanaAtual('2026-11-30');
+            const itensFiltrados = obterItensAgendaFiltrados();
+            const contagemPorDia = {};
+            itensFiltrados.forEach(item => {
+                if (item.dataIso) contagemPorDia[item.dataIso] = (contagemPorDia[item.dataIso] || 0) + 1;
+            });
+
+            document.getElementById('tituloSemanaAgenda').innerText =
+                `${diasSemana[0].rotuloCronologico} a ${diasSemana[4].rotuloCronologico}`;
+
+            let html = diasSemana.map(d => {
+                const cls = ['cal-dia'];
+                if (d.iso === '2026-11-30') cls.push('hoje');
+                if (d.iso === diaAgendaSelecionado) cls.push('selecionado');
+                const qtd = contagemPorDia[d.iso] || 0;
+                const badge = qtd > 0 ? `<span class="cal-badge-evento">${qtd}</span>` : '';
+                return `<div class="${cls.join(' ')}" onclick="clicarDiaAgenda('${d.iso}')"><span style="font-size:11px; font-weight:700;">${d.rotuloCronologico}</span>${badge}</div>`;
+            }).join('');
+            document.getElementById('gradeCalendarioAgenda').innerHTML = html;
+
+            const painelDetalhes = document.getElementById('painelDetalhesDiaAgenda');
+            const listaEl = document.getElementById('listaCronologicaAgenda');
+
+            if (!diaAgendaSelecionado) {
+                painelDetalhes.classList.remove('aberto');
+                listaEl.innerHTML = '';
+                return;
+            }
+
+            painelDetalhes.classList.add('aberto');
+            document.getElementById('tituloDetalhesDiaAgenda').innerText = `Informações do dia ${formatarDataBr(diaAgendaSelecionado)}`;
+
+            const itensDoDia = itensFiltrados.filter(item => item.dataIso === diaAgendaSelecionado);
+            if (itensDoDia.length === 0) {
+                listaEl.innerHTML = '<p style="color:#9ca3af; font-size:12px;">Nenhuma postagem agendada para este dia.</p>';
+            } else {
+                listaEl.innerHTML = itensDoDia.map(item => {
+                    const cls = item.status === 'Rascunho' ? 'rascunho' : (item.status === 'Oculto' ? 'oculto' : '');
+                    const ico = item.tipo === 'Blog' ? '📝' : '📸';
+                    return `
+                        <div class="item-gerenciado ${cls}">
+                            <div class="item-info">
+                                <div class="item-topo-meta">
+                                    <span style="color:var(--cor-dourado); font-weight:700;">📅 ${item.data || formatarDataBr(item.dataIso)}</span>
+                                    <span class="tag-tipo">${ico} ${item.tipo}</span>
+                                    <span class="tag-status ${classeStatusPost(item.status)}">${item.status}</span>
+                                </div>
+                                <h4>${item.titulo}</h4>
+                                <div class="item-autor-data">👤 Responsável: <strong>${item.autor}</strong></div>
+                            </div>
+                            ${gerarBotoesPost(item.tipo, item, true)}
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        function clicarDiaAgenda(iso) {
+            if (diaAgendaSelecionado === iso) {
+                diaAgendaSelecionado = null;
+            } else {
+                diaAgendaSelecionado = iso;
+            }
+            renderizarAgendaSemanaAtual();
+        }
+
+        function fecharDetalhesDiaAgenda() {
+            diaAgendaSelecionado = null;
+            renderizarAgendaSemanaAtual();
+        }
+
+        function abrirFormNovoAgendamento(isoPredefinido = '2026-11-30') {
+            document.getElementById('editAgendaItemId').value = '';
+            document.getElementById('editAgendaItemTipoOriginal').value = '';
+            document.getElementById('tituloFormAgendamento').innerText = 'Novo Agendamento';
+            document.getElementById('dataAgendaSelecionada').value = isoPredefinido || '2026-11-30';
+            document.getElementById('tituloAgendaDia').value = '';
+            document.getElementById('tipoAgendaDia').value = 'Blog';
+            document.getElementById('statusAgendaDia').value = 'Rascunho';
+            document.getElementById('formAgendaDiaExpandido').classList.add('aberto');
+        }
+
+        function abrirFormEdicaoAgendamento(tipo, id) {
+            const item = tipo === 'Blog'
+                ? obterPostsBlog().find(x => x.id === id)
+                : obterCardsInsta().find(x => x.id === id);
+            if (!item) return;
+            if (!podeMexerNoItem(item)) {
+                alert('Somente quem publicou pode editar este agendamento (exceto CEO e Master).');
+                return;
+            }
+
+            document.getElementById('editAgendaItemId').value = item.id;
+            document.getElementById('editAgendaItemTipoOriginal').value = tipo;
+            document.getElementById('tituloFormAgendamento').innerText = 'Editar Agendamento';
+            document.getElementById('dataAgendaSelecionada').value = item.dataIso || '2026-11-30';
+            document.getElementById('tituloAgendaDia').value = item.titulo || '';
+            document.getElementById('tipoAgendaDia').value = tipo;
+            document.getElementById('statusAgendaDia').value = item.status || 'Rascunho';
+            document.getElementById('formAgendaDiaExpandido').classList.add('aberto');
+        }
+
+        function fecharFormAgendaDia() {
+            document.getElementById('formAgendaDiaExpandido').classList.remove('aberto');
+            document.getElementById('editAgendaItemId').value = '';
+            document.getElementById('editAgendaItemTipoOriginal').value = '';
+        }
+
+        function salvarAgendamentoDia(e) {
+            e.preventDefault();
+            const user = obterUsuarioLogado();
+            if (!user) return;
+
+            const editId = document.getElementById('editAgendaItemId').value;
+            const tipoOriginal = document.getElementById('editAgendaItemTipoOriginal').value;
+            const iso = document.getElementById('dataAgendaSelecionada').value;
+            const titulo = document.getElementById('tituloAgendaDia').value.trim();
+            const tipo = document.getElementById('tipoAgendaDia').value;
+            const status = document.getElementById('statusAgendaDia').value;
+            if (!titulo || !iso) return;
+
+            if (editId) {
+                const listaOrigem = tipoOriginal === 'Blog' ? obterPostsBlog() : obterCardsInsta();
+                const existente = listaOrigem.find(x => x.id === editId);
+                if (!existente || !podeMexerNoItem(existente)) {
+                    alert('Sem permissão para editar este item.');
+                    return;
+                }
+
+                const atualizado = {
+                    ...existente,
+                    tipo,
+                    titulo,
+                    data: formatarDataBr(iso),
+                    dataIso: iso,
+                    status,
+                    atualizadoEm: agoraFormatado()
+                };
+
+                if (tipoOriginal === tipo) {
+                    if (tipo === 'Blog') {
+                        salvarPostsBlog(obterPostsBlog().map(x => x.id === editId ? atualizado : x));
+                    } else {
+                        salvarCardsInsta(obterCardsInsta().map(x => x.id === editId ? atualizado : x));
+                        aplicarLimiteTresCardsVisiveis();
+                    }
+                } else {
+                    if (tipoOriginal === 'Blog') {
+                        salvarPostsBlog(obterPostsBlog().filter(x => x.id !== editId));
+                        const cards = obterCardsInsta();
+                        cards.push({ ...atualizado, id: 'i_' + Date.now() });
+                        salvarCardsInsta(cards);
+                        aplicarLimiteTresCardsVisiveis();
+                    } else {
+                        salvarCardsInsta(obterCardsInsta().filter(x => x.id !== editId));
+                        const posts = obterPostsBlog();
+                        posts.push({ ...atualizado, id: 'b_' + Date.now(), area: 'Cível', resumo: atualizado.resumo || titulo, conteudoHtml: `<p>${titulo}</p>` });
+                        salvarPostsBlog(posts);
+                    }
+                }
+            } else {
+                const novoItem = {
+                    id: (tipo === 'Blog' ? 'b_' : 'i_') + Date.now(),
+                    tipo,
+                    titulo,
+                    area: 'Cível',
+                    data: formatarDataBr(iso),
+                    dataIso: iso,
+                    imagem: '',
+                    resumo: `Agendado para ${formatarDataBr(iso)}.`,
+                    conteudoHtml: `<p>${titulo}</p>`,
+                    status,
+                    autor: user.nome,
+                    autorPerfil: user.perfil,
+                    autorId: user.id,
+                    atualizadoEm: agoraFormatado()
+                };
+
+                if (tipo === 'Blog') {
+                    const posts = obterPostsBlog();
+                    posts.push(novoItem);
+                    salvarPostsBlog(posts);
+                } else {
+                    const cards = obterCardsInsta();
+                    cards.push(novoItem);
+                    salvarCardsInsta(cards);
+                    aplicarLimiteTresCardsVisiveis();
+                }
+            }
+
+            diaAgendaSelecionado = iso;
+            fecharFormAgendaDia();
+            atualizarUltimoAcesso(user.id);
+            renderizarTudo();
+        }
+
+        /* LEMBRETES DE HOJE */
+        function toggleFormNovoLembrete(forcar = null) {
+            const box = document.getElementById('boxNovoLembrete');
+            const abrir = forcar !== null ? forcar : !box.classList.contains('aberto');
+            box.classList.toggle('aberto', abrir);
+            if (abrir) document.getElementById('novoLembreteData').value = '2026-11-30';
+        }
+
+        function criarNovoLembrete(e) {
+            e.preventDefault();
+            const data = document.getElementById('novoLembreteData').value;
+            const texto = document.getElementById('novoLembreteTexto').value.trim();
+            if (!data || !texto) return;
+            const lista = obterLembretes();
+            lista.push({ id: 'l_' + Date.now(), data, texto, statusLembrete: 'Pendente', nota: '' });
+            salvarLembretes(lista);
+            document.getElementById('novoLembreteTexto').value = '';
+            toggleFormNovoLembrete(false);
+            renderizarLembretes();
+        }
+
+        function alternarGavetaLembrete(id) {
+            lembreteExpandidoId = (lembreteExpandidoId === id) ? null : id;
+            renderizarLembretes();
+        }
+
+        function acaoLembreteFeito(id) {
+            salvarLembretes(obterLembretes().map(l => l.id === id ? { ...l, statusLembrete: 'Feito' } : l));
+            renderizarLembretes();
+        }
+        function acaoLembreteNaoRealizado(id) {
+            salvarLembretes(obterLembretes().map(l => l.id === id ? { ...l, statusLembrete: 'Não realizado' } : l));
+            renderizarLembretes();
+        }
+        function acaoLembreteAlterar(id) {
+            const lista = obterLembretes();
+            const alvo = lista.find(l => l.id === id);
+            if (!alvo) return;
+            const novo = prompt('Alterar informações do lembrete:', alvo.texto);
+            if (novo && novo.trim()) {
+                alvo.texto = novo.trim();
+                salvarLembretes(lista);
+                renderizarLembretes();
+            }
+        }
+        function acaoLembreteNotas(id) {
+            const alvo = obterLembretes().find(l => l.id === id);
+            if (!alvo) return;
+            abrirModalGenerico(`📝 Notas (${formatarDataBr(alvo.data)})`, `
+                <p style="font-size:13px; margin-bottom:10px;"><strong>Informações:</strong> ${alvo.texto}</p>
+                <div class="form-group">
+                    <label>Notas</label>
+                    <textarea id="campoNotaModal" rows="4">${alvo.nota || ''}</textarea>
+                </div>
+                <button type="button" class="btn-admin" onclick="salvarNotaLembrete('${id}')">💾 Salvar Nota</button>
+            `);
+        }
+        function salvarNotaLembrete(id) {
+            const val = document.getElementById('campoNotaModal').value;
+            salvarLembretes(obterLembretes().map(l => l.id === id ? { ...l, nota: val } : l));
+            fecharModalGenerico();
+            renderizarLembretes();
+        }
+        function excluirLembrete(id) {
+            salvarLembretes(obterLembretes().filter(l => l.id !== id));
+            if (lembreteExpandidoId === id) lembreteExpandidoId = null;
+            renderizarLembretes();
+        }
+
+        function renderizarLembretes() {
+            const hojeIso = '2026-11-30';
+            const filtrados = obterLembretes()
+                .filter(l => l.data === hojeIso)
+                .sort((a, b) => a.data.localeCompare(b.data));
+
+            const cont = document.getElementById('listaLembretesLimpa');
+            if (filtrados.length === 0) {
+                cont.innerHTML = '<p style="color:#9ca3af; font-size:12px;">Nenhum lembrete para hoje (30/11/2026).</p>';
+                return;
+            }
+
+            cont.innerHTML = filtrados.map(l => {
+                const st = l.statusLembrete || 'Pendente';
+                const badgeCls = st === 'Feito' ? 'status-feito' : (st === 'Não realizado' ? 'status-naorealizado' : 'status-pendente');
+                const aberto = lembreteExpandidoId === l.id;
+                const notaHtml = l.nota ? `<div class="lembrete-nota-exibida">📝 <strong>Nota:</strong> ${l.nota}</div>` : '';
+
+                return `
+                    <div class="lembrete-item-limpo">
+                        <button type="button" class="lembrete-cabecalho-clicavel" onclick="alternarGavetaLembrete('${l.id}')">
+                            <div class="lembrete-linha-superior">
+                                <span style="color:var(--cor-dourado);">🔔${formatarDataBr(l.data)} -</span>
+                                <span class="tag-status ${badgeCls}">${st}</span>
+                            </div>
+                            <div class="lembrete-resumo-linha">${l.texto}</div>
+                        </button>
+                        <div class="lembrete-gaveta-acoes ${aberto ? 'aberto' : ''}">
+                            ${notaHtml}
+                            <div class="acoes-item">
+                                <button type="button" class="btn-emoji" onclick="acaoLembreteFeito('${l.id}')">✅ <span>Feito</span></button>
+                                <button type="button" class="btn-emoji" onclick="acaoLembreteAlterar('${l.id}')">✏️ <span>Alterar</span></button>
+                                <button type="button" class="btn-emoji" onclick="acaoLembreteNaoRealizado('${l.id}')">❌ <span>Não realizado</span></button>
+                                <button type="button" class="btn-emoji" onclick="acaoLembreteNotas('${l.id}')">📝 <span>Notas</span></button>
+                                <button type="button" class="btn-emoji" onclick="excluirLembrete('${l.id}')">🗑️ <span>Excluir</span></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* TABELA DE HISTÓRICO GERAL */
+        function renderizarTabelaHistoricoGeral() {
+            const limiteDuasSemanasIso = '2026-11-16';
+            const todos = [
+                ...obterPostsBlog().map(p => ({ ...p, tipo: 'Blog' })),
+                ...obterCardsInsta().map(i => ({ ...i, tipo: 'Instagram' }))
+            ]
+                .filter(item => !item.dataIso || item.dataIso >= limiteDuasSemanasIso)
+                .sort((a, b) => (b.dataIso || '').localeCompare(a.dataIso || ''));
+
+            const tbody = document.getElementById('corpoTabelaHistorico');
+            if (todos.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="color:#9ca3af;">Nenhum registro nas últimas 2 semanas.</td></tr>';
+                return;
+            }
+            tbody.innerHTML = todos.map(item => {
+                const ico = item.tipo === 'Blog' ? '📝' : '📸';
+                return `
+                    <tr>
+                        <td>${item.data || formatarDataBr(item.dataIso)}</td>
+                        <td><span class="tag-tipo">${ico} ${item.tipo}</span></td>
+                        <td><strong>${item.titulo}</strong></td>
+                        <td>${item.autor}</td>
+                        <td><span class="tag-status ${classeStatusPost(item.status)}">${item.status}</span></td>
+                        <td>${gerarBotoesPost(item.tipo, item)}</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        /* UPLOAD E EDITOR WORD */
+        function processarUploadImagem(inputEl, hiddenId, previewId) {
+            const file = inputEl.files && inputEl.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                document.getElementById(hiddenId).value = ev.target.result;
+                const img = document.getElementById(previewId);
+                img.src = ev.target.result;
+                img.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function execWord(cmd) { document.getElementById('editorConteudoWord').focus(); document.execCommand(cmd, false, null); }
+        function aplicarFonteWord(fonte) { document.getElementById('editorConteudoWord').focus(); document.execCommand('fontName', false, fonte); }
+        function aplicarTamanhoWord(tam) { document.getElementById('editorConteudoWord').focus(); document.execCommand('fontSize', false, tam); }
+
+        function abrirFormularioBlog() { limparFormBlog(); document.getElementById('boxFormularioBlog').style.display = 'block'; }
+        function fecharFormularioBlog() { document.getElementById('boxFormularioBlog').style.display = 'none'; }
+        function limparFormBlog() {
+            document.getElementById('formBlog').reset();
+            document.getElementById('editBlogId').value = '';
+            document.getElementById('postImagemBase64').value = '';
+            document.getElementById('editorConteudoWord').innerHTML = '';
+            const img = document.getElementById('previaBlogImg');
+            img.src = ''; img.style.display = 'none';
+        }
+        function definirAcaoSubmitBlog(acao) { acaoSubmitBlogAtual = acao; }
+        function submeterArtigoComStatus(statusDesejado) {
+            acaoSubmitBlogAtual = statusDesejado;
+            if (document.getElementById('formBlog').reportValidity()) salvarArtigoBlog({ preventDefault: () => {} }, statusDesejado);
+        }
+        function previaFormularioBlog() {
+            const titulo = document.getElementById('postTitulo').value || 'Sem título';
+            const resumo = document.getElementById('postResumo').value || '';
+            const img = document.getElementById('postImagemBase64').value;
+            const html = document.getElementById('editorConteudoWord').innerHTML || '';
+            abrirModalGenerico(`👁️ Prévia do Artigo`, `
+                <h2 style="font-size:21px; margin-bottom:8px;">${titulo}</h2>
+                <p style="font-size:12px; color:#9ca3af;"><strong>Resumo:</strong> ${resumo}</p>
+                ${img ? `<img src="${img}" alt="Capa" class="previa-img">` : ''}
+                <div class="previa-texto">${html}</div>
+            `);
+        }
+
+        function salvarArtigoBlog(e, statusForcado = null) {
+            e.preventDefault();
+            const user = obterUsuarioLogado();
+            if (!user) return;
+            const editId = document.getElementById('editBlogId').value;
+            const posts = obterPostsBlog();
+            const statusFinal = statusForcado || acaoSubmitBlogAtual || 'Publicado';
+            let autor = user.nome, autorPerfil = user.perfil, autorId = user.id;
+
+            if (editId) {
+                const existente = posts.find(p => p.id === editId);
+                if (existente) {
+                    if (!podeMexerNoItem(existente)) { alert('Somente quem publicou pode alterar este artigo (exceto CEO e Master).'); return; }
+                    autor = existente.autor || autor; autorPerfil = existente.autorPerfil || autorPerfil; autorId = existente.autorId || autorId;
+                }
+            }
+
+            const dataStr = document.getElementById('postData').value.trim();
+            const parts = dataStr.split('/');
+            const iso = parts.length === 3 ? `${parts[2]}-${parts[1].padStart(2,'0')}-${parts[0].padStart(2,'0')}` : '2026-11-30';
+
+            const artigo = {
+                id: editId || ('b_' + Date.now()),
+                tipo: 'Blog',
+                titulo: document.getElementById('postTitulo').value.trim(),
+                area: document.getElementById('postArea').value,
+                data: dataStr,
+                dataIso: iso,
+                imagem: document.getElementById('postImagemBase64').value || (editId ? (posts.find(x => x.id === editId)?.imagem || '') : ''),
+                resumo: document.getElementById('postResumo').value.trim(),
+                conteudoHtml: document.getElementById('editorConteudoWord').innerHTML.trim(),
+                status: statusFinal,
+                autor, autorPerfil, autorId,
+                atualizadoEm: agoraFormatado()
+            };
+
+            if (editId) {
+                const idx = posts.findIndex(p => p.id === editId);
+                if (idx !== -1) posts[idx] = artigo;
+            } else {
+                posts.unshift(artigo);
+            }
+
+            salvarPostsBlog(posts);
+            atualizarUltimoAcesso(user.id);
+            limparFormBlog();
+            fecharFormularioBlog();
+            renderizarTudo();
+            alert('Artigo salvo!');
+        }
+
+        function renderizarAbaBlog() {
+            const posts = obterPostsBlog();
+            const pubEl = document.getElementById('listaPublicacoesBlog');
+            const publicados = posts.filter(p => p.status === 'Publicado');
+            pubEl.innerHTML = publicados.length === 0
+                ? '<p style="color:#9ca3af; font-size:12px;">Nenhum artigo publicado no momento.</p>'
+                : publicados.map(p => `
+                    <div class="item-gerenciado">
+                        <div class="item-info">
+                            <div class="item-topo-meta">
+                                <span class="tag-status status-publicado">${p.status}</span>
+                                <span>${p.area} · ${p.data}</span>
+                            </div>
+                            <h4>${p.titulo}</h4>
+                            <p class="item-resumo">${p.resumo}</p>
+                            <div class="item-autor-data">👤 Publicado por: <strong>${p.autor}</strong></div>
+                        </div>
+                        ${gerarBotoesPost('Blog', p)}
+                    </div>
+                `).join('');
+
+            const tbody = document.getElementById('corpoTabelaBlogHistorico');
+            const hist = posts.filter(p => p.status === 'Publicado' || p.status === 'Oculto');
+            tbody.innerHTML = hist.length === 0
+                ? '<tr><td colspan="5" style="color:#9ca3af;">Sem registros publicados no histórico.</td></tr>'
+                : hist.map(p => `
+                    <tr>
+                        <td>${p.data}</td>
+                        <td><strong>${p.titulo}</strong></td>
+                        <td>${p.autor}</td>
+                        <td><span class="tag-status ${classeStatusPost(p.status)}">${p.status}</span></td>
+                        <td>${gerarBotoesPost('Blog', p)}</td>
+                    </tr>
+                `).join('');
+        }
+
+        function alterarStatusPost(tipo, id, novoStatus) {
+            const user = obterUsuarioLogado();
+            if (!user) return;
+            if (tipo === 'Blog') {
+                const lista = obterPostsBlog();
+                const idx = lista.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                if (!podeMexerNoItem(lista[idx])) { alert('Somente quem publicou pode mexer neste post (exceto CEO e Master).'); return; }
+                lista[idx].status = novoStatus; lista[idx].atualizadoEm = agoraFormatado();
+                salvarPostsBlog(lista);
+            } else {
+                const lista = obterCardsInsta();
+                const idx = lista.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                if (!podeMexerNoItem(lista[idx])) { alert('Somente quem publicou pode mexer neste card (exceto CEO e Master).'); return; }
+                lista[idx].status = novoStatus; lista[idx].atualizadoEm = agoraFormatado();
+                salvarCardsInsta(lista);
+                aplicarLimiteTresCardsVisiveis();
+            }
+            atualizarUltimoAcesso(user.id);
+            renderizarTudo();
+        }
+
+        function excluirPost(tipo, id) {
+            const user = obterUsuarioLogado();
+            if (!user) return;
+            if (tipo === 'Blog') {
+                const lista = obterPostsBlog();
+                const alvo = lista.find(x => x.id === id);
+                if (!alvo || !podeMexerNoItem(alvo)) { alert('Somente quem publicou pode excluir este item (exceto CEO e Master).'); return; }
+                if (!confirm('Excluir este item?')) return;
+                salvarPostsBlog(lista.filter(x => x.id !== id));
+            } else {
+                const lista = obterCardsInsta();
+                const alvo = lista.find(x => x.id === id);
+                if (!alvo || !podeMexerNoItem(alvo)) { alert('Somente quem publicou pode excluir este card (exceto CEO e Master).'); return; }
+                if (!confirm('Excluir este card?')) return;
+                salvarCardsInsta(lista.filter(x => x.id !== id));
+            }
+            atualizarUltimoAcesso(user.id);
+            renderizarTudo();
+        }
+
+        function editarItem(tipo, id) {
+            if (tipo === 'Blog') {
+                const p = obterPostsBlog().find(x => x.id === id);
+                if (!p) return;
+                if (!podeMexerNoItem(p)) { alert('Somente quem publicou pode editar este artigo (exceto CEO e Master).'); return; }
+                trocarAba('abaBlog', document.querySelector('.nav-lateral-btn[data-aba="abaBlog"]'));
+                document.getElementById('boxFormularioBlog').style.display = 'block';
+                document.getElementById('editBlogId').value = p.id;
+                document.getElementById('postTitulo').value = p.titulo;
+                document.getElementById('postArea').value = p.area || '';
+                document.getElementById('postData').value = p.data || '';
+                document.getElementById('postImagemBase64').value = p.imagem || '';
+                document.getElementById('postResumo').value = p.resumo || '';
+                document.getElementById('editorConteudoWord').innerHTML = p.conteudoHtml || '';
+                const imgPrev = document.getElementById('previaBlogImg');
+                if (p.imagem) { imgPrev.src = p.imagem; imgPrev.style.display = 'block'; } else imgPrev.style.display = 'none';
+                voltarAoTopo();
+            } else {
+                const c = obterCardsInsta().find(x => x.id === id);
+                if (!c) return;
+                if (!podeMexerNoItem(c)) { alert('Somente quem publicou pode editar este card (exceto CEO e Master).'); return; }
+                trocarAba('abaInstagram', document.querySelector('.nav-lateral-btn[data-aba="abaInstagram"]'));
+                document.getElementById('boxFormularioInsta').style.display = 'block';
+                document.getElementById('editInstaId').value = c.id;
+                document.getElementById('instaTitulo').value = c.titulo;
+                document.getElementById('instaImagemBase64').value = c.imagem || '';
+                document.getElementById('instaStatus').value = c.status || 'Publicado';
+                const imgPrev = document.getElementById('previaInstaImg');
+                if (c.imagem) { imgPrev.src = c.imagem; imgPrev.style.display = 'block'; } else imgPrev.style.display = 'none';
+                voltarAoTopo();
+            }
+        }
+
+        /* CARDS DO INSTAGRAM */
+        function abrirFormularioInsta() { limparFormInsta(); document.getElementById('boxFormularioInsta').style.display = 'block'; }
+        function fecharFormularioInsta() { document.getElementById('boxFormularioInsta').style.display = 'none'; }
+        function limparFormInsta() {
+            document.getElementById('formInsta').reset();
+            document.getElementById('editInstaId').value = '';
+            document.getElementById('instaImagemBase64').value = '';
+            const img = document.getElementById('previaInstaImg');
+            img.src = ''; img.style.display = 'none';
+        }
+
+        function aplicarLimiteTresCardsVisiveis() {
+            const lista = obterCardsInsta();
+            const publicados = lista.filter(c => c.status === 'Publicado');
+            if (publicados.length > 3) {
+                const idsManter = new Set(publicados.slice(-3).map(x => x.id));
+                salvarCardsInsta(lista.map(c => (c.status === 'Publicado' && !idsManter.has(c.id)) ? { ...c, status: 'Oculto' } : c));
+            }
         }
 
         function salvarCardInstagram(e) {
             e.preventDefault();
-            const index = document.getElementById('editInstaIndex').value;
-            const novoInsta = {
-                imagem: document.getElementById('instaImagem').value.trim(),
-                link: document.getElementById('instaLink').value.trim()
+            const user = obterUsuarioLogado();
+            if (!user) return;
+            const editId = document.getElementById('editInstaId').value;
+            const lista = obterCardsInsta();
+            const statusEscolhido = document.getElementById('instaStatus').value;
+            let autor = user.nome, autorPerfil = user.perfil, autorId = user.id;
+
+            if (editId) {
+                const existente = lista.find(x => x.id === editId);
+                if (existente) {
+                    if (!podeMexerNoItem(existente)) { alert('Somente quem publicou pode alterar este card (exceto CEO e Master).'); return; }
+                    autor = existente.autor || autor; autorPerfil = existente.autorPerfil || autorPerfil; autorId = existente.autorId || autorId;
+                }
+            }
+
+            const imgBase64 = document.getElementById('instaImagemBase64').value || (editId ? (lista.find(x => x.id === editId)?.imagem || '') : '');
+            if (!imgBase64) { alert('Selecione uma imagem do celular ou computador.'); return; }
+
+            const card = {
+                id: editId || ('i_' + Date.now()),
+                tipo: 'Instagram',
+                titulo: document.getElementById('instaTitulo').value.trim(),
+                data: '30/11/2026',
+                dataIso: '2026-11-30',
+                imagem: imgBase64,
+                status: statusEscolhido,
+                autor, autorPerfil, autorId,
+                atualizadoEm: agoraFormatado()
             };
 
-            let insta = JSON.parse(localStorage.getItem('fs_insta_ativos') || '[]');
-            if (index === '') {
-                insta.unshift(novoInsta);
+            if (editId) {
+                const idx = lista.findIndex(x => x.id === editId);
+                if (idx !== -1) lista[idx] = card;
             } else {
-                insta[index] = novoInsta;
+                lista.push(card);
             }
 
-            localStorage.setItem('fs_insta_ativos', JSON.stringify(insta));
-            e.target.reset();
-            document.getElementById('editInstaIndex').value = '';
-            carregarListasAdmin();
-            alert('Card do Instagram salvo com sucesso!');
+            salvarCardsInsta(lista);
+            aplicarLimiteTresCardsVisiveis();
+            atualizarUltimoAcesso(user.id);
+            limparFormInsta();
+            fecharFormularioInsta();
+            renderizarTudo();
+            alert('Card salvo! O site mantém sempre até 3 cards visíveis.');
         }
 
-        function carregarListasAdmin() {
-            // Carregar Artigos
-            const posts = JSON.parse(localStorage.getItem('fs_blog_posts') || '[]');
-            const containerArtigos = document.getElementById('listaArtigosAdmin');
-            if (posts.length === 0) {
-                containerArtigos.innerHTML = '<span style="color: #777; font-size: 13px;">Nenhum artigo cadastrado.</span>';
-            } else {
-                let htmlArtigos = '';
-                posts.forEach((p, idx) => {
-                    htmlArtigos += `
-                        <div class="item-gerenciado">
-                            <div>
-                                <h4>${p.titulo}</h4>
-                                <span>Área: ${p.area} · Status: ${p.status}</span>
+        function renderizarAbaInstagram() {
+            const lista = obterCardsInsta();
+            const atuais = lista.filter(c => c.status === 'Publicado').slice(-3);
+
+            const atuaisEl = document.getElementById('listaCardsAtuaisInstagram');
+            atuaisEl.innerHTML = atuais.length === 0
+                ? '<p style="color:#9ca3af; font-size:12px;">Nenhum card visível no momento.</p>'
+                : atuais.map(c => `
+                    <div class="card-visivel-item">
+                        <div>
+                            <div class="item-topo-meta">
+                                <span class="tag-status status-publicado">Visível no Site</span>
+                                <span>🕒 ${c.atualizadoEm}</span>
                             </div>
-                            <div class="acoes-item">
-                                <button class="btn-acao editar" onclick="editarArtigo(${idx})">Editar</button>
-                                <button class="btn-acao deletar" onclick="deletarArtigo(${idx})">Excluir</button>
-                            </div>
+                            <h4>${c.titulo}</h4>
+                            ${c.imagem ? `<img src="${c.imagem}" alt="${c.titulo}" class="previa-img" style="max-height:130px; margin:8px 0;">` : ''}
+                            <div class="item-autor-data">👤 Responsável: <strong>${c.autor}</strong></div>
                         </div>
-                    `;
-                });
-                containerArtigos.innerHTML = htmlArtigos;
-            }
-
-            // Carregar Instagram
-            const insta = JSON.parse(localStorage.getItem('fs_insta_ativos') || '[]');
-            const containerInsta = document.getElementById('listaInstagramAdmin');
-            if (insta.length === 0) {
-                containerInsta.innerHTML = '<span style="color: #777; font-size: 13px;">Nenhum card do Instagram cadastrado.</span>';
-            } else {
-                let htmlInsta = '';
-                insta.forEach((item, idx) => {
-                    htmlInsta += `
-                        <div class="item-gerenciado">
-                            <div>
-                                <h4>Card #${idx + 1}</h4>
-                                <span><a href="${item.link}" target="_blank" style="color: var(--cor-dourado);">Ver Link</a></span>
-                            </div>
-                            <div class="acoes-item">
-                                <button class="btn-acao deletar" onclick="deletarInstagram(${idx})">Excluir</button>
-                            </div>
+                        <div class="acoes-item-abaixo-card">
+                            ${gerarBotoesPost('Instagram', c)}
                         </div>
-                    `;
+                    </div>
+                `).join('');
+
+            const tbody = document.getElementById('corpoTabelaInstaHistorico');
+            tbody.innerHTML = lista.length === 0
+                ? '<tr><td colspan="5" style="color:#9ca3af;">Nenhum card no histórico.</td></tr>'
+                : lista.slice().reverse().map(c => `
+                    <tr>
+                        <td>${c.atualizadoEm}</td>
+                        <td><strong>${c.titulo}</strong></td>
+                        <td>${c.autor}</td>
+                        <td><span class="tag-status ${classeStatusPost(c.status)}">${c.status}</span></td>
+                        <td>${gerarBotoesPost('Instagram', c)}</td>
+                    </tr>
+                `).join('');
+        }
+
+        /* GESTÃO DE MEMBROS EM TABELA */
+        function alternarVisibilidadeSenha(inputId, btn) {
+            const inp = document.getElementById(inputId);
+            if (!inp) return;
+            const mostrar = inp.type === 'password';
+            inp.type = mostrar ? 'text' : 'password';
+            if (btn) btn.textContent = mostrar ? '🙈' : '👁️';
+        }
+
+        function alternarSenhaLinhaMembro(id) {
+            const el = document.getElementById('senhaLinha_' + id);
+            if (!el) return;
+            el.dataset.visivel = el.dataset.visivel === '1' ? '0' : '1';
+            renderizarMembros();
+        }
+
+        function editarSenhaMembroMaster(id) {
+            const user = obterUsuarioLogado();
+            if (!user || user.perfil !== PERFIS.MASTER) {
+                alert('Apenas o perfil Master pode ver e editar as senhas de todos os membros.');
+                return;
+            }
+            const membros = obterMembros();
+            const alvo = membros.find(m => m.id === id);
+            if (!alvo) return;
+            const novaSenha = prompt(`Nova senha para ${alvo.nome} (@${alvo.usuario}):`, alvo.senha || '');
+            if (novaSenha !== null && novaSenha.trim() !== '') {
+                alvo.senha = novaSenha.trim();
+                salvarMembros(membros);
+                renderizarMembros();
+                alert('Senha atualizada com sucesso!');
+            }
+        }
+
+        function abrirFormularioMembro() { limparFormMembro(); document.getElementById('boxFormularioMembro').style.display = 'block'; }
+        function cancelarFormMembro() { limparFormMembro(); document.getElementById('boxFormularioMembro').style.display = 'none'; }
+        function limparFormMembro() {
+            document.getElementById('formMembro').reset();
+            document.getElementById('editMembroId').value = '';
+            const inpSenha = document.getElementById('membroSenha');
+            if (inpSenha) inpSenha.type = 'password';
+            const btnOlho = inpSenha?.parentElement?.querySelector('.btn-olho-senha');
+            if (btnOlho) btnOlho.textContent = '👁️';
+        }
+
+        function salvarMembroForm(e) {
+            e.preventDefault();
+            const user = obterUsuarioLogado();
+            const perm = permissoesDoPerfil(user ? user.perfil : '');
+            if (!perm.gerenciarMembros) { alert('Apenas Master e Advogada CEO podem gerenciar membros.'); return; }
+
+            const editId = document.getElementById('editMembroId').value;
+            const nome = document.getElementById('membroNome').value.trim();
+            const usuario = document.getElementById('membroUsuario').value.trim().toLowerCase();
+            const senha = document.getElementById('membroSenha').value.trim();
+            const perfil = document.getElementById('membroPerfil').value;
+            const membros = obterMembros();
+
+            if (editId) {
+                const alvo = membros.find(m => m.id === editId);
+                if (!alvo) return;
+                if (user.perfil === PERFIS.CEO && (alvo.perfil === PERFIS.MASTER || alvo.protegido)) {
+                    alert('Como Advogada CEO, você não pode alterar perfis já existentes (especialmente o Master).');
+                    return;
+                }
+                alvo.nome = nome; alvo.usuario = usuario; alvo.senha = senha;
+                if (perm.podeEditarOuExcluirPerfisExistentes) alvo.perfil = perfil;
+                alvo.ultimoAcesso = agoraFormatado();
+            } else {
+                if (membros.some(m => m.usuario.toLowerCase() === usuario)) { alert('Já existe um usuário com este login.'); return; }
+                membros.push({
+                    id: 'u_' + Date.now(), nome, usuario, senha, perfil,
+                    status: 'Ativo', dataCadastro: agoraFormatado(), ultimoAcesso: 'Nunca acessou', protegido: false
                 });
-                containerInsta.innerHTML = htmlInsta;
+            }
+
+            salvarMembros(membros);
+            cancelarFormMembro();
+            renderizarMembros();
+            renderizarQuemEstaOnline();
+        }
+
+        function bloquearDesbloquearMembro(id) {
+            const user = obterUsuarioLogado();
+            const membros = obterMembros();
+            const alvo = membros.find(m => m.id === id);
+            if (!alvo) return;
+            if (user.perfil === PERFIS.CEO && (alvo.perfil === PERFIS.MASTER || alvo.protegido)) {
+                alert('Como Advogada CEO, você não pode bloquear/alterar perfis já existentes (especialmente o Master).');
+                return;
+            }
+            if (alvo.perfil === PERFIS.MASTER && user.perfil !== PERFIS.MASTER) { alert('O perfil Master não pode ser bloqueado.'); return; }
+            alvo.status = alvo.status === 'Bloqueado' ? 'Ativo' : 'Bloqueado';
+            salvarMembros(membros);
+            renderizarMembros();
+            renderizarQuemEstaOnline();
+        }
+
+        function excluirMembro(id) {
+            const user = obterUsuarioLogado();
+            const perm = permissoesDoPerfil(user ? user.perfil : '');
+            const membros = obterMembros();
+            const alvo = membros.find(m => m.id === id);
+            if (!alvo) return;
+            if (!perm.podeEditarOuExcluirPerfisExistentes || alvo.perfil === PERFIS.MASTER) {
+                alert('Você não tem permissão para excluir este membro (especialmente o Master).');
+                return;
+            }
+            if (!confirm(`Excluir o membro ${alvo.nome}?`)) return;
+            salvarMembros(membros.filter(m => m.id !== id));
+            renderizarMembros();
+            renderizarQuemEstaOnline();
+        }
+
+        function editarMembro(id) {
+            const user = obterUsuarioLogado();
+            const perm = permissoesDoPerfil(user ? user.perfil : '');
+            const alvo = obterMembros().find(m => m.id === id);
+            if (!alvo) return;
+            if (user.perfil === PERFIS.CEO && (alvo.perfil === PERFIS.MASTER || alvo.protegido)) {
+                alert('Como Advogada CEO, você não pode editar perfis já existentes (especialmente o Master).');
+                return;
+            }
+            if (!perm.gerenciarMembros) return;
+            document.getElementById('boxFormularioMembro').style.display = 'block';
+            document.getElementById('editMembroId').value = alvo.id;
+            document.getElementById('membroNome').value = alvo.nome;
+            document.getElementById('membroUsuario').value = alvo.usuario;
+            document.getElementById('membroSenha').value = alvo.senha;
+            document.getElementById('membroPerfil').value = alvo.perfil;
+            document.getElementById('membroPerfil').disabled = !perm.podeEditarOuExcluirPerfisExistentes;
+        }
+
+        function visualizarPerfilMembro(id) {
+            const user = obterUsuarioLogado();
+            const ehMaster = user && user.perfil === PERFIS.MASTER;
+            const m = obterMembros().find(x => x.id === id);
+            if (!m) return;
+            const senhaHtml = ehMaster
+                ? `<p style="font-size:13px; margin-bottom:6px;"><strong>Senha:</strong> <code style="color:var(--cor-dourado);">${m.senha || ''}</code> <button type="button" class="btn-emoji" onclick="editarSenhaMembroMaster('${m.id}'); visualizarPerfilMembro('${m.id}');">🔑 <span>Editar Senha</span></button></p>`
+                : '';
+            abrirModalGenerico(`👤 Perfil de ${m.nome}`, `
+                <p style="font-size:13px; margin-bottom:6px;"><strong>Nome:</strong> ${m.nome}</p>
+                <p style="font-size:13px; margin-bottom:6px;"><strong>Usuário:</strong> @${m.usuario}</p>
+                ${senhaHtml}
+                <p style="font-size:13px; margin-bottom:6px;"><strong>Nível de Acesso:</strong> ${m.perfil}</p>
+                <p style="font-size:13px; margin-bottom:6px;"><strong>Status:</strong> ${m.status}</p>
+                <p style="font-size:13px; margin-bottom:6px;"><strong>Data de Cadastro:</strong> ${m.dataCadastro || '-'}</p>
+                <p style="font-size:13px;"><strong>Último Acesso:</strong> ${m.ultimoAcesso || '-'}</p>
+            `);
+        }
+
+        function renderizarMembros() {
+            const user = obterUsuarioLogado();
+            const ehMaster = user && user.perfil === PERFIS.MASTER;
+            const perm = permissoesDoPerfil(user ? user.perfil : '');
+            const membros = obterMembros();
+            const tbody = document.getElementById('corpoTabelaMembros');
+
+            const estadosVisiveis = {};
+            membros.forEach(m => {
+                const prev = document.getElementById('senhaLinha_' + m.id);
+                estadosVisiveis[m.id] = prev ? prev.dataset.visivel === '1' : false;
+            });
+
+            tbody.innerHTML = membros.map(m => {
+                const ehMembroMaster = m.perfil === PERFIS.MASTER;
+                const bloqueadoCEO = user && user.perfil === PERFIS.CEO && (ehMembroMaster || m.protegido);
+                const statusCls = m.status === 'Bloqueado' ? 'status-bloqueado' : 'status-ativo';
+                const labelBloq = m.status === 'Bloqueado' ? '🔓 Desbloquear' : '🔒 Bloquear';
+                const visivel = estadosVisiveis[m.id] ? '1' : '0';
+                const textoSenha = visivel === '1' ? (m.senha || '') : '••••••••';
+                const emojiOlho = visivel === '1' ? '🙈' : '👁️';
+
+                const senhaColHtml = ehMaster
+                    ? `<div style="margin-top:4px; display:inline-flex; align-items:center; gap:6px; background:#121622; padding:2px 8px; border-radius:4px; border:1px solid #2b3245;">
+                           <span id="senhaLinha_${m.id}" data-visivel="${visivel}" style="font-size:11px; color:var(--cor-dourado); font-family:monospace;">🔑 ${textoSenha}</span>
+                           <button type="button" class="btn-olho-senha" style="position:static; padding:1px 4px; font-size:13px;" onclick="alternarSenhaLinhaMembro('${m.id}')" title="Exibir ou ocultar senha">${emojiOlho}</button>
+                           <button type="button" class="btn-emoji" style="padding:2px 6px; font-size:10px;" onclick="editarSenhaMembroMaster('${m.id}')" title="Editar senha">✏️ <span>Senha</span></button>
+                       </div>`
+                    : '';
+
+                return `
+                    <tr>
+                        <td><strong>${m.nome}</strong></td>
+                        <td style="color:#9ca3af;"><div>@${m.usuario}</div>${senhaColHtml}</td>
+                        <td><span class="tag-tipo">${m.perfil}</span></td>
+                        <td>
+                            <div>📅 Cad.: <strong>${m.dataCadastro || '-'}</strong></div>
+                            <div>🕒 Últ.: <strong>${m.ultimoAcesso || '-'}</strong></div>
+                        </td>
+                        <td><span class="tag-status ${statusCls}">${m.status}</span></td>
+                        <td>
+                            <div class="acoes-item">
+                                <button type="button" class="btn-emoji" onclick="visualizarPerfilMembro('${m.id}')">👁️ <span>Perfil</span></button>
+                                <button type="button" class="btn-emoji" ${bloqueadoCEO ? 'disabled' : ''} onclick="editarMembro('${m.id}')">✏️ <span>Editar</span></button>
+                                <button type="button" class="btn-emoji" ${bloqueadoCEO || ehMembroMaster ? 'disabled' : ''} onclick="bloquearDesbloquearMembro('${m.id}')">${labelBloq}</button>
+                                <button type="button" class="btn-emoji" ${!perm.podeEditarOuExcluirPerfisExistentes || ehMembroMaster ? 'disabled' : ''} onclick="excluirMembro('${m.id}')">🗑️ <span>Excluir</span></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function visualizarPreviaItem(tipo, id) {
+            if (tipo === 'Blog') {
+                const p = obterPostsBlog().find(x => x.id === id);
+                if (!p) return;
+                abrirModalGenerico(`👁️ ${p.titulo}`, `
+                    <p style="font-size:12px; color:#9ca3af; margin-bottom:8px;"><strong>Área:</strong> ${p.area || '-'} · <strong>Autor:</strong> ${p.autor}</p>
+                    ${p.imagem ? `<img src="${p.imagem}" alt="Capa" class="previa-img">` : ''}
+                    <div class="previa-texto">${p.conteudoHtml || p.resumo || ''}</div>
+                `);
+            } else {
+                const c = obterCardsInsta().find(x => x.id === id);
+                if (!c) return;
+                abrirModalGenerico(`👁️ ${c.titulo}`, `
+                    <p style="font-size:12px; color:#9ca3af; margin-bottom:8px;"><strong>Responsável:</strong> ${c.autor}</p>
+                    ${c.imagem ? `<img src="${c.imagem}" alt="Card" class="previa-img">` : ''}
+                `);
             }
         }
 
-        function editarArtigo(idx) {
-            const posts = JSON.parse(localStorage.getItem('fs_blog_posts') || '[]');
-            const p = posts[idx];
-            if (!p) return;
-
-            document.getElementById('editIndex').value = idx;
-            document.getElementById('postTitulo').value = p.titulo;
-            document.getElementById('postArea').value = p.area;
-            document.getElementById('postData').value = p.data;
-            document.getElementById('postImagem').value = p.imagem || '';
-            document.getElementById('postResumo').value = p.resumo;
-            document.getElementById('postConteudo').value = p.conteudo;
-            document.getElementById('postStatus').value = p.status;
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        function abrirModalGenerico(titulo, htmlCorpo) {
+            document.getElementById('modalGenericoTitulo').innerText = titulo;
+            document.getElementById('modalGenericoCorpo').innerHTML = htmlCorpo;
+            document.getElementById('modalGenerico').classList.add('aberto');
         }
+        function fecharModalGenerico() { document.getElementById('modalGenerico').classList.remove('aberto'); }
+        function fecharModalBackdrop(e) { if (e.target.id === 'modalGenerico') fecharModalGenerico(); }
 
-        function deletarArtigo(idx) {
-            if (confirm('Deseja realmente excluir este artigo?')) {
-                let posts = JSON.parse(localStorage.getItem('fs_blog_posts') || '[]');
-                posts.splice(idx, 1);
-                localStorage.setItem('fs_blog_posts', JSON.stringify(posts));
-                carregarListasAdmin();
-            }
-        }
-
-        function deletarInstagram(idx) {
-            if (confirm('Deseja realmente excluir este card do Instagram?')) {
-                let insta = JSON.parse(localStorage.getItem('fs_insta_ativos') || '[]');
-                insta.splice(idx, 1);
-                localStorage.setItem('fs_insta_ativos', JSON.stringify(insta));
-                carregarListasAdmin();
-            }
+        function renderizarTudo() {
+            renderizarQuemEstaOnline();
+            renderizarLembretes();
+            renderizarAgendaSemanaAtual();
+            renderizarTabelaHistoricoGeral();
+            renderizarAbaBlog();
+            renderizarAbaInstagram();
+            renderizarMembros();
         }
 
         window.addEventListener('DOMContentLoaded', verificarSessao);

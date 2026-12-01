@@ -1017,6 +1017,7 @@
                 <div class="titulo-topo-painel">Painel de Controle Administrativo do Blog · Freitas Silqueira</div>
             </div>
             <div class="topbar-direita">
+                <button type="button" onclick="gerarEDownloadDadosJson()" class="btn-secundario" title="Baixar dados.json atualizado para subir na raiz do GitHub">⬇️ Baixar dados.json</button>
                 <div class="sessao-topo-texto">
                     <span id="nomeTopoUsuario">Stefania Freitas</span>
                     <span class="perfil-sep">|</span>
@@ -1045,7 +1046,7 @@
                     <div class="boas-vindas-box">
                         <h2>Seja bem-vindo(a), <span id="nomeBoasVindas"></span>!</h2>
                         <p>
-                            Aqui você pode gerenciar a área do blog e os conteúdos do escritório; caso tenha dúvidas, consulte o
+                            Aqui você pode gerenciar a área do blog e os conteúdos do escritório (ao publicar ou alterar itens, o arquivo <strong>dados.json</strong> é baixado para você subir na raiz do GitHub); caso tenha dúvidas, consulte o
                             <button type="button" class="link-guia-inline" onclick="abrirGuiaDeNavegacao()">Guia de Navegação clicando aqui</button>.
                         </p>
 
@@ -1212,6 +1213,7 @@
                                 <li><strong>📸 Cards do Instagram:</strong> Cadastre o link da publicação e a imagem do card (mantendo até 3 cards visíveis), com a imagem abrindo o link da publicação ao clicar.</li>
                                 <li><strong>👥 Gestão de Membros:</strong> O perfil <strong>Master</strong> pode visualizar e editar as senhas de todos os membros utilizando o símbolo de máscara (<strong>🎭</strong>).</li>
                                 <li><strong>Histórico em Tabela:</strong> Exibe os registros em tabela com permissões por autoria (exceto Master e Advogada CEO).</li>
+                                <li><strong>Publicação no Site (dados.json):</strong> Ao salvar ou alterar status de posts/cards, o painel comprime as imagens e baixa o <strong>dados.json</strong> para você enviar na raiz do repositório GitHub.</li>
                                 <li><strong>Botão Voltar ao Topo:</strong> Exibe o ícone <strong>⬆️</strong> ao rolar a página para retornar rapidamente ao topo.</li>
                                 <li><strong>Suporte:</strong> Caso necessário, procure a <strong>Gerente Stefania Freitas</strong>.</li>
                             </ul>
@@ -1486,11 +1488,11 @@
         };
 
         const MEMBROS_PADRAO = [
-            { id: 'u1', nome: 'Stefania Freitas', usuario: 'stefania', senha: '123'.replace('123', 'master123'), perfil: PERFIS.MASTER, status: 'Ativo', dataCadastro: '01/11/2026 08:00', ultimoAcesso: '30/11/2026 14:00', protegido: true },
-            { id: 'u2', nome: 'Dra. Eliane de Freitas Silqueira', usuario: 'eliane', senha: 'ceo123', perfil: PERFIS.CEO, status: 'Ativo', dataCadastro: '01/11/2026 08:15', ultimoAcesso: '30/11/2026 10:20', protegido: true },
-            { id: 'u3', nome: 'Advogada/o Geral', usuario: 'advogada', senha: 'adv123', perfil: PERFIS.ADVOGADA, status: 'Ativo', dataCadastro: '05/11/2026 09:00', ultimoAcesso: '29/11/2026 16:10', protegido: false },
-            { id: 'u4', nome: 'Equipe de Marketing', usuario: 'marketing', senha: 'mkt123', perfil: PERFIS.MARKETING, status: 'Ativo', dataCadastro: '05/11/2026 09:30', ultimoAcesso: '28/11/2026 11:00', protegido: false },
-            { id: 'u5', nome: 'Assistente Jurídico', usuario: 'assistente', senha: 'ass123', perfil: PERFIS.ASSISTENTE, status: 'Ativo', dataCadastro: '10/11/2026 13:00', ultimoAcesso: '27/11/2026 15:45', protegido: false }
+            { id: 'u1', nome: 'Stefania Freitas', usuario: 'stefania', senha: '', perfil: PERFIS.MASTER, status: 'Ativo', dataCadastro: '01/11/2026 08:00', ultimoAcesso: '30/11/2026 14:00', protegido: true },
+            { id: 'u2', nome: 'Dra. Eliane de Freitas Silqueira', usuario: 'eliane', senha: '', perfil: PERFIS.CEO, status: 'Ativo', dataCadastro: '01/11/2026 08:15', ultimoAcesso: '30/11/2026 10:20', protegido: true },
+            { id: 'u3', nome: 'Advogada/o Geral', usuario: 'advogada', senha: '', perfil: PERFIS.ADVOGADA, status: 'Ativo', dataCadastro: '05/11/2026 09:00', ultimoAcesso: '29/11/2026 16:10', protegido: false },
+            { id: 'u4', nome: 'Equipe de Marketing', usuario: 'marketing', senha: '', perfil: PERFIS.MARKETING, status: 'Ativo', dataCadastro: '05/11/2026 09:30', ultimoAcesso: '28/11/2026 11:00', protegido: false },
+            { id: 'u5', nome: 'Assistente Jurídico', usuario: 'assistente', senha: '', perfil: PERFIS.ASSISTENTE, status: 'Ativo', dataCadastro: '10/11/2026 13:00', ultimoAcesso: '27/11/2026 15:45', protegido: false }
         ];
 
         const POSTS_INICIAIS = [];
@@ -1573,6 +1575,59 @@
         function obterLembretes() { return JSON.parse(localStorage.getItem('fs_v8_lembretes') || '[]'); }
         function salvarLembretes(v) { localStorage.setItem('fs_v8_lembretes', JSON.stringify(v)); }
 
+        /**
+         * Comprime imagem Base64 ou File para manter o tamanho leve e sem cortes.
+         */
+        function comprimirDataUrlImagem(srcData, larguraMax = 900, qualidade = 0.75) {
+            return new Promise((resolve) => {
+                if (!srcData || typeof srcData !== 'string' || !srcData.startsWith('data:image/')) {
+                    resolve(srcData || '');
+                    return;
+                }
+                const img = new Image();
+                img.onload = () => {
+                    let largura = img.naturalWidth || img.width;
+                    let altura = img.naturalHeight || img.height;
+                    if (largura > larguraMax) {
+                        altura = Math.round((altura * larguraMax) / largura);
+                        largura = larguraMax;
+                    }
+                    const canvas = document.createElement('canvas');
+                    canvas.width = largura;
+                    canvas.height = altura;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, largura, altura);
+                    resolve(canvas.toDataURL('image/jpeg', qualidade));
+                };
+                img.onerror = () => resolve(srcData);
+                img.src = srcData;
+            });
+        }
+
+        /**
+         * Gera e baixa o arquivo dados.json com os posts publicados do blog e
+         * até 3 cards publicados do Instagram para subir na raiz do GitHub.
+         */
+        function gerarEDownloadDadosJson() {
+            const blogPublicados = obterPostsBlog().filter((p) => p && p.status === 'Publicado');
+            const instaPublicados = obterCardsInsta().filter((c) => c && c.status === 'Publicado').slice(-3);
+
+            const payload = {
+                blog: blogPublicados,
+                instagram: instaPublicados
+            };
+
+            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'dados.json';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+        }
+
         function obterUsuarioLogado() {
             const raw = sessionStorage.getItem('fs_v8_logado') || localStorage.getItem('fs_v8_logado');
             return raw ? JSON.parse(raw) : null;
@@ -1609,7 +1664,18 @@
             inicializarDadosSeNecessario();
             const usuario = document.getElementById('adminUser').value.trim().toLowerCase();
             const senha = document.getElementById('adminSenha').value.trim();
-            const encontrado = obterMembros().find(m => m.usuario.toLowerCase() === usuario && m.senha === senha);
+            const membros = obterMembros();
+            let encontrado = membros.find(m => m.usuario.toLowerCase() === usuario && m.senha && m.senha === senha);
+
+            // Permite primeiro acesso se o membro ainda não tiver senha configurada e informar uma senha
+            if (!encontrado && senha) {
+                const semSenha = membros.find(m => m.usuario.toLowerCase() === usuario && !m.senha);
+                if (semSenha) {
+                    semSenha.senha = senha;
+                    salvarMembros(membros);
+                    encontrado = semSenha;
+                }
+            }
 
             if (!encontrado) { alert('Usuário ou senha inválidos.'); return; }
             if (encontrado.status === 'Bloqueado') { alert('Este usuário está bloqueado.'); return; }
@@ -2091,6 +2157,7 @@
             fecharFormAgendaDia();
             atualizarUltimoAcesso(user.id);
             renderizarTudo();
+            if (status === 'Publicado') gerarEDownloadDadosJson();
         }
 
         /* LEMBRETES DO DIA */
@@ -2212,15 +2279,16 @@
             }).join('');
         }
 
-        /* UPLOAD E EDITOR WORD */
+        /* UPLOAD COM COMPRESSÃO E EDITOR WORD */
         function processarUploadImagem(inputEl, hiddenId, previewId) {
             const file = inputEl.files && inputEl.files[0];
             if (!file) return;
             const reader = new FileReader();
-            reader.onload = function(ev) {
-                document.getElementById(hiddenId).value = ev.target.result;
+            reader.onload = async function(ev) {
+                const comprimida = await comprimirDataUrlImagem(ev.target.result);
+                document.getElementById(hiddenId).value = comprimida;
                 const img = document.getElementById(previewId);
-                img.src = ev.target.result;
+                img.src = comprimida;
                 img.style.display = 'block';
             };
             reader.readAsDataURL(file);
@@ -2258,7 +2326,7 @@
             `);
         }
 
-        function salvarArtigoBlog(e, statusForcado = null) {
+        async function salvarArtigoBlog(e, statusForcado = null) {
             e.preventDefault();
             const user = obterUsuarioLogado();
             if (!user) return;
@@ -2279,6 +2347,9 @@
             const parts = dataStr.split('/');
             const iso = parts.length === 3 ? `${parts[2]}-${parts[1].padStart(2,'0')}-${parts[0].padStart(2,'0')}` : DATA_REF_ISO;
 
+            const imgBruta = document.getElementById('postImagemBase64').value || (editId ? (posts.find(x => x.id === editId)?.imagem || '') : '');
+            const imgOtimizada = await comprimirDataUrlImagem(imgBruta);
+
             const artigo = {
                 id: editId || ('b_' + Date.now()),
                 tipo: 'Blog',
@@ -2286,7 +2357,7 @@
                 area: document.getElementById('postArea').value,
                 data: dataStr,
                 dataIso: iso,
-                imagem: document.getElementById('postImagemBase64').value || (editId ? (posts.find(x => x.id === editId)?.imagem || '') : ''),
+                imagem: imgOtimizada,
                 resumo: document.getElementById('postResumo').value.trim(),
                 conteudoHtml: document.getElementById('editorConteudoWord').innerHTML.trim(),
                 status: statusFinal,
@@ -2306,7 +2377,12 @@
             limparFormBlog();
             fecharFormularioBlog();
             renderizarTudo();
-            alert('Artigo salvo!');
+            if (statusFinal === 'Publicado') {
+                gerarEDownloadDadosJson();
+                alert('Artigo salvo e dados.json gerado! Suba o arquivo dados.json na raiz do GitHub para atualizar o site.');
+            } else {
+                alert('Artigo salvo como rascunho!');
+            }
         }
 
         function renderizarAbaBlog() {
@@ -2366,6 +2442,7 @@
             }
             atualizarUltimoAcesso(user.id);
             renderizarTudo();
+            gerarEDownloadDadosJson();
         }
 
         function excluirPost(tipo, id) {
@@ -2386,6 +2463,7 @@
             }
             atualizarUltimoAcesso(user.id);
             renderizarTudo();
+            gerarEDownloadDadosJson();
         }
 
         function editarItem(tipo, id) {
@@ -2450,7 +2528,7 @@
             return `<a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="link-imagem-card" title="Abrir publicação no Instagram">${imgTag}</a>`;
         }
 
-        function salvarCardInstagram(e) {
+        async function salvarCardInstagram(e) {
             e.preventDefault();
             const user = obterUsuarioLogado();
             if (!user) return;
@@ -2475,6 +2553,7 @@
 
             const imgBase64 = document.getElementById('instaImagemBase64').value || (editId ? (lista.find(x => x.id === editId)?.imagem || '') : '');
             if (!imgBase64) { alert('Selecione uma imagem do celular ou computador.'); return; }
+            const imgOtimizada = await comprimirDataUrlImagem(imgBase64);
 
             const card = {
                 id: editId || ('i_' + Date.now()),
@@ -2483,7 +2562,7 @@
                 linkPublicacao: linkValidado,
                 data: formatarDataBr(DATA_REF_ISO),
                 dataIso: DATA_REF_ISO,
-                imagem: imgBase64,
+                imagem: imgOtimizada,
                 status: statusEscolhido,
                 autor, autorPerfil, autorId,
                 atualizadoEm: agoraFormatado()
@@ -2502,7 +2581,8 @@
             limparFormInsta();
             fecharFormularioInsta();
             renderizarTudo();
-            alert('Card salvo! O site mantém sempre até 3 cards visíveis.');
+            gerarEDownloadDadosJson();
+            alert('Card salvo e dados.json gerado! Suba o arquivo dados.json na raiz do GitHub para atualizar o site.');
         }
 
         function renderizarAbaInstagram() {
@@ -2675,7 +2755,7 @@
             const perm = permissoesDoPerfil(user ? user.perfil : '');
             const m = obterMembros().find(x => x.id === id);
             if (!m) return;
-            const senhaTexto = perm.podeVerEEditarTodasSenhas ? m.senha : '••••••••';
+            const senhaTexto = perm.podeVerEEditarTodasSenhas ? (m.senha || '(não definida)') : '••••••••';
             abrirModalGenerico(`👤 Perfil de ${m.nome}`, `
                 <p style="font-size:13px; margin-bottom:6px;"><strong>Nome:</strong> ${m.nome}</p>
                 <p style="font-size:13px; margin-bottom:6px;"><strong>Usuário:</strong> @${m.usuario}</p>
@@ -2700,7 +2780,7 @@
                 const labelBloq = m.status === 'Bloqueado' ? '🔓 Desbloquear' : '🔒 Bloquear';
                 const revelada = perm.podeVerEEditarTodasSenhas && senhasReveladasMaster.has(m.id);
                 const senhaExibida = perm.podeVerEEditarTodasSenhas
-                    ? (revelada ? m.senha : '••••••••')
+                    ? (revelada ? (m.senha || '(não definida)') : '••••••••')
                     : '••••••••';
                 const btnMascaraHtml = perm.podeVerEEditarTodasSenhas
                     ? `<button type="button" class="btn-mascara-senha" onclick="alternarMascaraSenhaMembro('${m.id}')" title="${revelada ? 'Mascarar senha' : 'Revelar senha'}" aria-label="Alternar máscara da senha">🎭</button>`

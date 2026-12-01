@@ -199,7 +199,7 @@
         .artigo-meta { font-size: 11px; color: var(--cor-dourado); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 15px; }
         .artigo-meta span { color: #888; float: right; }
         .artigo-titulo-full { font-size: 34px; margin-bottom: 25px; line-height: 1.3; color: var(--cor-branco); }
-        .artigo-corpo-texto { font-size: 15px; color: #e0e0e0; line-height: 1.9; text-align: justify; margin-bottom: 50px; white-space: pre-line; }
+        .artigo-corpo-texto { font-size: 15px; color: #e0e0e0; line-height: 1.9; text-align: justify; margin-bottom: 50px; }
 
         /* ESTRUTURA DUPLA CONTATO ABA BLOG */
         .secao-contato-dupla { background-color: var(--bg-grafite); width: 100%; padding: 100px 60px; border-top: 1px solid #222; }
@@ -468,7 +468,7 @@
             </ul>
         </nav>
 
-                <a href="https://wa.me/5511915270860?text=Olá,%20estou%20vindo%20do%20site%20Freitas%20Silqueira%20e%20gostaria%20de%20um%20atendimento%20jurídico." target="_blank" class="btn-gold"><i class="fab fa-whatsapp"></i> Fale Conosco</a>
+        <a href="https://wa.me/5511915270860?text=Olá,%20estou%20vindo%20do%20site%20Freitas%20Silqueira%20e%20gostaria%20de%20um%20atendimento%20jurídico." target="_blank" class="btn-gold"><i class="fab fa-whatsapp"></i> Fale Conosco</a>
 
         <button type="button" class="btn-menu-mobile" id="btnMenuMobile" onclick="toggleMenuMobile()" aria-label="Abrir menu de navegação">
             <i class="fas fa-bars"></i>
@@ -770,6 +770,8 @@
 
     <!-- SCRIPTS DE CONTROLE COM SLUGS LIMPOS -->
     <script>
+        let artigosCarregadosAtuais = [];
+
         function toggleMenuMobile() {
             const nav = document.getElementById('menuPrincipalNav');
             const btn = document.getElementById('btnMenuMobile');
@@ -1069,91 +1071,139 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        function lerStorageJson(chaves) {
+            for (const chave of chaves) {
+                try {
+                    const raw = localStorage.getItem(chave);
+                    if (raw) {
+                        const parsed = JSON.parse(raw);
+                        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                    }
+                } catch (_) {}
+            }
+            return [];
+        }
+
         async function carregarPostsBlog(filtroArea) {
             const container = document.getElementById('gridPostsBlog');
             if (!container) return;
 
+            let posts = [];
             try {
-                const resposta = await fetch('dados.json');
-                const dados = await resposta.json();
-                const posts = dados.blog || [];
-                
-                const publicados = posts.filter(p => p.status === 'Publicado');
-                const postsFiltrados = publicados.filter(p => filtroArea === 'Todos' || p.area === filtroArea);
-
-                if (postsFiltrados.length === 0) {
-                    container.innerHTML = '<p style="color: #777; text-align: center; grid-column: 1 / -1; padding: 40px;">Nenhum artigo publicado nesta área no momento.</p>';
-                    return;
+                const resposta = await fetch('dados.json?v=' + new Date().getTime());
+                if (resposta.ok) {
+                    const dados = await resposta.json();
+                    if (Array.isArray(dados.blog)) posts = dados.blog;
                 }
+            } catch (_) {}
 
-                let html = '';
-                postsFiltrados.forEach((p, index) => {
-                    const imgHtml = p.imagem ? `<div class="blog-card-img"><img src="${p.imagem}" alt="${p.titulo}"></div>` : '';
-                    html += `
-                        <div class="blog-card-item" onclick="abrirArtigoCompleto(${index})">
-                            ${imgHtml}
-                            <div class="blog-card-content">
-                                <div>
-                                    <span class="tag-area">${p.area || 'Geral'}</span>
-                                    <span class="data">${p.data || ''}</span>
-                                    <h3>${p.titulo}</h3>
-                                    <p>${p.resumo || ''}</p>
-                                </div>
-                                <span class="btn-saiba-mais-card">Saiba mais / Continue lendo <i class="fas fa-arrow-right"></i></span>
-                            </div>
-                        </div>
-                    `;
-                });
-                container.innerHTML = html;
-            } catch (erro) {
-                container.innerHTML = '<p style="color: #777; text-align: center; grid-column: 1 / -1; padding: 40px;">Nenhum artigo publicado nesta área no momento.</p>';
+            if (posts.length === 0) {
+                posts = lerStorageJson(['fs_v8_blog', 'fs_blog_posts', 'blog_posts_fs']);
             }
+
+            const publicados = posts.filter(p => p.status === 'Publicado');
+            artigosCarregadosAtuais = publicados;
+            const postsFiltrados = publicados.filter(p => filtroArea === 'Todos' || p.area === filtroArea);
+
+            if (postsFiltrados.length === 0) {
+                container.innerHTML = '<p style="color: #777; text-align: center; grid-column: 1 / -1; padding: 40px;">Nenhum artigo publicado nesta área no momento.</p>';
+                return;
+            }
+
+            let html = '';
+            postsFiltrados.forEach((p) => {
+                const indiceReal = publicados.indexOf(p);
+                const imgHtml = p.imagem ? `<div class="blog-card-img"><img src="${p.imagem}" alt="${p.titulo || 'Artigo'}"></div>` : '';
+                html += `
+                    <div class="blog-card-item" onclick="abrirArtigoCompleto(${indiceReal})">
+                        ${imgHtml}
+                        <div class="blog-card-content">
+                            <div>
+                                <span class="tag-area">${p.area || 'Geral'}</span>
+                                <span class="data">${p.data || ''}</span>
+                                <h3>${p.titulo || ''}</h3>
+                                <p>${p.resumo || ''}</p>
+                            </div>
+                            <span class="btn-saiba-mais-card">Saiba mais / Continue lendo <i class="fas fa-arrow-right"></i></span>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function obterLinkSeguroCard(item) {
+            const urlBruta = (item && (item.link || item.linkPublicacao || item.url || '')).trim();
+            if (!urlBruta) return 'https://www.instagram.com/freitassilqueiraadv';
+            try {
+                const parsed = new URL(urlBruta);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                    return parsed.href;
+                }
+            } catch (_) {}
+            return 'https://www.instagram.com/freitassilqueiraadv';
         }
 
         async function carregarPostsInstagram() {
             const containerInsta = document.getElementById('gridPostsInstagram');
             if (!containerInsta) return;
 
+            let instaPosts = [];
             try {
-                let instaPosts = [];
-                try {
-                    const resposta = await fetch('dados.json?v=' + new Date().getTime());
+                const resposta = await fetch('dados.json?v=' + new Date().getTime());
+                if (resposta.ok) {
                     const dados = await resposta.json();
-                    instaPosts = dados.instagram || [];
-                } catch(e) {
-                    instaPosts = JSON.parse(localStorage.getItem('fs_insta_ativos') || '[]');
+                    if (Array.isArray(dados.instagram)) instaPosts = dados.instagram;
                 }
+            } catch (_) {}
 
-                if (instaPosts.length === 0) {
-                    containerInsta.innerHTML = '<p style="color: #777; font-size: 13px; text-align: center; grid-column: 1 / -1;">Nenhum card do Instagram cadastrado no momento.</p>';
-                    return;
+            if (instaPosts.length === 0) {
+                const cardsPainel = lerStorageJson(['fs_v8_insta']);
+                if (cardsPainel.length > 0) {
+                    instaPosts = cardsPainel.filter(c => c.status === 'Publicado');
                 }
-
-                let htmlInsta = '';
-                instaPosts.slice(0, 3).forEach(item => {
-                    htmlInsta += `
-                        <a href="${item.link}" target="_blank" class="card-insta-item" title="Clique para abrir no Instagram">
-                            <img src="${item.imagem}" alt="Post Instagram" onerror="this.src='https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80'">
-                        </a>
-                    `;
-                });
-
-                containerInsta.innerHTML = htmlInsta;
-            } catch (erro) {
-                containerInsta.innerHTML = '<p style="color: #777; font-size: 13px; text-align: center; grid-column: 1 / -1;">Nenhum card do Instagram cadastrado no momento.</p>';
             }
+
+            if (instaPosts.length === 0) {
+                instaPosts = lerStorageJson(['fs_insta_ativos']);
+            }
+
+            const visiveis = instaPosts
+                .filter(item => item && (!item.status || item.status === 'Publicado') && item.imagem)
+                .slice(-3);
+
+            if (visiveis.length === 0) {
+                containerInsta.innerHTML = '<p style="color: #777; font-size: 13px; text-align: center; grid-column: 1 / -1;">Nenhum card do Instagram cadastrado no momento.</p>';
+                return;
+            }
+
+            let htmlInsta = '';
+            visiveis.forEach(item => {
+                const linkSeguro = obterLinkSeguroCard(item);
+                htmlInsta += `
+                    <a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="card-insta-item" title="Clique para abrir no Instagram">
+                        <img src="${item.imagem}" alt="Post Instagram" onerror="this.src='https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80'">
+                    </a>
+                `;
+            });
+
+            containerInsta.innerHTML = htmlInsta;
         }
 
         function abrirArtigoCompleto(index) {
-            const posts = JSON.parse(localStorage.getItem('fs_blog_posts') || localStorage.getItem('blog_posts_fs') || '[]');
-            const publicados = posts.filter(p => p.status === 'Publicado');
-            const p = publicados[index];
+            const p = artigosCarregadosAtuais[index];
             if (!p) return;
 
             document.getElementById('leitorArea').innerText = p.area ? p.area.toUpperCase() : 'GERAL';
             document.getElementById('leitorData').innerText = (p.data || '') + '  —  ';
             document.getElementById('leitorTitulo').innerText = p.titulo || '';
-            document.getElementById('leitorConteudo').innerText = p.conteudo || p.resumo;
+
+            const corpoEl = document.getElementById('leitorConteudo');
+            if (p.conteudoHtml) {
+                corpoEl.innerHTML = p.conteudoHtml;
+            } else {
+                corpoEl.innerText = p.conteudo || p.resumo || '';
+            }
 
             const banner = document.getElementById('leitorBanner');
             const containerBanner = banner.parentElement;

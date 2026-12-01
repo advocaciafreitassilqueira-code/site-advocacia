@@ -1046,7 +1046,7 @@
                         <h2>Seja bem-vindo(a), <span id="nomeBoasVindas"></span>!</h2>
                         <p>
                             Aqui você pode gerenciar a área do blog e os conteúdos do escritório; caso tenha dúvidas, consulte o
-                            <button type="button" class="link-guia-inline" onclick="abrirGuiaDeNavegacao()">Guia de Navegação</button>.
+                            <button type="button" class="link-guia-inline" onclick="abrirGuiaDeNavegacao()">Guia de Navegação clicando aqui</button>.
                         </p>
 
                         <div id="blocoQuemEstaOnlineMasterCeo" class="caixinha-online-expansivel" style="display: none;">
@@ -1075,7 +1075,10 @@
                                 <button type="button" class="btn-icone-dourado" id="btnToggleFiltroAgenda" aria-expanded="false" onclick="alternarPainelFiltroAgenda()" title="Filtrar agendamentos" aria-label="Filtrar agendamentos">🔍</button>
                             </div>
                         </h3>
-                       
+                        <p style="font-size: 12px; color: #b5bcc7; margin-bottom: 10px;">
+                            Clique em um dia da semana atual para visualizar os agendamentos daquela data ou clique em <strong>+</strong>.
+                        </p>
+
                         <!-- PAINEL DE FILTROS AO CLICAR NA LUPA 🔍 -->
                         <div id="painelFiltroAgenda" class="painel-filtro-agenda">
                             <div class="grid-filtros-agenda">
@@ -1174,7 +1177,10 @@
                     <!-- HISTÓRICO EM FORMATO DE TABELA -->
                     <div class="admin-section" style="margin-top: 24px;">
                         <h3><span>📜 Histórico de Postagens (Tabela)</span></h3>
-                                                <div class="tabela-responsiva">
+                        <p style="font-size: 12px; color: #b5bcc7; margin-bottom: 10px;">
+                            Somente quem publicou pode mexer nos próprios itens (os demais podem visualizar), exceto CEO e Master que podem alterar, editar e realizar qualquer ação.
+                        </p>
+                        <div class="tabela-responsiva">
                             <table class="tabela-historico">
                                 <thead>
                                     <tr>
@@ -1200,7 +1206,7 @@
                         <div id="conteudoGuiaNavegacao" class="guia-corpo">
                             <ul>
                                 <li><strong>Tela de Login:</strong> Informe seu usuário e senha cadastrados para acessar o painel administrativo.</li>
-                                <li><strong>Menu Lateral Esquerdo:</strong> Navega entre <em>Agenda &amp; Histórico</em>, <em>Blog Jurídico</em>, <em>Cards Instagram</em> e <em>Gestão de Membros</em> (Visível apenas para perfil Master e CEO).</li>
+                                <li><strong>Menu Lateral Esquerdo:</strong> Navega entre <em>Agenda &amp; Histórico</em>, <em>Blog Jurídico</em>, <em>Cards Instagram</em> e <em>Gestão de Membros</em> (Master e Advogada CEO).</li>
                                 <li><strong>🔔 Lembretes:</strong> Exibe apenas os lembretes do dia (ou a mensagem <em>Nenhum lembrete cadastrado para este período</em> quando não houver); clique no lembrete para expandir as ações.</li>
                                 <li><strong>🗓️ Agenda de Postagens:</strong> Clique em <strong>+</strong> para agendar, use a lupa (<strong>🔍</strong>) ao lado para pesquisar por <em>Semana</em>, <em>Mês</em> ou <em>Período</em>, <em>Status</em> e <em>Responsável</em>, e clique nos dias para ver os agendamentos com os botões à direita (<em>➕ Incluir</em>, <em>✏️ Editar</em>, <em>🗑️ Excluir</em> e <em>✖️ Fechar</em>).</li>
                                 <li><strong>📸 Cards do Instagram:</strong> Cadastre o link da publicação e a imagem do card (mantendo até 3 cards visíveis), com a imagem abrindo o link da publicação ao clicar.</li>

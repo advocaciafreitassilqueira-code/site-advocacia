@@ -49,7 +49,7 @@
         .btn-contato-topo {
             background-color: var(--cor-dourado); border: 1px solid var(--cor-dourado); color: var(--bg-preto);
             padding: 10px 25px; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; cursor: pointer;
-            transition: all 0.3s; text-decoration: none; white-space: nowrap; font-weight: 700;
+            transition: all 0.3s; text-decoration: none; white-space: nowrap; font-weight: 700; display: inline-flex; align-items: center; gap: 8px;
         }
         .btn-contato-topo:hover { transform: scale(1.05); background-color: #AA841B; color: #fff; }
 
@@ -66,6 +66,7 @@
             cursor: pointer;
             border-radius: 2px;
             transition: all 0.3s;
+            flex-shrink: 0;
         }
         .btn-menu-mobile:hover { background-color: var(--cor-dourado); color: var(--bg-preto); }
 
@@ -321,11 +322,11 @@
             .logo-area { gap: 10px; }
             .logo-area img { height: 38px; }
             .logo-text h1 { font-size: 13px; letter-spacing: 1.2px; }
-            .logo-text span { font-size: 7.5px; letter-spacing: 1.5px; }
+            .logo-text span { display: none; }
 
-            /* No celular: oculta o botão Fale Conosco do topo e mostra apenas o hambúrguer */
+            /* Apenas no celular: remove o botão Fale Conosco do topo e mantém só a logo/nome à esquerda e o hambúrguer à direita */
             .btn-contato-topo {
-                display: none;
+                display: none !important;
             }
             .btn-menu-mobile {
                 display: flex;
@@ -447,7 +448,7 @@
 
     <!-- MENU FIXO NO TOPO -->
     <header>
-        <a href="/" onclick="navegarRota(event, '/', 'inicio')" class="logo-link">
+        <a href="/inicio" onclick="navegarRota(event, '/inicio', 'inicio')" class="logo-link">
             <div class="logo-area">
                 <img src="logosemfundo.png" alt="Freitas Silqueira Advocacia">
                 <div class="logo-text">
@@ -468,7 +469,7 @@
             </ul>
         </nav>
 
-        <a href="https://wa.me/5511915270860?text=Olá,%20estou%20vindo%20do%20site%20Freitas%20Silqueira%20e%20gostaria%20de%20um%20atendimento%20jurídico." target="_blank" class="btn-gold"><i class="fab fa-whatsapp"></i> Fale Conosco</a>
+        <a href="https://wa.me/5511915270860?text=Olá,%20estou%20vindo%20do%20site%20Freitas%20Silqueira%20e%20gostaria%20de%20um%20atendimento%20jurídico." target="_blank" class="btn-contato-topo"><i class="fab fa-whatsapp"></i> Fale Conosco</a>
 
         <button type="button" class="btn-menu-mobile" id="btnMenuMobile" onclick="toggleMenuMobile()" aria-label="Abrir menu de navegação">
             <i class="fas fa-bars"></i>
@@ -822,6 +823,11 @@
                 titulo: 'Freitas Silqueira | Advocacia e Consultoria Jurídica',
                 descricao: 'Soluções jurídicas especializadas em múltiplas frentes do Direito, unindo atendimento personalizado, rigor técnico, ética e atuação digital em todo o Brasil.'
             },
+            '/inicio': {
+                secao: 'inicio',
+                titulo: 'Freitas Silqueira | Advocacia e Consultoria Jurídica',
+                descricao: 'Soluções jurídicas especializadas em múltiplas frentes do Direito, unindo atendimento personalizado, rigor técnico, ética e atuação digital em todo o Brasil.'
+            },
             '/areas': {
                 secao: 'atuacao',
                 titulo: 'Áreas de Atuação Jurídica | Freitas Silqueira Advocacia',
@@ -858,14 +864,17 @@
         }
 
         function atualizarMetaTagsSEO(rota) {
-            const config = rotasSEO[rota] || rotasSEO['/'];
+            const config = rotasSEO[rota] || rotasSEO['/inicio'];
             document.title = config.titulo;
 
             let metaDesc = document.querySelector('meta[name="description"]');
             if (metaDesc) metaDesc.setAttribute('content', config.descricao);
 
             let canonical = document.querySelector('link[rel="canonical"]');
-            if (canonical) canonical.setAttribute('href', 'https://freitassilqueira.com.br' + (rota === '/' ? '/' : rota));
+            if (canonical) {
+                const rotaCanon = (rota === '/' || rota === '/inicio') ? '/inicio' : rota;
+                canonical.setAttribute('href', 'https://freitassilqueira.com.br' + rotaCanon);
+            }
         }
 
         function navegarRota(event, rota, destino, adicionarHistorico = true) {
@@ -892,15 +901,15 @@
                 const nomeArea = tituloEl.innerText.trim();
                 const slug = criarSlug(nomeArea);
                 const novaRota = card.classList.contains('ativo') ? `/areas/${slug}` : '/areas';
-                window.history.pushState({ rota: novaRota, destino: 'atuacao' }, '', novaRota);
+                if (window.location.pathname !== novaRota) {
+                    window.history.pushState({ rota: novaRota, destino: 'atuacao' }, '', novaRota);
+                }
                 document.title = card.classList.contains('ativo')
                     ? `${nomeArea} | Freitas Silqueira Advocacia`
                     : rotasSEO['/areas'].titulo;
                 let canonical = document.querySelector('link[rel="canonical"]');
                 if (canonical) {
-                    canonical.setAttribute('href', card.classList.contains('ativo')
-                        ? `https://freitassilqueira.com.br/areas/${slug}`
-                        : 'https://freitassilqueira.com.br/areas');
+                    canonical.setAttribute('href', `https://freitassilqueira.com.br${novaRota}`);
                 }
             }
         }
@@ -920,22 +929,24 @@
             const nomeServico = tituloEl ? tituloEl.innerText.trim() : '';
 
             if (box.classList.contains('ativo')) {
-                icon.classList.remove('fa-plus');
-                icon.classList.add('fa-minus');
+                if (icon) { icon.classList.remove('fa-plus'); icon.classList.add('fa-minus'); }
 
                 if (nomeServico) {
                     const slug = criarSlug(nomeServico);
                     const novaRota = `/servicos/${slug}`;
-                    window.history.pushState({ rota: novaRota, destino: 'servicos' }, '', novaRota);
+                    if (window.location.pathname !== novaRota) {
+                        window.history.pushState({ rota: novaRota, destino: 'servicos' }, '', novaRota);
+                    }
                     document.title = `${nomeServico} | Freitas Silqueira Advocacia`;
                     let canonical = document.querySelector('link[rel="canonical"]');
-                    if (canonical) canonical.setAttribute('href', `https://freitassilqueira.com.br/servicos/${slug}`);
+                    if (canonical) canonical.setAttribute('href', `https://freitassilqueira.com.br${novaRota}`);
                 }
             } else {
-                icon.classList.remove('fa-minus');
-                icon.classList.add('fa-plus');
+                if (icon) { icon.classList.remove('fa-minus'); icon.classList.add('fa-plus'); }
 
-                window.history.pushState({ rota: '/servicos', destino: 'servicos' }, '', '/servicos');
+                if (window.location.pathname !== '/servicos') {
+                    window.history.pushState({ rota: '/servicos', destino: 'servicos' }, '', '/servicos');
+                }
                 atualizarMetaTagsSEO('/servicos');
             }
         }
@@ -997,6 +1008,8 @@
                             const icon = box.querySelector('.servico-header i');
                             if (icon) { icon.classList.remove('fa-plus'); icon.classList.add('fa-minus'); }
                             document.title = `${tituloBox} | Freitas Silqueira Advocacia`;
+                            let canonical = document.querySelector('link[rel="canonical"]');
+                            if (canonical) canonical.setAttribute('href', `https://freitassilqueira.com.br/servicos/${criarSlug(tituloBox)}`);
                         }
                     }
                 });
@@ -1015,6 +1028,8 @@
                         if (criarSlug(tituloCard) === subAreaSlug || tituloCard.toLowerCase() === subAreaSlug) {
                             card.classList.add('ativo');
                             document.title = `${tituloCard} | Freitas Silqueira Advocacia`;
+                            let canonical = document.querySelector('link[rel="canonical"]');
+                            if (canonical) canonical.setAttribute('href', `https://freitassilqueira.com.br/areas/${criarSlug(tituloCard)}`);
                         }
                     }
                 });
@@ -1030,7 +1045,7 @@
                     mostrarSitePrincipal(config.secao, false);
                 }
             } else {
-                atualizarMetaTagsSEO('/');
+                atualizarMetaTagsSEO('/inicio');
                 mostrarSitePrincipal('inicio', false);
             }
         }
@@ -1113,7 +1128,9 @@
             let html = '';
             postsFiltrados.forEach((p) => {
                 const indiceReal = publicados.indexOf(p);
-                const imgHtml = p.imagem ? `<div class="blog-card-img"><img src="${p.imagem}" alt="${p.titulo || 'Artigo'}"></div>` : '';
+                const imgHtml = p.imagem
+                    ? `<div class="blog-card-img"><img src="${p.imagem}" alt="${p.titulo || 'Artigo'}" onerror="this.parentElement.style.display='none';"></div>`
+                    : '';
                 html += `
                     <div class="blog-card-item" onclick="abrirArtigoCompleto(${indiceReal})">
                         ${imgHtml}
@@ -1153,9 +1170,13 @@
                 const resposta = await fetch('dados.json?v=' + new Date().getTime());
                 if (resposta.ok) {
                     const dados = await resposta.json();
-                    if (Array.isArray(dados.instagram)) instaPosts = dados.instagram;
+                    if (Array.isArray(dados.instagram) && dados.instagram.length > 0) {
+                        instaPosts = dados.instagram;
+                    }
                 }
-            } catch (_) {}
+            } catch (err) {
+                console.warn('Falha ao ler dados.json no Instagram:', err);
+            }
 
             if (instaPosts.length === 0) {
                 const cardsPainel = lerStorageJson(['fs_v8_insta']);
@@ -1169,11 +1190,11 @@
             }
 
             const visiveis = instaPosts
-                .filter(item => item && (!item.status || item.status === 'Publicado') && item.imagem)
+                .filter(item => item && (!item.status || item.status === 'Publicado') && typeof item.imagem === 'string' && item.imagem.trim() !== '')
                 .slice(-3);
 
             if (visiveis.length === 0) {
-                containerInsta.innerHTML = '<p style="color: #777; font-size: 13px; text-align: center; grid-column: 1 / -1;">Nenhum card do Instagram cadastrado no momento.</p>';
+                containerInsta.innerHTML = '<p style="color: #777; font-size: 13px; text-align: center; grid-column: 1 / -1;">Nenhum card do Instagram com imagem válida cadastrado no momento.</p>';
                 return;
             }
 
@@ -1182,7 +1203,7 @@
                 const linkSeguro = obterLinkSeguroCard(item);
                 htmlInsta += `
                     <a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="card-insta-item" title="Clique para abrir no Instagram">
-                        <img src="${item.imagem}" alt="Post Instagram" onerror="this.src='https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=600&q=80'">
+                        <img src="${item.imagem.trim()}" alt="Post Instagram" onerror="console.error('Imagem inválida no card:', this.src.slice(0, 60)); this.style.display='none';">
                     </a>
                 `;
             });

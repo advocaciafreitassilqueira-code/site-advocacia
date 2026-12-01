@@ -48,7 +48,7 @@
             min-height: 100vh;
             padding: 20px;
             background: linear-gradient(rgba(11, 13, 20, 0.88), rgba(11, 13, 20, 0.96)),
-                        none no-repeat center center/cover;
+                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
         }
         .login-card {
             background-color: var(--bg-grafite);
@@ -65,7 +65,14 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+        }
+        .login-logo-img {
+            max-height: 68px;
+            width: auto;
+            max-width: 240px;
+            object-fit: contain;
+            display: block;
         }
         .login-card h2 { font-size: 21px; margin-bottom: 6px; }
         .login-sub {
@@ -140,26 +147,28 @@
         }
         .btn-secundario:hover { background-color: var(--cor-dourado); color: var(--bg-preto); }
 
-        .demo-box {
-            margin-top: 20px;
-            padding-top: 15px;
-            border-top: 1px solid var(--cor-borda);
-            text-align: left;
-            font-size: 11px;
-            color: #9ca3af;
-        }
-        .demo-box strong { color: var(--cor-dourado); }
-        .demo-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-        .chip-perfil {
-            background: var(--bg-preto);
-            border: 1px solid #374151;
-            color: #d1d5db;
-            padding: 4px 8px;
-            border-radius: 3px;
-            font-size: 10px;
+        /* BOTÕES SOLTOS DE EMOJI (+ E LUPA) EM DOURADO SEM QUADRO */
+        .btn-icone-dourado {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 2px 6px;
+            margin: 0;
             cursor: pointer;
+            color: var(--cor-dourado);
+            font-size: 19px;
+            line-height: 1;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: color 0.2s, transform 0.2s, filter 0.2s;
+            filter: sepia(1) saturate(4) hue-rotate(5deg) brightness(1.05);
         }
-        .chip-perfil:hover { border-color: var(--cor-dourado); color: var(--cor-dourado); }
+        .btn-icone-dourado:hover {
+            color: var(--cor-dourado-hover);
+            transform: scale(1.12);
+            filter: sepia(1) saturate(5) hue-rotate(5deg) brightness(1.2);
+        }
 
         /* CABEÇALHO FIXO SUPERIOR */
         #adminPanel { display: none; min-height: 100vh; padding-top: 76px; padding-bottom: 84px; }
@@ -197,16 +206,19 @@
             font-size: 14px;
             cursor: pointer;
         }
-        .logo-svg-box {
-            width: 42px;
-            height: 42px;
-            border-radius: 6px;
-            background: linear-gradient(145deg, #121c33, #0b101d);
-            border: 1px solid var(--cor-dourado);
+        .logo-topo-box {
+            height: 44px;
             display: flex;
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+        }
+        .logo-topo-img {
+            max-height: 42px;
+            width: auto;
+            max-width: 140px;
+            object-fit: contain;
+            display: block;
         }
         .titulo-topo-painel {
             font-family: 'Cinzel', serif;
@@ -421,6 +433,33 @@
             font-family: 'Montserrat', sans-serif;
         }
 
+        .painel-filtro-agenda {
+            display: none;
+            margin-bottom: 14px;
+            padding: 14px;
+            background-color: #10131c;
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            border-radius: 5px;
+        }
+        .painel-filtro-agenda.aberto { display: block; }
+        .grid-filtros-agenda {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .campos-periodo-agenda {
+            display: none;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            margin-top: 8px;
+            padding-top: 10px;
+            border-top: 1px solid var(--cor-borda);
+            font-size: 12px;
+        }
+        .campos-periodo-agenda.aberto { display: flex; }
+
         /* CALENDÁRIO SEMANA ATUAL (SOMENTE 7 DIAS) */
         .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
         .cal-header h4 { margin: 0; font-size: 13px; color: var(--cor-dourado); }
@@ -458,30 +497,6 @@
             color: var(--bg-preto);
         }
 
-        /* SELETOR DE PERÍODO OCULTO ATÉ CLICAR EM "PERÍODO" */
-        .seletor-periodo-oculto {
-            display: none;
-            margin-bottom: 12px;
-            padding: 10px 12px;
-            background-color: #10131c;
-            border: 1px solid rgba(197, 160, 89, 0.4);
-            border-radius: 5px;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 12px;
-        }
-        .seletor-periodo-oculto.aberto { display: flex; }
-        .seletor-periodo-oculto input[type="date"] {
-            background-color: var(--bg-preto);
-            border: 1px solid var(--cor-borda);
-            color: var(--cor-branco);
-            padding: 6px 8px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-family: 'Montserrat', sans-serif;
-        }
-
         /* FORMULÁRIO NOVO AGENDAMENTO / EDIÇÃO E GAVETA DO DIA */
         .formulario-dia-agenda {
             display: none;
@@ -507,6 +522,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
+            flex-wrap: wrap;
             margin-bottom: 10px;
             padding-bottom: 8px;
             border-bottom: 1px solid var(--cor-borda);
@@ -594,6 +610,25 @@
             justify-content: space-between;
             gap: 10px;
         }
+        .link-publicacao-card {
+            display: inline-block;
+            font-size: 11px;
+            color: var(--cor-dourado);
+            text-decoration: underline;
+            word-break: break-all;
+            margin: 4px 0 6px 0;
+        }
+        .link-publicacao-card:hover { color: var(--cor-dourado-hover); }
+        .link-imagem-card {
+            display: block;
+            margin: 8px 0;
+            border-radius: 4px;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+        .link-imagem-card:hover {
+            opacity: 0.92;
+            transform: scale(1.01);
+        }
 
         /* TABELAS (HISTÓRICO E MEMBROS) */
         .tabela-responsiva {
@@ -627,6 +662,28 @@
             vertical-align: middle;
         }
         table.tabela-historico tr:hover td { background-color: rgba(197, 160, 89, 0.04); }
+
+        .senha-celula-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .btn-mascara-senha {
+            background: transparent;
+            border: none;
+            color: var(--cor-dourado);
+            cursor: pointer;
+            font-size: 14px;
+            padding: 2px 4px;
+            line-height: 1;
+            transition: transform 0.15s;
+        }
+        .btn-mascara-senha:hover {
+            transform: scale(1.15);
+            color: var(--cor-dourado-hover);
+        }
 
         /* ITENS E BOTÕES */
         .lista-gerenciamento { margin-top: 12px; display: grid; gap: 11px; }
@@ -815,25 +872,29 @@
             margin-bottom: 14px;
         }
 
-        /* BOTÃO FIXO VOLTAR AO TOPO */
+        /* BOTÃO FIXO VOLTAR AO TOPO (MENOR, APENAS EMOJI, SÓ APARECE AO ROLAR) */
         .btn-voltar-topo {
+            display: none;
             position: fixed;
-            right: 22px;
-            bottom: 22px;
+            right: 18px;
+            bottom: 18px;
             z-index: 1150;
             background-color: var(--cor-dourado);
             color: var(--bg-preto);
             border: none;
-            padding: 10px 15px;
-            border-radius: 25px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 11px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            font-size: 14px;
+            line-height: 1;
+            align-items: center;
+            justify-content: center;
             cursor: pointer;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
             transition: transform 0.2s, background 0.2s;
+        }
+        .btn-voltar-topo.visivel {
+            display: inline-flex;
         }
         .btn-voltar-topo:hover {
             background-color: var(--cor-dourado-hover);
@@ -893,32 +954,6 @@
         }
         .previa-texto { font-size: 14px; color: #e5e7eb; line-height: 1.75; margin-top: 10px; }
 
-
-        .campo-senha-wrap {
-            position: relative;
-            display: flex;
-            align-items: center;
-            width: 100%;
-        }
-        .campo-senha-wrap input {
-            padding-right: 42px !important;
-        }
-        .btn-olho-senha {
-            position: absolute;
-            right: 8px;
-            background: transparent;
-            border: none;
-            color: var(--cor-dourado);
-            font-size: 16px;
-            cursor: pointer;
-            padding: 4px 6px;
-            line-height: 1;
-            border-radius: 4px;
-        }
-        .btn-olho-senha:hover {
-            background-color: rgba(197, 160, 89, 0.14);
-        }
-
         /* RESPONSIVIDADE */
         @media (max-width: 960px) {
             .grid-duplo { grid-template-columns: 1fr; }
@@ -934,32 +969,14 @@
             .titulo-topo-painel { font-size: 11px; }
             .sessao-topo-texto { display: none; }
             .item-gerenciado { flex-direction: column; align-items: stretch; }
-            .btn-voltar-topo { right: 14px; bottom: 14px; padding: 9px 12px; font-size: 10px; }
+            .btn-voltar-topo { right: 14px; bottom: 14px; width: 32px; height: 32px; font-size: 13px; }
         }
-    
-        .barra-acoes-topo-lembretes {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-bottom: 12px;
-        }
-        .cal-grid-semana-uteis {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 8px;
-            text-align: center;
-        }
-        .card-visivel-item .acoes-item {
-            margin-top: 8px;
-            justify-content: flex-start;
-        }
-
     </style>
 </head>
 <body>
 
-    <!-- LOGO SVG OFICIAL DO ESCRITÓRIO (FREITAS SILQUEIRA ADVOCACIA) -->
-    <template id="tmplLogoEscritorio">
+    <!-- FALLBACK SVG CASO logosemfundo.png NÃO SEJA ENCONTRADO -->
+    <template id="tmplLogoFallback">
         <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Freitas Silqueira Advocacia">
             <path d="M32 6L52 14V31C52 44.5 43.4 54.8 32 58C20.6 54.8 12 44.5 12 31V14L32 6Z" stroke="#C5A059" stroke-width="2.5" fill="#0d1526"/>
             <path d="M32 14V46" stroke="#C5A059" stroke-width="2" stroke-linecap="round"/>
@@ -973,9 +990,7 @@
     <!-- TELA DE LOGIN -->
     <div id="loginScreen">
         <div class="login-card">
-            <div class="login-brand" id="loginLogoContainer">
-                <img src="logosemfundo.png" alt="Logo Freitas Silqueira Advocacia" class="login-logo-img" style="height: 56px; max-height: 68px; width: auto; max-width: 220px; object-fit: contain; display: block; margin: 0 auto 6px auto;">
-            </div>
+            <div class="login-brand" id="loginLogoContainer"></div>
             <h2>Área Administrativa</h2>
             <p class="login-sub">Painel de Controle Administrativo do Blog · Freitas Silqueira</p>
             <form onsubmit="fazerLogin(event)">
@@ -985,10 +1000,7 @@
                 </div>
                 <div class="form-group">
                     <label for="adminSenha">Senha</label>
-                    <div class="campo-senha-wrap">
-                        <input type="password" id="adminSenha" required placeholder="Digite sua senha">
-                        <button type="button" class="btn-olho-senha" onclick="alternarVisibilidadeSenha('adminSenha', this)" title="Exibir ou ocultar senha" aria-label="Exibir ou ocultar senha">👁️</button>
-                    </div>
+                    <input type="password" id="adminSenha" required placeholder="Digite sua senha">
                 </div>
                 <button type="submit" class="btn-admin btn-admin-full">Entrar no Painel</button>
             </form>
@@ -1001,8 +1013,8 @@
         <header class="topbar-fixo">
             <div class="topbar-esquerda">
                 <button type="button" class="btn-menu-mobile" onclick="alternarMenuMobile()" aria-label="Abrir menu">☰</button>
-                <img src="logosemfundo.png" alt="Logo Freitas Silqueira Advocacia" style="height: 40px; width: auto; max-height: 48px; object-fit: contain; display: block; flex-shrink: 0;">
-                <span class="titulo-topo-painel">Painel de Controle Administrativo do Blog · Freitas Silqueira</span>
+                <div class="logo-topo-box" id="topoLogoContainer"></div>
+                <div class="titulo-topo-painel">Painel de Controle Administrativo do Blog · Freitas Silqueira</div>
             </div>
             <div class="topbar-direita">
                 <div class="sessao-topo-texto">
@@ -1029,12 +1041,12 @@
 
                 <!-- ABA 1: AGENDA & HISTÓRICO -->
                 <div id="inicioPainel" class="conteudo-aba">
-                    <!-- 1. QUADRO DE BOAS-VINDAS -->
+                    <!-- BOAS-VINDAS + CAIXINHA EXPANSÍVEL QUEM ESTÁ ONLINE -->
                     <div class="boas-vindas-box">
                         <h2>Seja bem-vindo(a), <span id="nomeBoasVindas"></span>!</h2>
                         <p>
                             Aqui você pode gerenciar a área do blog e os conteúdos do escritório; caso tenha dúvidas, consulte o
-                            <button type="button" class="link-guia-inline" onclick="abrirGuiaDeNavegacao()">Guia de Navegação clicando aqui</button>.
+                            <button type="button" class="link-guia-inline" onclick="abrirGuiaDeNavegacao()">Guia de Navegação</button>.
                         </p>
 
                         <div id="blocoQuemEstaOnlineMasterCeo" class="caixinha-online-expansivel" style="display: none;">
@@ -1048,142 +1060,121 @@
                         </div>
                     </div>
 
-                    <!-- BOTÕES +Lembrete e +Agendamento ACIMA DO QUADRO DE LEMBRETES -->
-                    <div class="barra-acoes-topo-lembretes">
-                        <button type="button" class="btn-admin" onclick="toggleFormNovoLembrete()">➕ +Lembrete</button>
-                        <button type="button" class="btn-admin" onclick="abrirFormNovoAgendamento()">➕ +Agendamento</button>
+                    <!-- 1. LEMBRETES DO DIA ACIMA DO QUADRO 🗓️ AGENDA DE POSTAGENS -->
+                    <div class="admin-section">
+                        <h3><span>🔔 Lembretes</span></h3>
+                        <div id="listaLembretesLimpa" style="margin-top: 10px;"></div>
                     </div>
 
-                    <!-- FORMULÁRIO NOVO AGENDAMENTO / EDIÇÃO -->
-                    <div id="formAgendaDiaExpandido" class="formulario-dia-agenda" style="margin-top: 0; margin-bottom: 18px;">
-                        <h4 style="margin-top: 0;" id="tituloFormAgendamento">Novo Agendamento</h4>
-                        <form onsubmit="salvarAgendamentoDia(event)">
-                            <input type="hidden" id="editAgendaItemId" value="">
-                            <input type="hidden" id="editAgendaItemTipoOriginal" value="">
-                            <div class="grid-duplo" style="gap: 10px; margin-bottom: 10px;">
+                    <!-- 2. AGENDA DE POSTAGENS -->
+                    <div class="admin-section">
+                        <h3>
+                            <span>🗓️ Agenda de Postagens</span>
+                            <div style="display: flex; gap: 10px; align-items: center;">
+                                <button type="button" class="btn-icone-dourado" onclick="abrirFormNovoAgendamento()" title="Novo agendamento" aria-label="Novo agendamento">+</button>
+                                <button type="button" class="btn-icone-dourado" id="btnToggleFiltroAgenda" aria-expanded="false" onclick="alternarPainelFiltroAgenda()" title="Filtrar agendamentos" aria-label="Filtrar agendamentos">🔍</button>
+                            </div>
+                        </h3>
+                       
+                        <!-- PAINEL DE FILTROS AO CLICAR NA LUPA 🔍 -->
+                        <div id="painelFiltroAgenda" class="painel-filtro-agenda">
+                            <div class="grid-filtros-agenda">
                                 <div class="form-group" style="margin-bottom: 0;">
-                                    <label>Data *</label>
-                                    <input type="date" id="dataAgendaSelecionada" value="2026-11-30" required>
+                                    <label for="filtroTipoPeriodoAgenda">Pesquisar por</label>
+                                    <select id="filtroTipoPeriodoAgenda" onchange="alternarCamposPeriodoAgenda()">
+                                        <option value="Semana">Semana</option>
+                                        <option value="Mes">Mês</option>
+                                        <option value="Periodo">Período</option>
+                                    </select>
                                 </div>
                                 <div class="form-group" style="margin-bottom: 0;">
-                                    <label>Tipo *</label>
-                                    <select id="tipoAgendaDia">
-                                        <option value="Blog">📝 Blog</option>
-                                        <option value="Instagram">📸 Instagram</option>
+                                    <label for="filtroStatusAgenda">Status</label>
+                                    <select id="filtroStatusAgenda" onchange="renderizarAgendaSemanaAtual()">
+                                        <option value="Todos">Todos</option>
+                                        <option value="Publicado">Publicado</option>
+                                        <option value="Rascunho">Rascunho</option>
+                                        <option value="Oculto">Oculto</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="filtroResponsavelAgenda">Responsável</label>
+                                    <select id="filtroResponsavelAgenda" onchange="renderizarAgendaSemanaAtual()">
+                                        <option value="Todos">Todos</option>
                                     </select>
                                 </div>
                             </div>
-                            <div class="form-group" style="margin-bottom: 10px;">
-                                <label>Título da Postagem *</label>
-                                <input type="text" id="tituloAgendaDia" required placeholder="Ex.: Artigo sobre Direito de Família">
-                            </div>
-                            <div class="form-group" style="margin-bottom: 12px;">
-                                <label>Status *</label>
-                                <select id="statusAgendaDia">
-                                    <option value="Rascunho">⏳ Rascunho</option>
-                                    <option value="Publicado">✅ Publicado</option>
-                                    <option value="Oculto">🙈 Oculto</option>
-                                </select>
-                            </div>
-                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                                <button type="submit" class="btn-admin">💾 Salvar na Agenda</button>
-                                <button type="button" class="btn-emoji" onclick="fecharFormAgendaDia()">✖️ Fechar</button>
-                            </div>
-                        </form>
-                    </div>
 
-                    <!-- 2. LEMBRETES DE HOJE -->
-                    <div class="admin-section">
-                        <h3><span>🔔 Lembretes de hoje</span></h3>
+                            <div id="campoMesAgenda" class="campos-periodo-agenda">
+                                <label for="filtroMesAgenda">Mês:</label>
+                                <input type="month" id="filtroMesAgenda" value="2026-11" onchange="renderizarAgendaSemanaAtual()">
+                            </div>
 
-                        <div id="boxNovoLembrete" class="formulario-dia-agenda">
-                            <h4 style="margin-top: 0;">Cadastrar Lembrete</h4>
-                            <form onsubmit="criarNovoLembrete(event)">
-                                <div class="form-group" style="margin-bottom: 10px;">
-                                    <label>Data *</label>
-                                    <input type="date" id="novoLembreteData" value="2026-11-30" required>
+                            <div id="campoPeriodoAgenda" class="campos-periodo-agenda">
+                                <label for="periodoDataInicio">De:</label>
+                                <input type="date" id="periodoDataInicio" onchange="renderizarAgendaSemanaAtual()">
+                                <label for="periodoDataFim">Até:</label>
+                                <input type="date" id="periodoDataFim" onchange="renderizarAgendaSemanaAtual()">
+                                <button type="button" class="btn-emoji" onclick="limparFiltroPeriodoAgenda()">✖️ Limpar período</button>
+                            </div>
+                        </div>
+
+                        <!-- FORMULÁRIO DE NOVO AGENDAMENTO / EDIÇÃO (OCULTO ATÉ CLICAR NO BOTÃO OU EDITAR) -->
+                        <div id="formAgendaDiaExpandido" class="formulario-dia-agenda">
+                            <h4 style="margin-top: 0;" id="tituloFormAgendamento">Novo Agendamento</h4>
+                            <form onsubmit="salvarAgendamentoDia(event)">
+                                <input type="hidden" id="editAgendaItemId" value="">
+                                <input type="hidden" id="editAgendaItemTipoOriginal" value="">
+                                <div class="grid-duplo" style="gap: 10px; margin-bottom: 10px;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label>Data *</label>
+                                        <input type="date" id="dataAgendaSelecionada" value="2026-11-30" required>
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label>Tipo *</label>
+                                        <select id="tipoAgendaDia">
+                                            <option value="Blog">📝 Blog</option>
+                                            <option value="Instagram">📸 Instagram</option>
+                                        </select>
+                                    </div>
                                 </div>
                                 <div class="form-group" style="margin-bottom: 10px;">
-                                    <label>Resumo do que deve ser feito *</label>
-                                    <input type="text" id="novoLembreteTexto" required placeholder="Ex.: Revisar postagens da semana e conferir agenda no painel.">
+                                    <label>Título da Postagem *</label>
+                                    <input type="text" id="tituloAgendaDia" required placeholder="Título da postagem">
                                 </div>
-                                <div style="display: flex; gap: 8px;">
-                                    <button type="submit" class="btn-admin">💾 Salvar</button>
-                                    <button type="button" class="btn-emoji" onclick="toggleFormNovoLembrete(false)">✖️ Cancelar</button>
+                                <div class="form-group" style="margin-bottom: 12px;">
+                                    <label>Status *</label>
+                                    <select id="statusAgendaDia">
+                                        <option value="Rascunho">⏳ Rascunho</option>
+                                        <option value="Publicado">✅ Publicado</option>
+                                        <option value="Oculto">🙈 Oculto</option>
+                                    </select>
+                                </div>
+                                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                    <button type="submit" class="btn-admin">💾 Salvar na Agenda</button>
+                                    <button type="button" class="btn-emoji" onclick="fecharFormAgendaDia()">✖️ Fechar</button>
                                 </div>
                             </form>
                         </div>
 
-                        <div id="listaLembretesLimpa" style="margin-top: 10px;"></div>
-                    </div>
-
-                    <!-- 3. AGENDA DE POSTAGENS -->
-                    <div class="admin-section">
-                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; border-bottom: 1px solid var(--cor-borda); padding-bottom: 10px; margin-bottom: 12px;">
-                            <div style="display: flex; align-items: center; flex-wrap: wrap; gap: 10px;">
-                                <h3 style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;"><span>🗓️ Agenda de Postagens</span></h3>
-                                <select id="filtroModoAgenda" onchange="aoMudarModoAgenda()" style="background-color: var(--bg-preto); border: 1px solid var(--cor-dourado); color: var(--cor-branco); padding: 6px 10px; font-size: 11px; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-weight: 600;">
-                                    <option value="Semana" selected>Semana</option>
-                                    <option value="Mes">Mês</option>
-                                    <option value="Periodo">Período</option>
-                                </select>
-                            </div>
-                        </div>
-
-                        <p style="font-size: 12px; color: #b5bcc7; margin-bottom: 10px;">
-                            Clique em um dia de <strong>Seg (30/11/26)</strong> a <strong>Sex (04/12/26)</strong> para exibir as informações daquela data.
-                        </p>
-
-                        <div id="seletorPeriodoAgenda" class="seletor-periodo-oculto">
-                            <strong style="color: var(--cor-dourado); font-size: 11px; text-transform: uppercase;">Calendário de Período:</strong>
-                            <label for="periodoDataInicio">Início:</label>
-                            <input type="date" id="periodoDataInicio" onchange="renderizarAgendaSemanaAtual()">
-                            <label for="periodoDataFim">Fim:</label>
-                            <input type="date" id="periodoDataFim" onchange="renderizarAgendaSemanaAtual()">
-                            <button type="button" class="btn-emoji" onclick="limparFiltroPeriodoAgenda()">✖️ Limpar período</button>
-                        </div>
-
-                        <div id="seletorMesAgenda" class="seletor-periodo-oculto">
-                            <label for="filtroMesAgenda">Mês:</label>
-                            <input type="month" id="filtroMesAgenda" value="2026-12" onchange="renderizarAgendaSemanaAtual()" style="background-color: var(--bg-preto); border: 1px solid var(--cor-borda); color: var(--cor-branco); padding: 6px 8px; border-radius: 4px; font-size: 11px; font-family: 'Montserrat', sans-serif;">
-                        </div>
-
-                        <div class="barra-filtros">
-                            <select id="filtroStatusAgenda" onchange="renderizarAgendaSemanaAtual()">
-                                <option value="Todos">Status: Todos</option>
-                                <option value="Publicado">✅ Publicado</option>
-                                <option value="Rascunho">⏳ Rascunho</option>
-                                <option value="Oculto">🙈 Oculto</option>
-                            </select>
-                            <select id="filtroResponsavelAgenda" onchange="renderizarAgendaSemanaAtual()">
-                                <option value="Todos">Responsável: Todos</option>
-                            </select>
-                        </div>
-
                         <div class="cal-header" style="margin-top: 12px;">
-                            <h4 id="tituloSemanaAgenda">Seg (30/11/26) a Sex (04/12/26)</h4>
+                            <h4 id="tituloSemanaAgenda">Semana Atual</h4>
                         </div>
-                        <div class="cal-grid-semana-uteis" id="gradeCalendarioAgenda"></div>
+                        <div class="cal-grid-semana" id="gradeCalendarioAgenda"></div>
 
+                        <!-- PAINEL DE INFORMAÇÕES DO DIA — SÓ ABRE QUANDO CLICAR EM UM DIA -->
                         <div id="painelDetalhesDiaAgenda" class="detalhes-dia-selecionado">
                             <div class="detalhes-dia-topo">
-                                <h4 id="tituloDetalhesDiaAgenda">Informações do dia</h4>
-                                <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                                    <button type="button" class="btn-admin" onclick="abrirFormNovoAgendamento(diaAgendaSelecionado)">➕ +Agendamento neste dia</button>
-                                    <button type="button" class="btn-emoji" onclick="fecharDetalhesDiaAgenda()">✖️ Fechar</button>
-                                </div>
+                                <h4 id="tituloDetalhesDiaAgenda">Postagens do dia</h4>
+                                <div id="acoesDiaAgendaTopo" class="acoes-item"></div>
                             </div>
                             <div id="listaCronologicaAgenda" class="lista-gerenciamento" style="margin-top: 0;"></div>
                         </div>
                     </div>
 
-                    <!-- HISTÓRICO DAS ÚLTIMAS 2 SEMANAS EM FORMATO DE TABELA -->
+                    <!-- HISTÓRICO EM FORMATO DE TABELA -->
                     <div class="admin-section" style="margin-top: 24px;">
-                        <h3><span>📜 Histórico das Últimas 2 Semanas</span></h3>
-                        <p style="font-size: 12px; color: #b5bcc7; margin-bottom: 10px;">
-                            Exibindo registros das últimas 2 semanas (16/11/2026 a 30/11/2026). Somente quem publicou pode mexer nos próprios itens (os demais podem visualizar), exceto CEO e Master que podem alterar, editar e realizar qualquer ação.
-                        </p>
-                        <div class="tabela-responsiva">
+                        <h3><span>📜 Histórico de Postagens (Tabela)</span></h3>
+                                                <div class="tabela-responsiva">
                             <table class="tabela-historico">
                                 <thead>
                                     <tr>
@@ -1208,10 +1199,15 @@
                         </button>
                         <div id="conteudoGuiaNavegacao" class="guia-corpo">
                             <ul>
-                                <li><strong>Menu Lateral Esquerdo:</strong> Navega entre <em>Agenda &amp; Histórico</em>, <em>Blog Jurídico</em>, <em>Cards Instagram</em> e <em>Gestão de Membros</em> (Master e Advogada CEO).</li>
-                                <li><strong>Lembretes de hoje:</strong> Exibe os lembretes do dia no formato <em>🔔Data - Status</em> e as informações ao clicar.</li>
-                                <li><strong>Agenda de Postagens:</strong> Linha cronológica de <em>Seg (30/11/26)</em> a <em>Sex (04/12/26)</em>, visível apenas ao clicar na data, com filtros de <em>Semana</em>, <em>Mês</em>, <em>Período</em>, <em>Status</em> e <em>Responsável</em>.</li>
-                                <li><strong>Histórico das Últimas 2 Semanas:</strong> Tabela com os registros recentes e suas ações.</li>
+                                <li><strong>Tela de Login:</strong> Informe seu usuário e senha cadastrados para acessar o painel administrativo.</li>
+                                <li><strong>Menu Lateral Esquerdo:</strong> Navega entre <em>Agenda &amp; Histórico</em>, <em>Blog Jurídico</em>, <em>Cards Instagram</em> e <em>Gestão de Membros</em> (Visível apenas para perfil Master e CEO).</li>
+                                <li><strong>🔔 Lembretes:</strong> Exibe apenas os lembretes do dia (ou a mensagem <em>Nenhum lembrete cadastrado para este período</em> quando não houver); clique no lembrete para expandir as ações.</li>
+                                <li><strong>🗓️ Agenda de Postagens:</strong> Clique em <strong>+</strong> para agendar, use a lupa (<strong>🔍</strong>) ao lado para pesquisar por <em>Semana</em>, <em>Mês</em> ou <em>Período</em>, <em>Status</em> e <em>Responsável</em>, e clique nos dias para ver os agendamentos com os botões à direita (<em>➕ Incluir</em>, <em>✏️ Editar</em>, <em>🗑️ Excluir</em> e <em>✖️ Fechar</em>).</li>
+                                <li><strong>📸 Cards do Instagram:</strong> Cadastre o link da publicação e a imagem do card (mantendo até 3 cards visíveis), com a imagem abrindo o link da publicação ao clicar.</li>
+                                <li><strong>👥 Gestão de Membros:</strong> O perfil <strong>Master</strong> pode visualizar e editar as senhas de todos os membros utilizando o símbolo de máscara (<strong>🎭</strong>).</li>
+                                <li><strong>Histórico em Tabela:</strong> Exibe os registros em tabela com permissões por autoria (exceto Master e Advogada CEO).</li>
+                                <li><strong>Botão Voltar ao Topo:</strong> Exibe o ícone <strong>⬆️</strong> ao rolar a página para retornar rapidamente ao topo.</li>
+                                <li><strong>Suporte:</strong> Caso necessário, procure a <strong>Gerente Stefania Freitas</strong>.</li>
                             </ul>
                         </div>
                     </div>
@@ -1256,7 +1252,7 @@
                                 </div>
 
                                 <div class="form-group" style="margin-top: 14px;">
-                                    <label>Imagem de Capa (Celular, Computador etc.) *</label>
+                                    <label>Imagem de Capa (Celular, Computador etc.)</label>
                                     <input type="file" id="postImagemArquivo" accept="image/*" onchange="processarUploadImagem(this, 'postImagemBase64', 'previaBlogImg')">
                                     <input type="hidden" id="postImagemBase64" value="">
                                     <img id="previaBlogImg" class="preview-upload-img" alt="Prévia da capa">
@@ -1337,8 +1333,8 @@
                             <form id="formInsta" onsubmit="salvarCardInstagram(event)">
                                 <input type="hidden" id="editInstaId" value="">
                                 <div class="form-group">
-                                    <label>Título do Card *</label>
-                                    <input type="text" id="instaTitulo" required placeholder="Ex.: Orientação sobre Direito do Consumidor">
+                                    <label>Link da Publicação no Instagram *</label>
+                                    <input type="url" id="instaLink" required placeholder="https://www.instagram.com/p/...">
                                 </div>
                                 <div class="form-group">
                                     <label>Imagem do Card (Celular, Computador etc.) *</label>
@@ -1373,7 +1369,7 @@
                                 <thead>
                                     <tr>
                                         <th>Data/Hora</th>
-                                        <th>Título</th>
+                                        <th>Publicação</th>
                                         <th>Responsável</th>
                                         <th>Status</th>
                                         <th>Ações</th>
@@ -1410,11 +1406,8 @@
                                 </div>
                                 <div class="grid-duplo" style="gap: 14px; margin-top: 12px;">
                                     <div class="form-group" style="margin-bottom: 0;">
-                                        <label>Senha *</label>
-                                        <div class="campo-senha-wrap">
+                                        <label>Senha * <button type="button" class="btn-mascara-senha" onclick="alternarMascaraInputSenha()" title="Alternar máscara da senha" aria-label="Alternar máscara da senha">🎭</button></label>
                                         <input type="password" id="membroSenha" required placeholder="Senha de acesso">
-                                        <button type="button" class="btn-olho-senha" onclick="alternarVisibilidadeSenha('membroSenha', this)" title="Exibir ou ocultar senha" aria-label="Exibir ou ocultar senha">👁️</button>
-                                    </div>
                                     </div>
                                     <div class="form-group" style="margin-bottom: 0;">
                                         <label>Nível de Acesso *</label>
@@ -1442,6 +1435,7 @@
                                     <tr>
                                         <th>Membro</th>
                                         <th>Usuário</th>
+                                        <th>Senha</th>
                                         <th>Nível de Acesso</th>
                                         <th>Cadastro / Último Acesso</th>
                                         <th>Status</th>
@@ -1457,8 +1451,8 @@
             </main>
         </div>
 
-        <!-- BOTÃO VOLTAR AO TOPO -->
-        <button type="button" class="btn-voltar-topo" onclick="voltarAoTopo()">⬆️ Voltar ao topo</button>
+        <!-- BOTÃO VOLTAR AO TOPO (APENAS EMOJI, MENOR, APARECE AO ROLAR) -->
+        <button type="button" id="btnVoltarTopo" class="btn-voltar-topo" onclick="voltarAoTopo()" title="Voltar ao topo" aria-label="Voltar ao topo">⬆️</button>
     </div>
 
     <!-- MODAL DE PRÉVIA / PERFIL / NOTAS -->
@@ -1473,6 +1467,10 @@
     </div>
 
     <script>
+        // Altere aqui se o arquivo logosemfundo.png estiver em uma subpasta do repositório (ex.: 'assets/logosemfundo.png')
+        const CAMINHO_LOGO_GITHUB = 'logosemfundo.png';
+        const DATA_REF_ISO = '2026-11-30';
+
         const PERFIS = {
             MASTER: 'Master',
             CEO: 'Advogada CEO',
@@ -1490,55 +1488,87 @@
         ];
 
         const POSTS_INICIAIS = [];
-
         const INSTA_INICIAIS = [];
+        const LEMBRETES_INICIAIS = [];
 
-        const LEMBRETES_INICIAIS = [
-            {
-                id: 'l1',
-                data: '2026-11-30',
-                texto: 'Revisar postagens da semana e conferir agenda no painel.',
-                statusLembrete: 'Pendente',
-                nota: ''
-            },
-            {
-                id: 'l2',
-                data: '2026-11-27',
-                texto: 'Validar pauta jurídica de Saúde e Família com a equipe.',
-                statusLembrete: 'Feito',
-                nota: 'Pauta aprovada.'
-            }
-        ];
-
-        let diaAgendaSelecionado = null; // Somente exibe informações ao clicar em um dia
+        let diaAgendaSelecionado = null;
         let lembreteExpandidoId = null;
         let acaoSubmitBlogAtual = 'Publicado';
+        let senhasReveladasMaster = new Set();
+
+        function normalizarUrlPublicacao(url) {
+            const limpa = (url || '').trim();
+            if (!limpa) return '';
+            try {
+                const parsed = new URL(limpa);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                    return parsed.href;
+                }
+            } catch (_) {}
+            return '';
+        }
+
+        function obterRotuloCardInstagram(card) {
+            const tituloLimpo = (card.titulo || '').trim();
+            if (tituloLimpo && !tituloLimpo.toLowerCase().startsWith('publicação instagram')) {
+                return tituloLimpo;
+            }
+            const linkLimpo = normalizarUrlPublicacao(card.linkPublicacao);
+            if (!linkLimpo) return 'Publicação do Instagram';
+            try {
+                const u = new URL(linkLimpo);
+                const pathLimpo = u.pathname.replace(/\/+$/, '');
+                return pathLimpo ? `${u.hostname}${pathLimpo}` : u.hostname;
+            } catch (_) {
+                return linkLimpo;
+            }
+        }
+
+        function criarLogoImagem(classeCss) {
+            const img = document.createElement('img');
+            img.src = CAMINHO_LOGO_GITHUB;
+            img.alt = 'Logo Freitas Silqueira Advocacia';
+            img.className = classeCss;
+            img.onerror = function() {
+                const tmpl = document.getElementById('tmplLogoFallback');
+                const pai = img.parentElement;
+                if (tmpl && pai) {
+                    pai.innerHTML = '';
+                    pai.appendChild(tmpl.content.cloneNode(true));
+                }
+            };
+            return img;
+        }
 
         function montarLogos() {
             const loginEl = document.getElementById('loginLogoContainer');
-            if (loginEl && !loginEl.querySelector('img')) {
-                loginEl.innerHTML = '<img src="logosemfundo.png" alt="Logo Freitas Silqueira Advocacia" class="login-logo-img" style="height: 56px; max-height: 68px; width: auto; max-width: 220px; object-fit: contain; display: block; margin: 0 auto 6px auto;">';
+            if (loginEl && loginEl.children.length === 0) {
+                loginEl.appendChild(criarLogoImagem('login-logo-img'));
+            }
+            const topoEl = document.getElementById('topoLogoContainer');
+            if (topoEl && topoEl.children.length === 0) {
+                topoEl.appendChild(criarLogoImagem('logo-topo-img'));
             }
         }
 
         function inicializarDadosSeNecessario() {
-            if (!localStorage.getItem('fs_v6_membros')) localStorage.setItem('fs_v6_membros', JSON.stringify(MEMBROS_PADRAO));
-            if (!localStorage.getItem('fs_v6_blog')) localStorage.setItem('fs_v6_blog', JSON.stringify(POSTS_INICIAIS));
-            if (!localStorage.getItem('fs_v6_insta')) localStorage.setItem('fs_v6_insta', JSON.stringify(INSTA_INICIAIS));
-            if (!localStorage.getItem('fs_v6_lembretes')) localStorage.setItem('fs_v6_lembretes', JSON.stringify(LEMBRETES_INICIAIS));
+            if (!localStorage.getItem('fs_v8_membros')) localStorage.setItem('fs_v8_membros', JSON.stringify(MEMBROS_PADRAO));
+            if (!localStorage.getItem('fs_v8_blog')) localStorage.setItem('fs_v8_blog', JSON.stringify(POSTS_INICIAIS));
+            if (!localStorage.getItem('fs_v8_insta')) localStorage.setItem('fs_v8_insta', JSON.stringify(INSTA_INICIAIS));
+            if (!localStorage.getItem('fs_v8_lembretes')) localStorage.setItem('fs_v8_lembretes', JSON.stringify(LEMBRETES_INICIAIS));
         }
 
-        function obterMembros() { return JSON.parse(localStorage.getItem('fs_v6_membros') || '[]'); }
-        function salvarMembros(v) { localStorage.setItem('fs_v6_membros', JSON.stringify(v)); }
-        function obterPostsBlog() { return JSON.parse(localStorage.getItem('fs_v6_blog') || '[]'); }
-        function salvarPostsBlog(v) { localStorage.setItem('fs_v6_blog', JSON.stringify(v)); }
-        function obterCardsInsta() { return JSON.parse(localStorage.getItem('fs_v6_insta') || '[]'); }
-        function salvarCardsInsta(v) { localStorage.setItem('fs_v6_insta', JSON.stringify(v)); }
-        function obterLembretes() { return JSON.parse(localStorage.getItem('fs_v6_lembretes') || '[]'); }
-        function salvarLembretes(v) { localStorage.setItem('fs_v6_lembretes', JSON.stringify(v)); }
+        function obterMembros() { return JSON.parse(localStorage.getItem('fs_v8_membros') || '[]'); }
+        function salvarMembros(v) { localStorage.setItem('fs_v8_membros', JSON.stringify(v)); }
+        function obterPostsBlog() { return JSON.parse(localStorage.getItem('fs_v8_blog') || '[]'); }
+        function salvarPostsBlog(v) { localStorage.setItem('fs_v8_blog', JSON.stringify(v)); }
+        function obterCardsInsta() { return JSON.parse(localStorage.getItem('fs_v8_insta') || '[]'); }
+        function salvarCardsInsta(v) { localStorage.setItem('fs_v8_insta', JSON.stringify(v)); }
+        function obterLembretes() { return JSON.parse(localStorage.getItem('fs_v8_lembretes') || '[]'); }
+        function salvarLembretes(v) { localStorage.setItem('fs_v8_lembretes', JSON.stringify(v)); }
 
         function obterUsuarioLogado() {
-            const raw = sessionStorage.getItem('fs_v6_logado') || localStorage.getItem('fs_v6_logado');
+            const raw = sessionStorage.getItem('fs_v8_logado') || localStorage.getItem('fs_v8_logado');
             return raw ? JSON.parse(raw) : null;
         }
 
@@ -1568,11 +1598,6 @@
             return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
         }
 
-        function preencherDemo(usuario, senha) {
-            document.getElementById('adminUser').value = usuario;
-            document.getElementById('adminSenha').value = senha;
-        }
-
         function fazerLogin(e) {
             e.preventDefault();
             inicializarDadosSeNecessario();
@@ -1587,14 +1612,15 @@
             salvarMembros(obterMembros().map(m => m.id === encontrado.id ? encontrado : m));
 
             const sessao = { id: encontrado.id, nome: encontrado.nome, usuario: encontrado.usuario, perfil: encontrado.perfil };
-            sessionStorage.setItem('fs_v6_logado', JSON.stringify(sessao));
-            localStorage.setItem('fs_v6_logado', JSON.stringify(sessao));
+            sessionStorage.setItem('fs_v8_logado', JSON.stringify(sessao));
+            localStorage.setItem('fs_v8_logado', JSON.stringify(sessao));
             verificarSessao();
         }
 
         function fazerLogout() {
-            sessionStorage.removeItem('fs_v6_logado');
-            localStorage.removeItem('fs_v6_logado');
+            sessionStorage.removeItem('fs_v8_logado');
+            localStorage.removeItem('fs_v8_logado');
+            senhasReveladasMaster.clear();
             verificarSessao();
         }
 
@@ -1605,7 +1631,8 @@
                 verQuemEstaOnline: ehMasterOuCeo,
                 acaoCompletaEmTodos: ehMasterOuCeo,
                 gerenciarMembros: ehMasterOuCeo,
-                podeEditarOuExcluirPerfisExistentes: perfil === PERFIS.MASTER
+                podeEditarOuExcluirPerfisExistentes: perfil === PERFIS.MASTER,
+                podeVerEEditarTodasSenhas: perfil === PERFIS.MASTER
             };
         }
 
@@ -1638,7 +1665,9 @@
             } else {
                 document.getElementById('loginScreen').style.display = 'flex';
                 document.getElementById('adminPanel').style.display = 'none';
+                document.getElementById('btnVoltarTopo').classList.remove('visivel');
             }
+            atualizarVisibilidadeVoltarTopo();
         }
 
         function aplicarRestricoes(perfil) {
@@ -1690,6 +1719,13 @@
         }
         function voltarAoTopo() {
             window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        function atualizarVisibilidadeVoltarTopo() {
+            const btn = document.getElementById('btnVoltarTopo');
+            if (!btn) return;
+            const logado = !!obterUsuarioLogado();
+            const rolou = window.scrollY > 120;
+            btn.classList.toggle('visivel', logado && rolou);
         }
 
         function alternarCaixaOnline() {
@@ -1756,13 +1792,22 @@
             return `<div class="acoes-item">${btns.join('')}</div>`;
         }
 
-        /* AGENDA: SEG (30/11/26) A SEX (04/12/26) + FILTROS SEMANA, MÊS, PERÍODO, STATUS, RESPONSÁVEL */
-        function aoMudarModoAgenda() {
-            const modo = document.getElementById('filtroModoAgenda').value;
-            const boxPeriodo = document.getElementById('seletorPeriodoAgenda');
-            const boxMes = document.getElementById('seletorMesAgenda');
-            boxPeriodo.classList.toggle('aberto', modo === 'Periodo');
-            boxMes.classList.toggle('aberto', modo === 'Mes');
+        /* AGENDA: FILTRO 🔍 (SEMANA, MÊS OU PERÍODO, STATUS, RESPONSÁVEL) + AÇÕES QUANDO HÁ AGENDAMENTO */
+        function alternarPainelFiltroAgenda() {
+            const box = document.getElementById('painelFiltroAgenda');
+            const btn = document.getElementById('btnToggleFiltroAgenda');
+            const aberto = !box.classList.contains('aberto');
+            box.classList.toggle('aberto', aberto);
+            btn.setAttribute('aria-expanded', String(aberto));
+            if (aberto) alternarCamposPeriodoAgenda();
+        }
+
+        function alternarCamposPeriodoAgenda() {
+            const tipo = document.getElementById('filtroTipoPeriodoAgenda').value;
+            const campoMes = document.getElementById('campoMesAgenda');
+            const campoPeriodo = document.getElementById('campoPeriodoAgenda');
+            campoMes.classList.toggle('aberto', tipo === 'Mes');
+            campoPeriodo.classList.toggle('aberto', tipo === 'Periodo');
             renderizarAgendaSemanaAtual();
         }
 
@@ -1772,31 +1817,21 @@
             renderizarAgendaSemanaAtual();
         }
 
-        function formatarDataCurta2Digitos(iso) {
-            if (!iso) return '';
-            const p = iso.split('-');
-            if (p.length !== 3) return iso;
-            return `${p[2]}/${p[1]}/${p[0].slice(-2)}`;
-        }
-
-        function obterDiasSemanaAtual(isoReferencia = '2026-11-30') {
+        function obterDiasSemanaAtual(isoReferencia = DATA_REF_ISO) {
             const base = new Date(isoReferencia + 'T12:00:00');
-            const diaSemana = base.getDay(); // 0 = Dom, 1 = Seg...
+            const diaSemana = base.getDay();
             const diffParaSegunda = diaSemana === 0 ? -6 : 1 - diaSemana;
             const segunda = new Date(base);
             segunda.setDate(base.getDate() + diffParaSegunda);
 
-            const labelsUteis = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex'];
-            return Array.from({ length: 5 }, (_, idx) => {
+            return Array.from({ length: 7 }, (_, idx) => {
                 const d = new Date(segunda);
                 d.setDate(segunda.getDate() + idx);
-                const iso = toIsoDate(d);
                 return {
                     data: d,
-                    iso,
+                    iso: toIsoDate(d),
                     diaMes: d.getDate(),
-                    nomeCurto: labelsUteis[idx],
-                    rotuloCronologico: `${labelsUteis[idx]} (${formatarDataCurta2Digitos(iso)})`
+                    nomeCurto: ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'][d.getDay()]
                 };
             });
         }
@@ -1806,42 +1841,40 @@
             const atual = sel.value;
             const todos = [...obterPostsBlog(), ...obterCardsInsta()];
             const nomes = [...new Set(todos.map(x => x.autor).filter(Boolean))];
-            sel.innerHTML = `<option value="Todos">Responsável: Todos</option>` + nomes.map(n => `<option value="${n}">${n}</option>`).join('');
+            sel.innerHTML = `<option value="Todos">Todos</option>` + nomes.map(n => `<option value="${n}">${n}</option>`).join('');
             if (nomes.includes(atual)) sel.value = atual;
         }
 
         function obterItensAgendaFiltrados() {
-            const modo = document.getElementById('filtroModoAgenda').value;
             const resp = document.getElementById('filtroResponsavelAgenda').value;
             const st = document.getElementById('filtroStatusAgenda').value;
+            const tipoPesquisa = document.getElementById('filtroTipoPeriodoAgenda').value;
+            const mesSel = document.getElementById('filtroMesAgenda').value;
             const dtIni = document.getElementById('periodoDataInicio').value;
             const dtFim = document.getElementById('periodoDataFim').value;
-            const mesSel = document.getElementById('filtroMesAgenda').value;
-            const diasSemana = obterDiasSemanaAtual('2026-11-30');
-            const semInicio = diasSemana[0].iso;
-            const semFim = diasSemana[4].iso;
+            const isosSemana = new Set(obterDiasSemanaAtual(DATA_REF_ISO).map(d => d.iso));
 
             return [...obterPostsBlog().map(p => ({ ...p, tipo: 'Blog' })), ...obterCardsInsta().map(i => ({ ...i, tipo: 'Instagram' }))]
                 .filter(item => {
                     const okResp = (resp === 'Todos' || item.autor === resp);
                     const okSt = (st === 'Todos' || item.status === st);
                     const dItem = item.dataIso || '';
-                    let okModo = true;
-                    if (modo === 'Semana') {
-                        okModo = (!dItem || (dItem >= semInicio && dItem <= semFim));
-                    } else if (modo === 'Mes') {
-                        okModo = (!mesSel || dItem.startsWith(mesSel));
-                    } else if (modo === 'Periodo') {
-                        okModo = (!dtIni || dItem >= dtIni) && (!dtFim || dItem <= dtFim);
+                    let okData = true;
+                    if (tipoPesquisa === 'Semana') {
+                        okData = isosSemana.has(dItem);
+                    } else if (tipoPesquisa === 'Mes') {
+                        okData = !mesSel || dItem.startsWith(mesSel);
+                    } else if (tipoPesquisa === 'Periodo') {
+                        okData = (!dtIni || dItem >= dtIni) && (!dtFim || dItem <= dtFim);
                     }
-                    return okResp && okSt && okModo;
+                    return okResp && okSt && okData;
                 })
                 .sort((a, b) => (a.dataIso || '').localeCompare(b.dataIso || ''));
         }
 
         function renderizarAgendaSemanaAtual() {
             preencherSelectResponsavel();
-            const diasSemana = obterDiasSemanaAtual('2026-11-30');
+            const diasSemana = obterDiasSemanaAtual(DATA_REF_ISO);
             const itensFiltrados = obterItensAgendaFiltrados();
             const contagemPorDia = {};
             itensFiltrados.forEach(item => {
@@ -1849,37 +1882,53 @@
             });
 
             document.getElementById('tituloSemanaAgenda').innerText =
-                `${diasSemana[0].rotuloCronologico} a ${diasSemana[4].rotuloCronologico}`;
+                `Semana Atual: ${formatarDataBr(diasSemana[0].iso)} a ${formatarDataBr(diasSemana[6].iso)}`;
 
-            let html = diasSemana.map(d => {
+            let html = diasSemana.map(d => `<div class="cal-dia-semana">${d.nomeCurto}</div>`).join('');
+            html += diasSemana.map(d => {
                 const cls = ['cal-dia'];
-                if (d.iso === '2026-11-30') cls.push('hoje');
+                if (d.iso === DATA_REF_ISO) cls.push('hoje');
                 if (d.iso === diaAgendaSelecionado) cls.push('selecionado');
                 const qtd = contagemPorDia[d.iso] || 0;
                 const badge = qtd > 0 ? `<span class="cal-badge-evento">${qtd}</span>` : '';
-                return `<div class="${cls.join(' ')}" onclick="clicarDiaAgenda('${d.iso}')"><span style="font-size:11px; font-weight:700;">${d.rotuloCronologico}</span>${badge}</div>`;
+                return `<div class="${cls.join(' ')}" onclick="clicarDiaAgenda('${d.iso}')"><span>${d.diaMes}</span>${badge}</div>`;
             }).join('');
             document.getElementById('gradeCalendarioAgenda').innerHTML = html;
 
             const painelDetalhes = document.getElementById('painelDetalhesDiaAgenda');
             const listaEl = document.getElementById('listaCronologicaAgenda');
+            const acoesTopoEl = document.getElementById('acoesDiaAgendaTopo');
 
             if (!diaAgendaSelecionado) {
                 painelDetalhes.classList.remove('aberto');
                 listaEl.innerHTML = '';
+                acoesTopoEl.innerHTML = '';
                 return;
             }
 
             painelDetalhes.classList.add('aberto');
-            document.getElementById('tituloDetalhesDiaAgenda').innerText = `Informações do dia ${formatarDataBr(diaAgendaSelecionado)}`;
+            document.getElementById('tituloDetalhesDiaAgenda').innerText = `Agendamentos do dia ${formatarDataBr(diaAgendaSelecionado)}`;
 
             const itensDoDia = itensFiltrados.filter(item => item.dataIso === diaAgendaSelecionado);
             if (itensDoDia.length === 0) {
+                acoesTopoEl.innerHTML = `
+                    <button type="button" class="btn-admin" onclick="abrirFormNovoAgendamento('${diaAgendaSelecionado}')">➕ Incluir</button>
+                    <button type="button" class="btn-emoji" onclick="fecharDetalhesDiaAgenda()">✖️ Fechar</button>
+                `;
                 listaEl.innerHTML = '<p style="color:#9ca3af; font-size:12px;">Nenhuma postagem agendada para este dia.</p>';
             } else {
+                const primeiro = itensDoDia[0];
+                const podePrimeiro = podeMexerNoItem(primeiro);
+                acoesTopoEl.innerHTML = `
+                    <button type="button" class="btn-admin" onclick="abrirFormNovoAgendamento('${diaAgendaSelecionado}')">➕ Incluir</button>
+                    <button type="button" class="btn-emoji" ${!podePrimeiro ? 'disabled' : ''} onclick="abrirFormEdicaoAgendamento('${primeiro.tipo}', '${primeiro.id}')">✏️ Editar</button>
+                    <button type="button" class="btn-emoji" ${!podePrimeiro ? 'disabled' : ''} onclick="excluirPost('${primeiro.tipo}', '${primeiro.id}')">🗑️ Excluir</button>
+                    <button type="button" class="btn-emoji" onclick="fecharDetalhesDiaAgenda()">✖️ Fechar</button>
+                `;
                 listaEl.innerHTML = itensDoDia.map(item => {
                     const cls = item.status === 'Rascunho' ? 'rascunho' : (item.status === 'Oculto' ? 'oculto' : '');
                     const ico = item.tipo === 'Blog' ? '📝' : '📸';
+                    const tituloItem = item.tipo === 'Instagram' ? obterRotuloCardInstagram(item) : item.titulo;
                     return `
                         <div class="item-gerenciado ${cls}">
                             <div class="item-info">
@@ -1888,7 +1937,7 @@
                                     <span class="tag-tipo">${ico} ${item.tipo}</span>
                                     <span class="tag-status ${classeStatusPost(item.status)}">${item.status}</span>
                                 </div>
-                                <h4>${item.titulo}</h4>
+                                <h4>${tituloItem}</h4>
                                 <div class="item-autor-data">👤 Responsável: <strong>${item.autor}</strong></div>
                             </div>
                             ${gerarBotoesPost(item.tipo, item, true)}
@@ -1912,11 +1961,11 @@
             renderizarAgendaSemanaAtual();
         }
 
-        function abrirFormNovoAgendamento(isoPredefinido = '2026-11-30') {
+        function abrirFormNovoAgendamento(isoPredefinido = DATA_REF_ISO) {
             document.getElementById('editAgendaItemId').value = '';
             document.getElementById('editAgendaItemTipoOriginal').value = '';
             document.getElementById('tituloFormAgendamento').innerText = 'Novo Agendamento';
-            document.getElementById('dataAgendaSelecionada').value = isoPredefinido || '2026-11-30';
+            document.getElementById('dataAgendaSelecionada').value = isoPredefinido || DATA_REF_ISO;
             document.getElementById('tituloAgendaDia').value = '';
             document.getElementById('tipoAgendaDia').value = 'Blog';
             document.getElementById('statusAgendaDia').value = 'Rascunho';
@@ -1936,7 +1985,7 @@
             document.getElementById('editAgendaItemId').value = item.id;
             document.getElementById('editAgendaItemTipoOriginal').value = tipo;
             document.getElementById('tituloFormAgendamento').innerText = 'Editar Agendamento';
-            document.getElementById('dataAgendaSelecionada').value = item.dataIso || '2026-11-30';
+            document.getElementById('dataAgendaSelecionada').value = item.dataIso || DATA_REF_ISO;
             document.getElementById('tituloAgendaDia').value = item.titulo || '';
             document.getElementById('tipoAgendaDia').value = tipo;
             document.getElementById('statusAgendaDia').value = item.status || 'Rascunho';
@@ -1991,7 +2040,7 @@
                     if (tipoOriginal === 'Blog') {
                         salvarPostsBlog(obterPostsBlog().filter(x => x.id !== editId));
                         const cards = obterCardsInsta();
-                        cards.push({ ...atualizado, id: 'i_' + Date.now() });
+                        cards.push({ ...atualizado, id: 'i_' + Date.now(), linkPublicacao: '' });
                         salvarCardsInsta(cards);
                         aplicarLimiteTresCardsVisiveis();
                     } else {
@@ -2010,6 +2059,7 @@
                     data: formatarDataBr(iso),
                     dataIso: iso,
                     imagem: '',
+                    linkPublicacao: '',
                     resumo: `Agendado para ${formatarDataBr(iso)}.`,
                     conteudoHtml: `<p>${titulo}</p>`,
                     status,
@@ -2037,27 +2087,7 @@
             renderizarTudo();
         }
 
-        /* LEMBRETES DE HOJE */
-        function toggleFormNovoLembrete(forcar = null) {
-            const box = document.getElementById('boxNovoLembrete');
-            const abrir = forcar !== null ? forcar : !box.classList.contains('aberto');
-            box.classList.toggle('aberto', abrir);
-            if (abrir) document.getElementById('novoLembreteData').value = '2026-11-30';
-        }
-
-        function criarNovoLembrete(e) {
-            e.preventDefault();
-            const data = document.getElementById('novoLembreteData').value;
-            const texto = document.getElementById('novoLembreteTexto').value.trim();
-            if (!data || !texto) return;
-            const lista = obterLembretes();
-            lista.push({ id: 'l_' + Date.now(), data, texto, statusLembrete: 'Pendente', nota: '' });
-            salvarLembretes(lista);
-            document.getElementById('novoLembreteTexto').value = '';
-            toggleFormNovoLembrete(false);
-            renderizarLembretes();
-        }
-
+        /* LEMBRETES DO DIA */
         function alternarGavetaLembrete(id) {
             lembreteExpandidoId = (lembreteExpandidoId === id) ? null : id;
             renderizarLembretes();
@@ -2075,7 +2105,7 @@
             const lista = obterLembretes();
             const alvo = lista.find(l => l.id === id);
             if (!alvo) return;
-            const novo = prompt('Alterar informações do lembrete:', alvo.texto);
+            const novo = prompt('Alterar resumo do lembrete:', alvo.texto);
             if (novo && novo.trim()) {
                 alvo.texto = novo.trim();
                 salvarLembretes(lista);
@@ -2086,7 +2116,7 @@
             const alvo = obterLembretes().find(l => l.id === id);
             if (!alvo) return;
             abrirModalGenerico(`📝 Notas (${formatarDataBr(alvo.data)})`, `
-                <p style="font-size:13px; margin-bottom:10px;"><strong>Informações:</strong> ${alvo.texto}</p>
+                <p style="font-size:13px; margin-bottom:10px;"><strong>Resumo:</strong> ${alvo.texto}</p>
                 <div class="form-group">
                     <label>Notas</label>
                     <textarea id="campoNotaModal" rows="4">${alvo.nota || ''}</textarea>
@@ -2107,14 +2137,13 @@
         }
 
         function renderizarLembretes() {
-            const hojeIso = '2026-11-30';
             const filtrados = obterLembretes()
-                .filter(l => l.data === hojeIso)
+                .filter(l => l.data === DATA_REF_ISO)
                 .sort((a, b) => a.data.localeCompare(b.data));
 
             const cont = document.getElementById('listaLembretesLimpa');
             if (filtrados.length === 0) {
-                cont.innerHTML = '<p style="color:#9ca3af; font-size:12px;">Nenhum lembrete para hoje (30/11/2026).</p>';
+                cont.innerHTML = '<p style="color:#9ca3af; font-size:12px;">Nenhum lembrete cadastrado para este período.</p>';
                 return;
             }
 
@@ -2128,7 +2157,8 @@
                     <div class="lembrete-item-limpo">
                         <button type="button" class="lembrete-cabecalho-clicavel" onclick="alternarGavetaLembrete('${l.id}')">
                             <div class="lembrete-linha-superior">
-                                <span style="color:var(--cor-dourado);">🔔${formatarDataBr(l.data)} -</span>
+                                <span style="color:var(--cor-dourado);">🔔 ${formatarDataBr(l.data)}</span>
+                                <span>-</span>
                                 <span class="tag-status ${badgeCls}">${st}</span>
                             </div>
                             <div class="lembrete-resumo-linha">${l.texto}</div>
@@ -2150,26 +2180,24 @@
 
         /* TABELA DE HISTÓRICO GERAL */
         function renderizarTabelaHistoricoGeral() {
-            const limiteDuasSemanasIso = '2026-11-16';
             const todos = [
                 ...obterPostsBlog().map(p => ({ ...p, tipo: 'Blog' })),
                 ...obterCardsInsta().map(i => ({ ...i, tipo: 'Instagram' }))
-            ]
-                .filter(item => !item.dataIso || item.dataIso >= limiteDuasSemanasIso)
-                .sort((a, b) => (b.dataIso || '').localeCompare(a.dataIso || ''));
+            ].sort((a, b) => (b.dataIso || '').localeCompare(a.dataIso || ''));
 
             const tbody = document.getElementById('corpoTabelaHistorico');
             if (todos.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="6" style="color:#9ca3af;">Nenhum registro nas últimas 2 semanas.</td></tr>';
+                tbody.innerHTML = '<tr><td colspan="6" style="color:#9ca3af;">Nenhum registro no histórico ainda.</td></tr>';
                 return;
             }
             tbody.innerHTML = todos.map(item => {
                 const ico = item.tipo === 'Blog' ? '📝' : '📸';
+                const rotulo = item.tipo === 'Instagram' ? obterRotuloCardInstagram(item) : item.titulo;
                 return `
                     <tr>
                         <td>${item.data || formatarDataBr(item.dataIso)}</td>
                         <td><span class="tag-tipo">${ico} ${item.tipo}</span></td>
-                        <td><strong>${item.titulo}</strong></td>
+                        <td><strong>${rotulo}</strong></td>
                         <td>${item.autor}</td>
                         <td><span class="tag-status ${classeStatusPost(item.status)}">${item.status}</span></td>
                         <td>${gerarBotoesPost(item.tipo, item)}</td>
@@ -2243,7 +2271,7 @@
 
             const dataStr = document.getElementById('postData').value.trim();
             const parts = dataStr.split('/');
-            const iso = parts.length === 3 ? `${parts[2]}-${parts[1].padStart(2,'0')}-${parts[0].padStart(2,'0')}` : '2026-11-30';
+            const iso = parts.length === 3 ? `${parts[2]}-${parts[1].padStart(2,'0')}-${parts[0].padStart(2,'0')}` : DATA_REF_ISO;
 
             const artigo = {
                 id: editId || ('b_' + Date.now()),
@@ -2280,7 +2308,7 @@
             const pubEl = document.getElementById('listaPublicacoesBlog');
             const publicados = posts.filter(p => p.status === 'Publicado');
             pubEl.innerHTML = publicados.length === 0
-                ? '<p style="color:#9ca3af; font-size:12px;">Nenhum artigo publicado no momento.</p>'
+                ? '<p style="color:#9ca3af; font-size:12px;">Nenhum artigo publicado ainda. Clique em <strong>➕ Novo</strong> para criar o primeiro.</p>'
                 : publicados.map(p => `
                     <div class="item-gerenciado">
                         <div class="item-info">
@@ -2299,7 +2327,7 @@
             const tbody = document.getElementById('corpoTabelaBlogHistorico');
             const hist = posts.filter(p => p.status === 'Publicado' || p.status === 'Oculto');
             tbody.innerHTML = hist.length === 0
-                ? '<tr><td colspan="5" style="color:#9ca3af;">Sem registros publicados no histórico.</td></tr>'
+                ? '<tr><td colspan="5" style="color:#9ca3af;">Sem registros no histórico ainda.</td></tr>'
                 : hist.map(p => `
                     <tr>
                         <td>${p.data}</td>
@@ -2378,7 +2406,7 @@
                 trocarAba('abaInstagram', document.querySelector('.nav-lateral-btn[data-aba="abaInstagram"]'));
                 document.getElementById('boxFormularioInsta').style.display = 'block';
                 document.getElementById('editInstaId').value = c.id;
-                document.getElementById('instaTitulo').value = c.titulo;
+                document.getElementById('instaLink').value = c.linkPublicacao || '';
                 document.getElementById('instaImagemBase64').value = c.imagem || '';
                 document.getElementById('instaStatus').value = c.status || 'Publicado';
                 const imgPrev = document.getElementById('previaInstaImg');
@@ -2393,6 +2421,7 @@
         function limparFormInsta() {
             document.getElementById('formInsta').reset();
             document.getElementById('editInstaId').value = '';
+            document.getElementById('instaLink').value = '';
             document.getElementById('instaImagemBase64').value = '';
             const img = document.getElementById('previaInstaImg');
             img.src = ''; img.style.display = 'none';
@@ -2407,6 +2436,14 @@
             }
         }
 
+        function renderizarImagemCardInstagram(card, linkSeguro, estiloExtra = '') {
+            if (!card.imagem) return '';
+            const rotulo = obterRotuloCardInstagram(card);
+            const imgTag = `<img src="${card.imagem}" alt="${rotulo}" class="previa-img" style="${estiloExtra}">`;
+            if (!linkSeguro) return imgTag;
+            return `<a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="link-imagem-card" title="Abrir publicação no Instagram">${imgTag}</a>`;
+        }
+
         function salvarCardInstagram(e) {
             e.preventDefault();
             const user = obterUsuarioLogado();
@@ -2414,6 +2451,12 @@
             const editId = document.getElementById('editInstaId').value;
             const lista = obterCardsInsta();
             const statusEscolhido = document.getElementById('instaStatus').value;
+            const linkValidado = normalizarUrlPublicacao(document.getElementById('instaLink').value);
+            if (!linkValidado) {
+                alert('Informe um link válido da publicação no Instagram começando com http:// ou https://.');
+                return;
+            }
+
             let autor = user.nome, autorPerfil = user.perfil, autorId = user.id;
 
             if (editId) {
@@ -2430,9 +2473,10 @@
             const card = {
                 id: editId || ('i_' + Date.now()),
                 tipo: 'Instagram',
-                titulo: document.getElementById('instaTitulo').value.trim(),
-                data: '30/11/2026',
-                dataIso: '2026-11-30',
+                titulo: linkValidado,
+                linkPublicacao: linkValidado,
+                data: formatarDataBr(DATA_REF_ISO),
+                dataIso: DATA_REF_ISO,
                 imagem: imgBase64,
                 status: statusEscolhido,
                 autor, autorPerfil, autorId,
@@ -2461,31 +2505,37 @@
 
             const atuaisEl = document.getElementById('listaCardsAtuaisInstagram');
             atuaisEl.innerHTML = atuais.length === 0
-                ? '<p style="color:#9ca3af; font-size:12px;">Nenhum card visível no momento.</p>'
-                : atuais.map(c => `
-                    <div class="card-visivel-item">
-                        <div>
-                            <div class="item-topo-meta">
-                                <span class="tag-status status-publicado">Visível no Site</span>
-                                <span>🕒 ${c.atualizadoEm}</span>
+                ? '<p style="color:#9ca3af; font-size:12px;">Nenhum card criado ainda. Clique em <strong>➕ Novo</strong> para adicionar.</p>'
+                : atuais.map(c => {
+                    const linkSeguro = normalizarUrlPublicacao(c.linkPublicacao);
+                    const rotuloCard = obterRotuloCardInstagram(c);
+                    const linkHtml = linkSeguro
+                        ? `<a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="link-publicacao-card">🔗 ${rotuloCard}</a>`
+                        : '';
+                    const imagemClicavelHtml = renderizarImagemCardInstagram(c, linkSeguro, 'max-height:130px; margin:0;');
+                    return `
+                        <div class="card-visivel-item">
+                            <div>
+                                <div class="item-topo-meta">
+                                    <span class="tag-status status-publicado">Visível no Site</span>
+                                    <span>🕒 ${c.atualizadoEm}</span>
+                                </div>
+                                ${linkHtml}
+                                ${imagemClicavelHtml}
+                                <div class="item-autor-data">👤 Responsável: <strong>${c.autor}</strong></div>
                             </div>
-                            <h4>${c.titulo}</h4>
-                            ${c.imagem ? `<img src="${c.imagem}" alt="${c.titulo}" class="previa-img" style="max-height:130px; margin:8px 0;">` : ''}
-                            <div class="item-autor-data">👤 Responsável: <strong>${c.autor}</strong></div>
-                        </div>
-                        <div class="acoes-item-abaixo-card">
                             ${gerarBotoesPost('Instagram', c)}
                         </div>
-                    </div>
-                `).join('');
+                    `;
+                }).join('');
 
             const tbody = document.getElementById('corpoTabelaInstaHistorico');
             tbody.innerHTML = lista.length === 0
-                ? '<tr><td colspan="5" style="color:#9ca3af;">Nenhum card no histórico.</td></tr>'
+                ? '<tr><td colspan="5" style="color:#9ca3af;">Nenhum card no histórico ainda.</td></tr>'
                 : lista.slice().reverse().map(c => `
                     <tr>
                         <td>${c.atualizadoEm}</td>
-                        <td><strong>${c.titulo}</strong></td>
+                        <td><strong>${obterRotuloCardInstagram(c)}</strong></td>
                         <td>${c.autor}</td>
                         <td><span class="tag-status ${classeStatusPost(c.status)}">${c.status}</span></td>
                         <td>${gerarBotoesPost('Instagram', c)}</td>
@@ -2493,49 +2543,36 @@
                 `).join('');
         }
 
-        /* GESTÃO DE MEMBROS EM TABELA */
-        function alternarVisibilidadeSenha(inputId, btn) {
-            const inp = document.getElementById(inputId);
-            if (!inp) return;
-            const mostrar = inp.type === 'password';
-            inp.type = mostrar ? 'text' : 'password';
-            if (btn) btn.textContent = mostrar ? '🙈' : '👁️';
-        }
-
-        function alternarSenhaLinhaMembro(id) {
-            const el = document.getElementById('senhaLinha_' + id);
-            if (!el) return;
-            el.dataset.visivel = el.dataset.visivel === '1' ? '0' : '1';
-            renderizarMembros();
-        }
-
-        function editarSenhaMembroMaster(id) {
+        /* GESTÃO DE MEMBROS EM TABELA + SENHAS COM MÁSCARA (🎭) PARA MASTER */
+        function abrirFormularioMembro() {
+            limparFormMembro();
             const user = obterUsuarioLogado();
-            if (!user || user.perfil !== PERFIS.MASTER) {
-                alert('Apenas o perfil Master pode ver e editar as senhas de todos os membros.');
-                return;
-            }
-            const membros = obterMembros();
-            const alvo = membros.find(m => m.id === id);
-            if (!alvo) return;
-            const novaSenha = prompt(`Nova senha para ${alvo.nome} (@${alvo.usuario}):`, alvo.senha || '');
-            if (novaSenha !== null && novaSenha.trim() !== '') {
-                alvo.senha = novaSenha.trim();
-                salvarMembros(membros);
-                renderizarMembros();
-                alert('Senha atualizada com sucesso!');
-            }
+            const perm = permissoesDoPerfil(user ? user.perfil : '');
+            document.getElementById('membroPerfil').disabled = !perm.podeEditarOuExcluirPerfisExistentes;
+            document.getElementById('boxFormularioMembro').style.display = 'block';
         }
-
-        function abrirFormularioMembro() { limparFormMembro(); document.getElementById('boxFormularioMembro').style.display = 'block'; }
         function cancelarFormMembro() { limparFormMembro(); document.getElementById('boxFormularioMembro').style.display = 'none'; }
         function limparFormMembro() {
             document.getElementById('formMembro').reset();
             document.getElementById('editMembroId').value = '';
-            const inpSenha = document.getElementById('membroSenha');
-            if (inpSenha) inpSenha.type = 'password';
-            const btnOlho = inpSenha?.parentElement?.querySelector('.btn-olho-senha');
-            if (btnOlho) btnOlho.textContent = '👁️';
+            document.getElementById('membroSenha').type = 'password';
+        }
+
+        function alternarMascaraInputSenha() {
+            const input = document.getElementById('membroSenha');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function alternarMascaraSenhaMembro(id) {
+            const user = obterUsuarioLogado();
+            const perm = permissoesDoPerfil(user ? user.perfil : '');
+            if (!perm.podeVerEEditarTodasSenhas) return;
+            if (senhasReveladasMaster.has(id)) {
+                senhasReveladasMaster.delete(id);
+            } else {
+                senhasReveladasMaster.add(id);
+            }
+            renderizarMembros();
         }
 
         function salvarMembroForm(e) {
@@ -2622,22 +2659,21 @@
             document.getElementById('membroNome').value = alvo.nome;
             document.getElementById('membroUsuario').value = alvo.usuario;
             document.getElementById('membroSenha').value = alvo.senha;
+            document.getElementById('membroSenha').type = perm.podeVerEEditarTodasSenhas ? 'text' : 'password';
             document.getElementById('membroPerfil').value = alvo.perfil;
             document.getElementById('membroPerfil').disabled = !perm.podeEditarOuExcluirPerfisExistentes;
         }
 
         function visualizarPerfilMembro(id) {
             const user = obterUsuarioLogado();
-            const ehMaster = user && user.perfil === PERFIS.MASTER;
+            const perm = permissoesDoPerfil(user ? user.perfil : '');
             const m = obterMembros().find(x => x.id === id);
             if (!m) return;
-            const senhaHtml = ehMaster
-                ? `<p style="font-size:13px; margin-bottom:6px;"><strong>Senha:</strong> <code style="color:var(--cor-dourado);">${m.senha || ''}</code> <button type="button" class="btn-emoji" onclick="editarSenhaMembroMaster('${m.id}'); visualizarPerfilMembro('${m.id}');">🔑 <span>Editar Senha</span></button></p>`
-                : '';
+            const senhaTexto = perm.podeVerEEditarTodasSenhas ? m.senha : '••••••••';
             abrirModalGenerico(`👤 Perfil de ${m.nome}`, `
                 <p style="font-size:13px; margin-bottom:6px;"><strong>Nome:</strong> ${m.nome}</p>
                 <p style="font-size:13px; margin-bottom:6px;"><strong>Usuário:</strong> @${m.usuario}</p>
-                ${senhaHtml}
+                <p style="font-size:13px; margin-bottom:6px;"><strong>Senha:</strong> 🎭 ${senhaTexto}</p>
                 <p style="font-size:13px; margin-bottom:6px;"><strong>Nível de Acesso:</strong> ${m.perfil}</p>
                 <p style="font-size:13px; margin-bottom:6px;"><strong>Status:</strong> ${m.status}</p>
                 <p style="font-size:13px; margin-bottom:6px;"><strong>Data de Cadastro:</strong> ${m.dataCadastro || '-'}</p>
@@ -2647,38 +2683,33 @@
 
         function renderizarMembros() {
             const user = obterUsuarioLogado();
-            const ehMaster = user && user.perfil === PERFIS.MASTER;
             const perm = permissoesDoPerfil(user ? user.perfil : '');
             const membros = obterMembros();
             const tbody = document.getElementById('corpoTabelaMembros');
 
-            const estadosVisiveis = {};
-            membros.forEach(m => {
-                const prev = document.getElementById('senhaLinha_' + m.id);
-                estadosVisiveis[m.id] = prev ? prev.dataset.visivel === '1' : false;
-            });
-
             tbody.innerHTML = membros.map(m => {
-                const ehMembroMaster = m.perfil === PERFIS.MASTER;
-                const bloqueadoCEO = user && user.perfil === PERFIS.CEO && (ehMembroMaster || m.protegido);
+                const ehMaster = m.perfil === PERFIS.MASTER;
+                const bloqueadoCEO = user && user.perfil === PERFIS.CEO && (ehMaster || m.protegido);
                 const statusCls = m.status === 'Bloqueado' ? 'status-bloqueado' : 'status-ativo';
                 const labelBloq = m.status === 'Bloqueado' ? '🔓 Desbloquear' : '🔒 Bloquear';
-                const visivel = estadosVisiveis[m.id] ? '1' : '0';
-                const textoSenha = visivel === '1' ? (m.senha || '') : '••••••••';
-                const emojiOlho = visivel === '1' ? '🙈' : '👁️';
-
-                const senhaColHtml = ehMaster
-                    ? `<div style="margin-top:4px; display:inline-flex; align-items:center; gap:6px; background:#121622; padding:2px 8px; border-radius:4px; border:1px solid #2b3245;">
-                           <span id="senhaLinha_${m.id}" data-visivel="${visivel}" style="font-size:11px; color:var(--cor-dourado); font-family:monospace;">🔑 ${textoSenha}</span>
-                           <button type="button" class="btn-olho-senha" style="position:static; padding:1px 4px; font-size:13px;" onclick="alternarSenhaLinhaMembro('${m.id}')" title="Exibir ou ocultar senha">${emojiOlho}</button>
-                           <button type="button" class="btn-emoji" style="padding:2px 6px; font-size:10px;" onclick="editarSenhaMembroMaster('${m.id}')" title="Editar senha">✏️ <span>Senha</span></button>
-                       </div>`
-                    : '';
+                const revelada = perm.podeVerEEditarTodasSenhas && senhasReveladasMaster.has(m.id);
+                const senhaExibida = perm.podeVerEEditarTodasSenhas
+                    ? (revelada ? m.senha : '••••••••')
+                    : '••••••••';
+                const btnMascaraHtml = perm.podeVerEEditarTodasSenhas
+                    ? `<button type="button" class="btn-mascara-senha" onclick="alternarMascaraSenhaMembro('${m.id}')" title="${revelada ? 'Mascarar senha' : 'Revelar senha'}" aria-label="Alternar máscara da senha">🎭</button>`
+                    : `<span style="font-size:13px; color:var(--cor-dourado);" title="Senha mascarada">🎭</span>`;
 
                 return `
                     <tr>
                         <td><strong>${m.nome}</strong></td>
-                        <td style="color:#9ca3af;"><div>@${m.usuario}</div>${senhaColHtml}</td>
+                        <td style="color:#9ca3af;">@${m.usuario}</td>
+                        <td>
+                            <div class="senha-celula-box">
+                                <span>${senhaExibida}</span>
+                                ${btnMascaraHtml}
+                            </div>
+                        </td>
                         <td><span class="tag-tipo">${m.perfil}</span></td>
                         <td>
                             <div>📅 Cad.: <strong>${m.dataCadastro || '-'}</strong></div>
@@ -2689,8 +2720,8 @@
                             <div class="acoes-item">
                                 <button type="button" class="btn-emoji" onclick="visualizarPerfilMembro('${m.id}')">👁️ <span>Perfil</span></button>
                                 <button type="button" class="btn-emoji" ${bloqueadoCEO ? 'disabled' : ''} onclick="editarMembro('${m.id}')">✏️ <span>Editar</span></button>
-                                <button type="button" class="btn-emoji" ${bloqueadoCEO || ehMembroMaster ? 'disabled' : ''} onclick="bloquearDesbloquearMembro('${m.id}')">${labelBloq}</button>
-                                <button type="button" class="btn-emoji" ${!perm.podeEditarOuExcluirPerfisExistentes || ehMembroMaster ? 'disabled' : ''} onclick="excluirMembro('${m.id}')">🗑️ <span>Excluir</span></button>
+                                <button type="button" class="btn-emoji" ${bloqueadoCEO || ehMaster ? 'disabled' : ''} onclick="bloquearDesbloquearMembro('${m.id}')">${labelBloq}</button>
+                                <button type="button" class="btn-emoji" ${!perm.podeEditarOuExcluirPerfisExistentes || ehMaster ? 'disabled' : ''} onclick="excluirMembro('${m.id}')">🗑️ <span>Excluir</span></button>
                             </div>
                         </td>
                     </tr>
@@ -2710,9 +2741,16 @@
             } else {
                 const c = obterCardsInsta().find(x => x.id === id);
                 if (!c) return;
-                abrirModalGenerico(`👁️ ${c.titulo}`, `
+                const linkSeguro = normalizarUrlPublicacao(c.linkPublicacao);
+                const rotuloCard = obterRotuloCardInstagram(c);
+                const linkModalHtml = linkSeguro
+                    ? `<p style="font-size:13px; margin:8px 0;"><strong>Link da Publicação:</strong> <a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="link-publicacao-card">${linkSeguro}</a></p>`
+                    : '<p style="font-size:12px; color:#9ca3af; margin:8px 0;">Link da publicação não informado.</p>';
+                const imagemClicavelModal = renderizarImagemCardInstagram(c, linkSeguro);
+                abrirModalGenerico(`👁️ ${rotuloCard}`, `
                     <p style="font-size:12px; color:#9ca3af; margin-bottom:8px;"><strong>Responsável:</strong> ${c.autor}</p>
-                    ${c.imagem ? `<img src="${c.imagem}" alt="Card" class="previa-img">` : ''}
+                    ${linkModalHtml}
+                    ${imagemClicavelModal}
                 `);
             }
         }
@@ -2735,6 +2773,7 @@
             renderizarMembros();
         }
 
+        window.addEventListener('scroll', atualizarVisibilidadeVoltarTopo, { passive: true });
         window.addEventListener('DOMContentLoaded', verificarSessao);
     </script>
 </body>

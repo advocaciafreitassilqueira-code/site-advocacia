@@ -772,6 +772,7 @@
     <!-- SCRIPTS DE CONTROLE COM SLUGS LIMPOS -->
     <script>
         let artigosCarregadosAtuais = [];
+        let cacheDadosJsonPromessa = null;
 
         function toggleMenuMobile() {
             const nav = document.getElementById('menuPrincipalNav');
@@ -1086,6 +1087,21 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        async function obterDadosPublicos() {
+            if (!cacheDadosJsonPromessa) {
+                cacheDadosJsonPromessa = (async () => {
+                    try {
+                        const resposta = await fetch('dados.json?v=' + Date.now(), { cache: 'no-store' });
+                        if (!resposta.ok) return null;
+                        return await resposta.json();
+                    } catch (_) {
+                        return null;
+                    }
+                })();
+            }
+            return cacheDadosJsonPromessa;
+        }
+
         function lerStorageJson(chaves) {
             for (const chave of chaves) {
                 try {
@@ -1104,19 +1120,14 @@
             if (!container) return;
 
             let posts = [];
-            try {
-                const resposta = await fetch('dados.json?v=' + new Date().getTime());
-                if (resposta.ok) {
-                    const dados = await resposta.json();
-                    if (Array.isArray(dados.blog)) posts = dados.blog;
-                }
-            } catch (_) {}
-
-            if (posts.length === 0) {
+            const dados = await obterDadosPublicos();
+            if (dados && Array.isArray(dados.blog)) {
+                posts = dados.blog;
+            } else {
                 posts = lerStorageJson(['fs_v8_blog', 'fs_blog_posts', 'blog_posts_fs']);
             }
 
-            const publicados = posts.filter(p => p.status === 'Publicado');
+            const publicados = posts.filter(p => p && p.status === 'Publicado');
             artigosCarregadosAtuais = publicados;
             const postsFiltrados = publicados.filter(p => filtroArea === 'Todos' || p.area === filtroArea);
 
@@ -1166,27 +1177,16 @@
             if (!containerInsta) return;
 
             let instaPosts = [];
-            try {
-                const resposta = await fetch('dados.json?v=' + new Date().getTime());
-                if (resposta.ok) {
-                    const dados = await resposta.json();
-                    if (Array.isArray(dados.instagram) && dados.instagram.length > 0) {
-                        instaPosts = dados.instagram;
-                    }
-                }
-            } catch (err) {
-                console.warn('Falha ao ler dados.json no Instagram:', err);
-            }
-
-            if (instaPosts.length === 0) {
+            const dados = await obterDadosPublicos();
+            if (dados && Array.isArray(dados.instagram)) {
+                instaPosts = dados.instagram;
+            } else {
                 const cardsPainel = lerStorageJson(['fs_v8_insta']);
                 if (cardsPainel.length > 0) {
                     instaPosts = cardsPainel.filter(c => c.status === 'Publicado');
+                } else {
+                    instaPosts = lerStorageJson(['fs_insta_ativos']);
                 }
-            }
-
-            if (instaPosts.length === 0) {
-                instaPosts = lerStorageJson(['fs_insta_ativos']);
             }
 
             const visiveis = instaPosts
@@ -1203,7 +1203,7 @@
                 const linkSeguro = obterLinkSeguroCard(item);
                 htmlInsta += `
                     <a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="card-insta-item" title="Clique para abrir no Instagram">
-                        <img src="${item.imagem.trim()}" alt="Post Instagram" onerror="console.error('Imagem inválida no card:', this.src.slice(0, 60)); this.style.display='none';">
+                        <img src="${item.imagem.trim()}" alt="Post Instagram" onerror="this.style.display='none';">
                     </a>
                 `;
             });

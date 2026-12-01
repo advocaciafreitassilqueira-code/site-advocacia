@@ -147,7 +147,6 @@
         }
         .btn-secundario:hover { background-color: var(--cor-dourado); color: var(--bg-preto); }
 
-        /* BOTÕES SOLTOS DE EMOJI (+ E LUPA) EM DOURADO SEM QUADRO */
         .btn-icone-dourado {
             background: transparent;
             border: none;
@@ -351,7 +350,6 @@
             color: var(--cor-dourado);
         }
 
-        /* BOAS-VINDAS E CAIXINHA EXPANSÍVEL QUEM ESTÁ ONLINE */
         .boas-vindas-box {
             background: linear-gradient(135deg, rgba(197, 160, 89, 0.12), rgba(20, 20, 20, 0.96));
             border: 1px solid rgba(197, 160, 89, 0.45);
@@ -415,24 +413,6 @@
 
         .grid-duplo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
 
-        /* FILTROS */
-        .barra-filtros {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 12px;
-            align-items: center;
-        }
-        .barra-filtros select, .barra-filtros input {
-            background-color: var(--bg-preto);
-            border: 1px solid var(--cor-borda);
-            color: var(--cor-branco);
-            padding: 7px 10px;
-            font-size: 11px;
-            border-radius: 4px;
-            font-family: 'Montserrat', sans-serif;
-        }
-
         .painel-filtro-agenda {
             display: none;
             margin-bottom: 14px;
@@ -460,7 +440,6 @@
         }
         .campos-periodo-agenda.aberto { display: flex; }
 
-        /* CALENDÁRIO SEMANA ATUAL (SOMENTE 7 DIAS) */
         .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
         .cal-header h4 { margin: 0; font-size: 13px; color: var(--cor-dourado); }
         .cal-grid-semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
@@ -497,7 +476,6 @@
             color: var(--bg-preto);
         }
 
-        /* FORMULÁRIO NOVO AGENDAMENTO / EDIÇÃO E GAVETA DO DIA */
         .formulario-dia-agenda {
             display: none;
             margin-top: 14px;
@@ -533,7 +511,6 @@
             color: var(--cor-dourado);
         }
 
-        /* LEMBRETES LIMPOS */
         .lembrete-item-limpo {
             background-color: var(--bg-preto);
             border: 1px solid var(--cor-borda);
@@ -587,7 +564,6 @@
             border-radius: 2px;
         }
 
-        /* CARDS ATUAIS VISÍVEIS NO SITE (MÁX. 3) EM LINHA ÚNICA */
         .cards-linha-unica {
             display: flex;
             flex-wrap: nowrap;
@@ -630,7 +606,6 @@
             transform: scale(1.01);
         }
 
-        /* TABELAS (HISTÓRICO E MEMBROS) */
         .tabela-responsiva {
             width: 100%;
             overflow-x: auto;
@@ -685,7 +660,6 @@
             color: var(--cor-dourado-hover);
         }
 
-        /* ITENS E BOTÕES */
         .lista-gerenciamento { margin-top: 12px; display: grid; gap: 11px; }
         .item-gerenciado {
             background-color: var(--bg-preto);
@@ -780,7 +754,6 @@
         }
         .btn-emoji:disabled { opacity: 0.35; cursor: not-allowed; }
 
-        /* EDITOR ESTILO WORD */
         .editor-word-toolbar {
             display: flex;
             flex-wrap: wrap;
@@ -832,7 +805,6 @@
             padding: 5px;
         }
 
-        /* QUADRO EXPANSÍVEL GUIA DE NAVEGAÇÃO */
         .guia-expansivel {
             background-color: var(--bg-grafite);
             border: 1px solid rgba(197, 160, 89, 0.45);
@@ -872,7 +844,6 @@
             margin-bottom: 14px;
         }
 
-        /* BOTÃO FIXO VOLTAR AO TOPO (MENOR, APENAS EMOJI, SÓ APARECE AO ROLAR) */
         .btn-voltar-topo {
             display: none;
             position: fixed;
@@ -901,7 +872,6 @@
             transform: translateY(-2px);
         }
 
-        /* MODAL */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -954,7 +924,6 @@
         }
         .previa-texto { font-size: 14px; color: #e5e7eb; line-height: 1.75; margin-top: 10px; }
 
-        /* RESPONSIVIDADE */
         @media (max-width: 960px) {
             .grid-duplo { grid-template-columns: 1fr; }
             .btn-menu-mobile { display: inline-flex; align-items: center; justify-content: center; }
@@ -975,7 +944,6 @@
 </head>
 <body>
 
-    <!-- FALLBACK SVG CASO logosemfundo.png NÃO SEJA ENCONTRADO -->
     <template id="tmplLogoFallback">
         <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Freitas Silqueira Advocacia">
             <path d="M32 6L52 14V31C52 44.5 43.4 54.8 32 58C20.6 54.8 12 44.5 12 31V14L32 6Z" stroke="#C5A059" stroke-width="2.5" fill="#0d1526"/>
@@ -1009,7 +977,6 @@
 
     <!-- PAINEL PRINCIPAL -->
     <div id="adminPanel">
-        <!-- CABEÇALHO FIXO SUPERIOR -->
         <header class="topbar-fixo">
             <div class="topbar-esquerda">
                 <button type="button" class="btn-menu-mobile" onclick="alternarMenuMobile()" aria-label="Abrir menu">☰</button>
@@ -1017,7 +984,7 @@
                 <div class="titulo-topo-painel">Painel de Controle Administrativo do Blog · Freitas Silqueira</div>
             </div>
             <div class="topbar-direita">
-                <button type="button" onclick="gerarEDownloadDadosJson()" class="btn-secundario" title="Baixar dados.json atualizado para subir na raiz do GitHub">⬇️ Baixar dados.json</button>
+                <button type="button" onclick="gerarEDownloadDadosJson()" class="btn-secundario" title="Baixar dados.json manualmente se precisar">⬇️ Baixar JSON</button>
                 <div class="sessao-topo-texto">
                     <span id="nomeTopoUsuario">Stefania Freitas</span>
                     <span class="perfil-sep">|</span>
@@ -1028,7 +995,6 @@
         </header>
 
         <div class="layout-principal">
-            <!-- MENU NA LATERAL ESQUERDA -->
             <aside class="menu-lateral-esquerdo" id="menuLateralEsquerdo">
                 <div class="menu-lateral-titulo">Navegação do Painel</div>
                 <button type="button" class="nav-lateral-btn ativa" data-aba="inicioPainel" onclick="trocarAba('inicioPainel', this)">📅 Agenda & Histórico</button>
@@ -1037,16 +1003,14 @@
                 <button type="button" class="nav-lateral-btn" id="btnAbaMembros" data-aba="abaMembros" onclick="trocarAba('abaMembros', this)">👥 Gestão de Membros</button>
             </aside>
 
-            <!-- ÁREA DE CONTEÚDO -->
             <main class="conteudo-principal" id="topoConteudo">
 
                 <!-- ABA 1: AGENDA & HISTÓRICO -->
                 <div id="inicioPainel" class="conteudo-aba">
-                    <!-- BOAS-VINDAS + CAIXINHA EXPANSÍVEL QUEM ESTÁ ONLINE -->
                     <div class="boas-vindas-box">
                         <h2>Seja bem-vindo(a), <span id="nomeBoasVindas"></span>!</h2>
                         <p>
-                            Aqui você pode gerenciar a área do blog e os conteúdos do escritório (ao publicar ou alterar itens, o arquivo <strong>dados.json</strong> é baixado para você subir na raiz do GitHub); caso tenha dúvidas, consulte o
+                            Preencha e publique aqui no painel para atualizar o <strong>dados.json</strong> direto no GitHub sem precisar baixar arquivos; caso tenha dúvidas, consulte o
                             <button type="button" class="link-guia-inline" onclick="abrirGuiaDeNavegacao()">Guia de Navegação clicando aqui</button>.
                         </p>
 
@@ -1061,7 +1025,40 @@
                         </div>
                     </div>
 
-                    <!-- 1. LEMBRETES DO DIA ACIMA DO QUADRO 🗓️ AGENDA DE POSTAGENS -->
+                    <!-- CONEXÃO DIRETA COM O GITHUB -->
+                    <div class="admin-section" id="boxConexaoGithub">
+                        <h3><span>🔗 Conexão Direta com o GitHub</span></h3>
+                        <p style="font-size: 12px; color: #b5bcc7; margin-bottom: 12px;">
+                            Preencha uma vez neste navegador para que o painel envie o <strong>dados.json</strong> direto para a raiz do repositório ao publicar.
+                        </p>
+                        <form onsubmit="salvarConfigGithubForm(event)">
+                            <div class="grid-filtros-agenda">
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="ghOwner">Dono / Usuário (owner) *</label>
+                                    <input type="text" id="ghOwner" required placeholder="Ex.: seu-usuario">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="ghRepo">Repositório (repo) *</label>
+                                    <input type="text" id="ghRepo" value="site-advocacia" required placeholder="site-advocacia">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="ghBranch">Branch *</label>
+                                    <input type="text" id="ghBranch" value="main" required placeholder="main">
+                                </div>
+                                <div class="form-group" style="margin-bottom: 0;">
+                                    <label for="ghToken">Token do GitHub (PAT) *</label>
+                                    <input type="password" id="ghToken" required placeholder="Cole o token aqui (salvo só neste navegador)">
+                                </div>
+                            </div>
+                            <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center;">
+                                <button type="submit" class="btn-admin">💾 Salvar Conexão</button>
+                                <button type="button" class="btn-secundario" onclick="sincronizarDadosJsonComGithub()">🚀 Publicar dados.json Agora</button>
+                            </div>
+                        </form>
+                        <p id="statusConexaoGithub" style="font-size: 12px; color: #d1d5db; margin-top: 10px;">Status: aguardando configuração ou publicação.</p>
+                    </div>
+
+                    <!-- 1. LEMBRETES -->
                     <div class="admin-section">
                         <h3><span>🔔 Lembretes</span></h3>
                         <div id="listaLembretesLimpa" style="margin-top: 10px;"></div>
@@ -1080,7 +1077,6 @@
                             Clique em um dia da semana atual para visualizar os agendamentos daquela data ou clique em <strong>+</strong>.
                         </p>
 
-                        <!-- PAINEL DE FILTROS AO CLICAR NA LUPA 🔍 -->
                         <div id="painelFiltroAgenda" class="painel-filtro-agenda">
                             <div class="grid-filtros-agenda">
                                 <div class="form-group" style="margin-bottom: 0;">
@@ -1110,7 +1106,7 @@
 
                             <div id="campoMesAgenda" class="campos-periodo-agenda">
                                 <label for="filtroMesAgenda">Mês:</label>
-                                <input type="month" id="filtroMesAgenda" value="2026-11" onchange="renderizarAgendaSemanaAtual()">
+                                <input type="month" id="filtroMesAgenda" value="2026-12" onchange="renderizarAgendaSemanaAtual()">
                             </div>
 
                             <div id="campoPeriodoAgenda" class="campos-periodo-agenda">
@@ -1122,7 +1118,6 @@
                             </div>
                         </div>
 
-                        <!-- FORMULÁRIO DE NOVO AGENDAMENTO / EDIÇÃO (OCULTO ATÉ CLICAR NO BOTÃO OU EDITAR) -->
                         <div id="formAgendaDiaExpandido" class="formulario-dia-agenda">
                             <h4 style="margin-top: 0;" id="tituloFormAgendamento">Novo Agendamento</h4>
                             <form onsubmit="salvarAgendamentoDia(event)">
@@ -1131,7 +1126,7 @@
                                 <div class="grid-duplo" style="gap: 10px; margin-bottom: 10px;">
                                     <div class="form-group" style="margin-bottom: 0;">
                                         <label>Data *</label>
-                                        <input type="date" id="dataAgendaSelecionada" value="2026-11-30" required>
+                                        <input type="date" id="dataAgendaSelecionada" value="2026-12-01" required>
                                     </div>
                                     <div class="form-group" style="margin-bottom: 0;">
                                         <label>Tipo *</label>
@@ -1165,7 +1160,6 @@
                         </div>
                         <div class="cal-grid-semana" id="gradeCalendarioAgenda"></div>
 
-                        <!-- PAINEL DE INFORMAÇÕES DO DIA — SÓ ABRE QUANDO CLICAR EM UM DIA -->
                         <div id="painelDetalhesDiaAgenda" class="detalhes-dia-selecionado">
                             <div class="detalhes-dia-topo">
                                 <h4 id="tituloDetalhesDiaAgenda">Postagens do dia</h4>
@@ -1206,15 +1200,11 @@
                         </button>
                         <div id="conteudoGuiaNavegacao" class="guia-corpo">
                             <ul>
-                                <li><strong>Tela de Login:</strong> Informe seu usuário e senha cadastrados para acessar o painel administrativo.</li>
+                                <li><strong>Conexão Direta com o GitHub:</strong> Salve <em>owner</em>, <em>repo</em> (<code>site-advocacia</code>), <em>branch</em> (<code>main</code>) e seu token uma vez neste navegador.</li>
+                                <li><strong>Publicação Sem Baixar Arquivo:</strong> Ao publicar, editar ou alterar status de posts/cards, o painel envia o <strong>dados.json</strong> direto para a raiz do repositório via API do GitHub.</li>
                                 <li><strong>Menu Lateral Esquerdo:</strong> Navega entre <em>Agenda &amp; Histórico</em>, <em>Blog Jurídico</em>, <em>Cards Instagram</em> e <em>Gestão de Membros</em> (Master e Advogada CEO).</li>
-                                <li><strong>🔔 Lembretes:</strong> Exibe apenas os lembretes do dia (ou a mensagem <em>Nenhum lembrete cadastrado para este período</em> quando não houver); clique no lembrete para expandir as ações.</li>
-                                <li><strong>🗓️ Agenda de Postagens:</strong> Clique em <strong>+</strong> para agendar, use a lupa (<strong>🔍</strong>) ao lado para pesquisar por <em>Semana</em>, <em>Mês</em> ou <em>Período</em>, <em>Status</em> e <em>Responsável</em>, e clique nos dias para ver os agendamentos com os botões à direita (<em>➕ Incluir</em>, <em>✏️ Editar</em>, <em>🗑️ Excluir</em> e <em>✖️ Fechar</em>).</li>
                                 <li><strong>📸 Cards do Instagram:</strong> Cadastre o link da publicação e a imagem do card (mantendo até 3 cards visíveis), com a imagem abrindo o link da publicação ao clicar.</li>
                                 <li><strong>👥 Gestão de Membros:</strong> O perfil <strong>Master</strong> pode visualizar e editar as senhas de todos os membros utilizando o símbolo de máscara (<strong>🎭</strong>).</li>
-                                <li><strong>Histórico em Tabela:</strong> Exibe os registros em tabela com permissões por autoria (exceto Master e Advogada CEO).</li>
-                                <li><strong>Publicação no Site (dados.json):</strong> Ao salvar ou alterar status de posts/cards, o painel comprime as imagens e baixa o <strong>dados.json</strong> para você enviar na raiz do repositório GitHub.</li>
-                                <li><strong>Botão Voltar ao Topo:</strong> Exibe o ícone <strong>⬆️</strong> ao rolar a página para retornar rapidamente ao topo.</li>
                                 <li><strong>Suporte:</strong> Caso necessário, procure a <strong>Gerente Stefania Freitas</strong>.</li>
                             </ul>
                         </div>
@@ -1255,7 +1245,7 @@
                                     </div>
                                     <div class="form-group" style="margin-bottom: 0;">
                                         <label>Data *</label>
-                                        <input type="text" id="postData" required placeholder="Ex.: 30/11/2026">
+                                        <input type="text" id="postData" required placeholder="Ex.: 01/12/2026">
                                     </div>
                                 </div>
 
@@ -1366,11 +1356,9 @@
                             </form>
                         </div>
 
-                        <!-- 3. CARDS ATUAIS VISÍVEIS NO SITE (MÁX. 3) EM LINHA ÚNICA ACIMA DO HISTÓRICO -->
                         <h4>Cards Atuais Visíveis no Site (Máximo de 3)</h4>
                         <div id="listaCardsAtuaisInstagram" class="cards-linha-unica"></div>
 
-                        <!-- HISTÓRICO ABAIXO DOS CARDS ATUAIS (EM TABELA) -->
                         <h4 style="margin-top: 22px;">Histórico dos Cards do Instagram</h4>
                         <div class="tabela-responsiva">
                             <table class="tabela-historico">
@@ -1459,7 +1447,6 @@
             </main>
         </div>
 
-        <!-- BOTÃO VOLTAR AO TOPO (APENAS EMOJI, MENOR, APARECE AO ROLAR) -->
         <button type="button" id="btnVoltarTopo" class="btn-voltar-topo" onclick="voltarAoTopo()" title="Voltar ao topo" aria-label="Voltar ao topo">⬆️</button>
     </div>
 
@@ -1475,9 +1462,9 @@
     </div>
 
     <script>
-        // Altere aqui se o arquivo logosemfundo.png estiver em uma subpasta do repositório (ex.: 'assets/logosemfundo.png')
         const CAMINHO_LOGO_GITHUB = 'logosemfundo.png';
-        const DATA_REF_ISO = '2026-11-30';
+        const DATA_REF_ISO = '2026-12-01';
+        const CHAVE_GH_CONFIG = 'fs_gh_config';
 
         const PERFIS = {
             MASTER: 'Master',
@@ -1488,8 +1475,8 @@
         };
 
         const MEMBROS_PADRAO = [
-            { id: 'u1', nome: 'Stefania Freitas', usuario: 'stefania', senha: '', perfil: PERFIS.MASTER, status: 'Ativo', dataCadastro: '01/11/2026 08:00', ultimoAcesso: '30/11/2026 14:00', protegido: true },
-            { id: 'u2', nome: 'Dra. Eliane de Freitas Silqueira', usuario: 'eliane', senha: '', perfil: PERFIS.CEO, status: 'Ativo', dataCadastro: '01/11/2026 08:15', ultimoAcesso: '30/11/2026 10:20', protegido: true },
+            { id: 'u1', nome: 'Stefania Freitas', usuario: 'stefania', senha: '', perfil: PERFIS.MASTER, status: 'Ativo', dataCadastro: '01/11/2026 08:00', ultimoAcesso: '01/12/2026 14:00', protegido: true },
+            { id: 'u2', nome: 'Dra. Eliane de Freitas Silqueira', usuario: 'eliane', senha: '', perfil: PERFIS.CEO, status: 'Ativo', dataCadastro: '01/11/2026 08:15', ultimoAcesso: '01/12/2026 10:20', protegido: true },
             { id: 'u3', nome: 'Advogada/o Geral', usuario: 'advogada', senha: '', perfil: PERFIS.ADVOGADA, status: 'Ativo', dataCadastro: '05/11/2026 09:00', ultimoAcesso: '29/11/2026 16:10', protegido: false },
             { id: 'u4', nome: 'Equipe de Marketing', usuario: 'marketing', senha: '', perfil: PERFIS.MARKETING, status: 'Ativo', dataCadastro: '05/11/2026 09:30', ultimoAcesso: '28/11/2026 11:00', protegido: false },
             { id: 'u5', nome: 'Assistente Jurídico', usuario: 'assistente', senha: '', perfil: PERFIS.ASSISTENTE, status: 'Ativo', dataCadastro: '10/11/2026 13:00', ultimoAcesso: '27/11/2026 15:45', protegido: false }
@@ -1503,6 +1490,124 @@
         let lembreteExpandidoId = null;
         let acaoSubmitBlogAtual = 'Publicado';
         let senhasReveladasMaster = new Set();
+
+        function obterConfigGithub() {
+            try {
+                return JSON.parse(localStorage.getItem(CHAVE_GH_CONFIG) || '{}');
+            } catch (_) {
+                return {};
+            }
+        }
+
+        function preencherCamposGithub() {
+            const cfg = obterConfigGithub();
+            const elOwner = document.getElementById('ghOwner');
+            const elRepo = document.getElementById('ghRepo');
+            const elBranch = document.getElementById('ghBranch');
+            const elToken = document.getElementById('ghToken');
+            if (elOwner && cfg.owner) elOwner.value = cfg.owner;
+            if (elRepo) elRepo.value = cfg.repo || 'site-advocacia';
+            if (elBranch) elBranch.value = cfg.branch || 'main';
+            if (elToken && cfg.token) elToken.value = cfg.token;
+        }
+
+        function atualizarStatusGithub(texto, cor = '#d1d5db') {
+            const st = document.getElementById('statusConexaoGithub');
+            if (st) {
+                st.textContent = texto;
+                st.style.color = cor;
+            }
+        }
+
+        function salvarConfigGithubForm(e) {
+            if (e) e.preventDefault();
+            const cfg = {
+                owner: (document.getElementById('ghOwner')?.value || '').trim(),
+                repo: (document.getElementById('ghRepo')?.value || 'site-advocacia').trim(),
+                branch: (document.getElementById('ghBranch')?.value || 'main').trim(),
+                token: (document.getElementById('ghToken')?.value || '').trim()
+            };
+            localStorage.setItem(CHAVE_GH_CONFIG, JSON.stringify(cfg));
+            atualizarStatusGithub('Conexão salva neste navegador. Ao publicar um post ou card, o dados.json será enviado ao GitHub.', '#2ecc71');
+        }
+
+        function montarPayloadDadosJson() {
+            const blogPublicados = obterPostsBlog().filter((p) => p && p.status === 'Publicado');
+            const instaPublicados = obterCardsInsta().filter((c) => c && c.status === 'Publicado').slice(-3);
+            return {
+                blog: blogPublicados,
+                instagram: instaPublicados
+            };
+        }
+
+        async function sincronizarDadosJsonComGithub(silenciosoSeSemConfig = false) {
+            const cfg = obterConfigGithub();
+            if (!cfg.owner || !cfg.repo || !cfg.token) {
+                if (!silenciosoSeSemConfig) {
+                    atualizarStatusGithub('Preencha owner, repo e token em "Conexão Direta com o GitHub" para publicar sem baixar arquivo.', '#f1c40f');
+                }
+                return false;
+            }
+
+            atualizarStatusGithub('Enviando dados.json para o GitHub...', '#f1c40f');
+            const payloadObj = montarPayloadDadosJson();
+            const jsonStr = JSON.stringify(payloadObj, null, 2);
+            const base64Content = btoa(unescape(encodeURIComponent(jsonStr)));
+            const branch = cfg.branch || 'main';
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/dados.json`;
+
+            try {
+                let sha = undefined;
+                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}&v=${Date.now()}`, {
+                    headers: {
+                        Authorization: `Bearer ${cfg.token}`,
+                        Accept: 'application/vnd.github+json'
+                    }
+                });
+                if (getRes.ok) {
+                    const existing = await getRes.json();
+                    if (existing && existing.sha) sha = existing.sha;
+                }
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        Authorization: `Bearer ${cfg.token}`,
+                        Accept: 'application/vnd.github+json',
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        message: 'Atualiza dados.json via painel admin',
+                        content: base64Content,
+                        branch,
+                        ...(sha ? { sha } : {})
+                    })
+                });
+
+                if (putRes.ok) {
+                    atualizarStatusGithub(`dados.json enviado direto para o GitHub em ${agoraFormatado()}.`, '#2ecc71');
+                    return true;
+                } else {
+                    const errBody = await putRes.json().catch(() => ({}));
+                    const detalhe = errBody.message ? ` (${errBody.message})` : '';
+                    atualizarStatusGithub(`Falha ao enviar ao GitHub (${putRes.status})${detalhe}. Confira owner, repo, branch e permissão Contents: Read and write.`, '#ff7675');
+                    return false;
+                }
+            } catch (_) {
+                atualizarStatusGithub('Erro de rede ao conectar na API do GitHub. Verifique sua conexão e tente novamente.', '#ff7675');
+                return false;
+            }
+        }
+
+        async function publicarAtualizacaoNoSite(mensagemSucesso) {
+            const enviadoViaApi = await sincronizarDadosJsonComGithub(true);
+            if (enviadoViaApi) {
+                alert(mensagemSucesso || 'Atualizado e enviado direto para o GitHub!');
+            } else {
+                gerarEDownloadDadosJson();
+                alert('Conteúdo salvo! Como a conexão direta com o GitHub ainda não foi configurada, o arquivo dados.json foi baixado para você enviar na raiz do repositório.');
+            }
+        }
 
         function normalizarUrlPublicacao(url) {
             const limpa = (url || '').trim();
@@ -1575,9 +1680,6 @@
         function obterLembretes() { return JSON.parse(localStorage.getItem('fs_v8_lembretes') || '[]'); }
         function salvarLembretes(v) { localStorage.setItem('fs_v8_lembretes', JSON.stringify(v)); }
 
-        /**
-         * Comprime imagem Base64 ou File para manter o tamanho leve e sem cortes.
-         */
         function comprimirDataUrlImagem(srcData, larguraMax = 900, qualidade = 0.75) {
             return new Promise((resolve) => {
                 if (!srcData || typeof srcData !== 'string' || !srcData.startsWith('data:image/')) {
@@ -1604,19 +1706,8 @@
             });
         }
 
-        /**
-         * Gera e baixa o arquivo dados.json com os posts publicados do blog e
-         * até 3 cards publicados do Instagram para subir na raiz do GitHub.
-         */
         function gerarEDownloadDadosJson() {
-            const blogPublicados = obterPostsBlog().filter((p) => p && p.status === 'Publicado');
-            const instaPublicados = obterCardsInsta().filter((c) => c && c.status === 'Publicado').slice(-3);
-
-            const payload = {
-                blog: blogPublicados,
-                instagram: instaPublicados
-            };
-
+            const payload = montarPayloadDadosJson();
             const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
@@ -1667,7 +1758,6 @@
             const membros = obterMembros();
             let encontrado = membros.find(m => m.usuario.toLowerCase() === usuario && m.senha && m.senha === senha);
 
-            // Permite primeiro acesso se o membro ainda não tiver senha configurada e informar uma senha
             if (!encontrado && senha) {
                 const semSenha = membros.find(m => m.usuario.toLowerCase() === usuario && !m.senha);
                 if (semSenha) {
@@ -1725,6 +1815,7 @@
         function verificarSessao() {
             inicializarDadosSeNecessario();
             montarLogos();
+            preencherCamposGithub();
             const user = obterUsuarioLogado();
             if (user) {
                 document.getElementById('loginScreen').style.display = 'none';
@@ -1864,7 +1955,6 @@
             return `<div class="acoes-item">${btns.join('')}</div>`;
         }
 
-        /* AGENDA: FILTRO 🔍 (SEMANA, MÊS OU PERÍODO, STATUS, RESPONSÁVEL) + AÇÕES QUANDO HÁ AGENDAMENTO */
         function alternarPainelFiltroAgenda() {
             const box = document.getElementById('painelFiltroAgenda');
             const btn = document.getElementById('btnToggleFiltroAgenda');
@@ -2020,11 +2110,7 @@
         }
 
         function clicarDiaAgenda(iso) {
-            if (diaAgendaSelecionado === iso) {
-                diaAgendaSelecionado = null;
-            } else {
-                diaAgendaSelecionado = iso;
-            }
+            diaAgendaSelecionado = (diaAgendaSelecionado === iso) ? null : iso;
             renderizarAgendaSemanaAtual();
         }
 
@@ -2070,7 +2156,7 @@
             document.getElementById('editAgendaItemTipoOriginal').value = '';
         }
 
-        function salvarAgendamentoDia(e) {
+        async function salvarAgendamentoDia(e) {
             e.preventDefault();
             const user = obterUsuarioLogado();
             if (!user) return;
@@ -2157,15 +2243,15 @@
             fecharFormAgendaDia();
             atualizarUltimoAcesso(user.id);
             renderizarTudo();
-            if (status === 'Publicado') gerarEDownloadDadosJson();
+            if (status === 'Publicado') {
+                await publicarAtualizacaoNoSite('Agendamento salvo e dados.json publicado no GitHub!');
+            }
         }
 
-        /* LEMBRETES DO DIA */
         function alternarGavetaLembrete(id) {
             lembreteExpandidoId = (lembreteExpandidoId === id) ? null : id;
             renderizarLembretes();
         }
-
         function acaoLembreteFeito(id) {
             salvarLembretes(obterLembretes().map(l => l.id === id ? { ...l, statusLembrete: 'Feito' } : l));
             renderizarLembretes();
@@ -2251,7 +2337,6 @@
             }).join('');
         }
 
-        /* TABELA DE HISTÓRICO GERAL */
         function renderizarTabelaHistoricoGeral() {
             const todos = [
                 ...obterPostsBlog().map(p => ({ ...p, tipo: 'Blog' })),
@@ -2279,7 +2364,6 @@
             }).join('');
         }
 
-        /* UPLOAD COM COMPRESSÃO E EDITOR WORD */
         function processarUploadImagem(inputEl, hiddenId, previewId) {
             const file = inputEl.files && inputEl.files[0];
             if (!file) return;
@@ -2378,8 +2462,7 @@
             fecharFormularioBlog();
             renderizarTudo();
             if (statusFinal === 'Publicado') {
-                gerarEDownloadDadosJson();
-                alert('Artigo salvo e dados.json gerado! Suba o arquivo dados.json na raiz do GitHub para atualizar o site.');
+                await publicarAtualizacaoNoSite('Artigo publicado e dados.json enviado ao GitHub!');
             } else {
                 alert('Artigo salvo como rascunho!');
             }
@@ -2421,7 +2504,7 @@
                 `).join('');
         }
 
-        function alterarStatusPost(tipo, id, novoStatus) {
+        async function alterarStatusPost(tipo, id, novoStatus) {
             const user = obterUsuarioLogado();
             if (!user) return;
             if (tipo === 'Blog') {
@@ -2442,10 +2525,10 @@
             }
             atualizarUltimoAcesso(user.id);
             renderizarTudo();
-            gerarEDownloadDadosJson();
+            await publicarAtualizacaoNoSite('Status atualizado e dados.json enviado ao GitHub!');
         }
 
-        function excluirPost(tipo, id) {
+        async function excluirPost(tipo, id) {
             const user = obterUsuarioLogado();
             if (!user) return;
             if (tipo === 'Blog') {
@@ -2463,7 +2546,7 @@
             }
             atualizarUltimoAcesso(user.id);
             renderizarTudo();
-            gerarEDownloadDadosJson();
+            await publicarAtualizacaoNoSite('Item excluído e dados.json atualizado no GitHub!');
         }
 
         function editarItem(tipo, id) {
@@ -2499,7 +2582,6 @@
             }
         }
 
-        /* CARDS DO INSTAGRAM */
         function abrirFormularioInsta() { limparFormInsta(); document.getElementById('boxFormularioInsta').style.display = 'block'; }
         function fecharFormularioInsta() { document.getElementById('boxFormularioInsta').style.display = 'none'; }
         function limparFormInsta() {
@@ -2581,8 +2663,7 @@
             limparFormInsta();
             fecharFormularioInsta();
             renderizarTudo();
-            gerarEDownloadDadosJson();
-            alert('Card salvo e dados.json gerado! Suba o arquivo dados.json na raiz do GitHub para atualizar o site.');
+            await publicarAtualizacaoNoSite('Card salvo e dados.json enviado ao GitHub!');
         }
 
         function renderizarAbaInstagram() {
@@ -2629,7 +2710,6 @@
                 `).join('');
         }
 
-        /* GESTÃO DE MEMBROS EM TABELA + SENHAS COM MÁSCARA (🎭) PARA MASTER */
         function abrirFormularioMembro() {
             limparFormMembro();
             const user = obterUsuarioLogado();
@@ -2643,12 +2723,10 @@
             document.getElementById('editMembroId').value = '';
             document.getElementById('membroSenha').type = 'password';
         }
-
         function alternarMascaraInputSenha() {
             const input = document.getElementById('membroSenha');
             input.type = input.type === 'password' ? 'text' : 'password';
         }
-
         function alternarMascaraSenhaMembro(id) {
             const user = obterUsuarioLogado();
             const perm = permissoesDoPerfil(user ? user.perfil : '');
@@ -2660,7 +2738,6 @@
             }
             renderizarMembros();
         }
-
         function salvarMembroForm(e) {
             e.preventDefault();
             const user = obterUsuarioLogado();
@@ -2697,7 +2774,6 @@
             renderizarMembros();
             renderizarQuemEstaOnline();
         }
-
         function bloquearDesbloquearMembro(id) {
             const user = obterUsuarioLogado();
             const membros = obterMembros();
@@ -2713,7 +2789,6 @@
             renderizarMembros();
             renderizarQuemEstaOnline();
         }
-
         function excluirMembro(id) {
             const user = obterUsuarioLogado();
             const perm = permissoesDoPerfil(user ? user.perfil : '');
@@ -2729,7 +2804,6 @@
             renderizarMembros();
             renderizarQuemEstaOnline();
         }
-
         function editarMembro(id) {
             const user = obterUsuarioLogado();
             const perm = permissoesDoPerfil(user ? user.perfil : '');
@@ -2749,7 +2823,6 @@
             document.getElementById('membroPerfil').value = alvo.perfil;
             document.getElementById('membroPerfil').disabled = !perm.podeEditarOuExcluirPerfisExistentes;
         }
-
         function visualizarPerfilMembro(id) {
             const user = obterUsuarioLogado();
             const perm = permissoesDoPerfil(user ? user.perfil : '');
@@ -2766,7 +2839,6 @@
                 <p style="font-size:13px;"><strong>Último Acesso:</strong> ${m.ultimoAcesso || '-'}</p>
             `);
         }
-
         function renderizarMembros() {
             const user = obterUsuarioLogado();
             const perm = permissoesDoPerfil(user ? user.perfil : '');
@@ -2850,6 +2922,7 @@
         function fecharModalBackdrop(e) { if (e.target.id === 'modalGenerico') fecharModalGenerico(); }
 
         function renderizarTudo() {
+            preencherCamposGithub();
             renderizarQuemEstaOnline();
             renderizarLembretes();
             renderizarAgendaSemanaAtual();
@@ -2864,3 +2937,27 @@
     </script>
 </body>
 </html>
+```[cite: 3]
+
+### Como colocar este `admin.html` para funcionar sem baixar arquivo
+
+<Steps>
+  <Step title="Suba este código como admin.html na raiz do repositório site-advocacia">
+    Salve o código acima como **`admin.html`** (sem `(3)`) e envie para a raiz do repositório `site-advocacia` na branch `main`[cite: 3].
+    *Verification:* O arquivo `admin.html` aparece atualizado na raiz do repositório no GitHub[cite: 3].
+  </Step>
+  <Step title="Preencha a Conexão Direta com o GitHub na aba Agenda & Histórico">
+    Abra o seu painel `admin.html` no navegador, faça login, vá em **Agenda & Histórico** e preencha **Dono / Usuário (owner)**, **Repositório (`site-advocacia`)**, **Branch (`main`)** e **Token do GitHub (PAT)** (lembre-se de revogar o token anterior que apareceu no chat e usar um token novo), depois clique em **Salvar Conexão**[cite: 3].
+    *Verification:* A mensagem de status confirma que a conexão foi salva neste navegador.
+  </Step>
+  <Step title="Publique um post ou card e confira no site">
+    Crie ou edite um item em **Blog Jurídico** ou **Cards Instagram** e clique em **Publicar** / **Salvar Card** — o painel envia o `dados.json` direto ao GitHub sem baixar arquivo.
+    *Verification:* A mensagem confirma o envio ao GitHub e o `index.html` exibe a alteração em aba anônima[cite: 2].
+  </Step>
+</Steps>
+
+<ElicitationsGroup message="Se surgir algum erro ao salvar ou publicar:">
+  <Elicitation label="Erro 401 ou 403 no GitHub" query="Ao clicar em Salvar Card ou Publicar no admin.html, apareceu erro 401 ou 403 do GitHub. O que verificar?"/>
+  <Elicitation label="Erro 404 ao enviar" query="O painel mostrou erro 404 ao tentar enviar o dados.json para o GitHub. Como corrigir?"/>
+  <Elicitation label="Não vejo o bloco na tela" query="Subi o novo admin.html mas ainda não aparece o bloco Conexão Direta com o GitHub. O que pode estar acontecendo?"/>
+</ElicitationsGroup>

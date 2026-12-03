@@ -2937,21 +2937,3 @@
     </script>
 </body>
 </html>
-```[cite: 3]
-
-### Como colocar este `admin.html` para funcionar sem baixar arquivo
-
-<Steps>
-  <Step title="Suba este código como admin.html na raiz do repositório site-advocacia">
-    Salve o código acima como **`admin.html`** (sem `(3)`) e envie para a raiz do repositório `site-advocacia` na branch `main`[cite: 3].
-    *Verification:* O arquivo `admin.html` aparece atualizado na raiz do repositório no GitHub[cite: 3].
-  </Step>
-  <Step title="Preencha a Conexão Direta com o GitHub na aba Agenda & Histórico">
-    Abra o seu painel `admin.html` no navegador, faça login, vá em **Agenda & Histórico** e preencha **Dono / Usuário (owner)**, **Repositório (`site-advocacia`)**, **Branch (`main`)** e **Token do GitHub (PAT)** (lembre-se de revogar o token anterior que apareceu no chat e usar um token novo), depois clique em **Salvar Conexão**[cite: 3].
-    *Verification:* A mensagem de status confirma que a conexão foi salva neste navegador.
-  </Step>
-  <Step title="Publique um post ou card e confira no site">
-    Crie ou edite um item em **Blog Jurídico** ou **Cards Instagram** e clique em **Publicar** / **Salvar Card** — o painel envia o `dados.json` direto ao GitHub sem baixar arquivo.
-    *Verification:* A mensagem confirma o envio ao GitHub e o `index.html` exibe a alteração em aba anônima[cite: 2].
-  </Step>
-</Steps>

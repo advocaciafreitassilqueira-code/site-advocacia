@@ -6,6 +6,7 @@
     <title>Painel Administrativo | Freitas Silqueira Advocacia</title>
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="dados-site.js"></script>
     <style>
         :root {
             --bg-preto: #0c0c0c; --bg-grafite: #141414; --bg-grafite-claro: #1c1c1c;
@@ -58,10 +59,6 @@
         .admin-user-info { display: flex; align-items: center; gap: 15px; font-size: 13px; flex-wrap: wrap; }
         .btn-sair { background: transparent; border: 1px solid var(--cor-erro); color: var(--cor-erro); padding: 8px 15px; font-size: 11px; text-transform: uppercase; cursor: pointer; border-radius: 2px; font-weight: 600; }
         .btn-sair:hover { background-color: var(--cor-erro); color: #fff; }
-
-        .sync-status { font-size: 11px; padding: 5px 10px; border-radius: 3px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
-        .sync-ok { background: rgba(39, 174, 96, 0.15); color: var(--cor-sucesso); border: 1px solid var(--cor-sucesso); }
-        .sync-off { background: rgba(230, 126, 34, 0.15); color: var(--cor-alerta); border: 1px solid var(--cor-alerta); }
 
         .tab-content { display: none; }
         .tab-content.active { display: block; }
@@ -146,11 +143,11 @@
 
         <div class="main-content">
             <div class="admin-header">
-                <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
-                    <h1>Painel Administrativo</h1>
-                    <span id="statusConexaoTopo" class="sync-status sync-off"><i class="fas fa-unlink"></i> GitHub não conectado</span>
-                </div>
+                <h1>Painel Administrativo</h1>
                 <div class="admin-user-info">
+                    <button class="btn-gold" onclick="exportarDadosParaSite()" style="padding: 8px 15px; font-size: 11px;" title="Gera o ficheiro dados-site.js para subir no GitHub">
+                        <i class="fas fa-download"></i> Baixar dados-site.js
+                    </button>
                     <span>Logado como: <strong id="userLogadoNome" style="color: var(--cor-dourado);">Admin</strong> (<span id="userLogadoPerfil"></span>)</span>
                     <button class="btn-sair" onclick="fazerLogout()">Sair</button>
                 </div>
@@ -162,7 +159,7 @@
                     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px;">
                         <div>
                             <h3 style="margin-bottom: 5px;">Histórico Geral de Publicações</h3>
-                            <p style="font-size: 13px; color: #aaa;">Com a Conexão GitHub ativa, publicar um artigo ou card do Instagram atualiza o site automaticamente para todos os visitantes.</p>
+                            <p style="font-size: 13px; color: #aaa;">Com a Conexão GitHub ativa, clicar em <strong>Publicar</strong> já envia automaticamente para o site; se preferir envio manual, clique em <strong>Baixar dados-site.js</strong> no topo.</p>
                         </div>
                         <select id="filtroTipoGeral" onchange="carregarHistoricoGeral()" style="background: var(--bg-preto); color: #fff; border: 1px solid var(--cor-borda); padding: 8px 12px; font-size: 12px;">
                             <option value="todos">Mostrar: Todos (Blog + Instagram)</option>
@@ -320,7 +317,7 @@
                 </div>
             </div>
 
-            <!-- ABA ADMINISTRADORES -->
+            <!-- ABA ADMINISTRADORES (HIERARQUIA MASTER / ELIANE) -->
             <div id="aba-admins" class="tab-content">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
                     <h3>Administradores do Sistema</h3>
@@ -360,9 +357,9 @@
 
             <!-- ABA CONEXÃO DIRETA COM O GITHUB (EXCLUSIVA DO ADM MASTER) -->
             <div id="aba-github" class="tab-content">
-                <div class="card-admin-box" style="max-width: 780px;">
+                <div class="card-admin-box">
                     <h3><i class="fab fa-github"></i> Conexão Direta com o GitHub</h3>
-                    <p style="font-size: 13px; color: #aaa; margin-bottom: 20px;">
+                    <p style="font-size: 13px; color: #aaa; margin-bottom: 22px;">
                         Aba exclusiva do <strong>ADM Master</strong>. Quando configurada, toda publicação no Blog ou Instagram envia automaticamente o arquivo de dados para o repositório do site sem precisar baixar ou subir arquivos manualmente.
                     </p>
                     <form onsubmit="salvarConfigGithub(event)">
@@ -391,7 +388,7 @@
                         <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 10px;">
                             <button type="submit" class="btn-gold"><i class="fas fa-save"></i> Salvar Conexão</button>
                             <button type="button" onclick="sincronizarAgoraGithub(true)" class="btn-outline-gold"><i class="fas fa-sync"></i> Sincronizar Tudo Agora</button>
-                            <button type="button" onclick="exportarDadosManual()" class="btn-neutral"><i class="fas fa-download"></i> Baixar Backup Manual</button>
+                            <button type="button" onclick="exportarDadosManualJson()" class="btn-neutral"><i class="fas fa-download"></i> Baixar Backup Manual</button>
                         </div>
                         <p id="msgStatusGithub" style="margin-top: 15px; font-size: 12px; color: var(--cor-dourado);"></p>
                     </form>
@@ -408,6 +405,19 @@
     </div>
 
     <script>
+        (function sincronizarComArquivoLocal() {
+            if (window.DADOS_SITE_FS) {
+                const blogLocal = JSON.parse(localStorage.getItem('fs_blog_posts') || '[]');
+                const instaLocal = JSON.parse(localStorage.getItem('fs_insta_ativos') || '[]');
+                if (blogLocal.length === 0 && Array.isArray(window.DADOS_SITE_FS.blog) && window.DADOS_SITE_FS.blog.length > 0) {
+                    localStorage.setItem('fs_blog_posts', JSON.stringify(window.DADOS_SITE_FS.blog));
+                }
+                if (instaLocal.length === 0 && Array.isArray(window.DADOS_SITE_FS.instagram) && window.DADOS_SITE_FS.instagram.length > 0) {
+                    localStorage.setItem('fs_insta_ativos', JSON.stringify(window.DADOS_SITE_FS.instagram));
+                }
+            }
+        })();
+
         function codificarBase64Utf8(str) {
             const bytes = new TextEncoder().encode(str);
             let bin = '';
@@ -419,19 +429,6 @@
 
         function obterConfigGithub() {
             return JSON.parse(localStorage.getItem('fs_github_config') || 'null');
-        }
-
-        function atualizarIndicadorGithub() {
-            const cfg = obterConfigGithub();
-            const badge = document.getElementById('statusConexaoTopo');
-            if (!badge) return;
-            if (cfg && cfg.owner && cfg.repo && cfg.token && cfg.path) {
-                badge.className = 'sync-status sync-ok';
-                badge.innerHTML = `<i class="fas fa-link"></i> Auto-publicação ativa (${cfg.repo})`;
-            } else {
-                badge.className = 'sync-status sync-off';
-                badge.innerHTML = `<i class="fas fa-unlink"></i> GitHub não conectado`;
-            }
         }
 
         function carregarFormularioGithub() {
@@ -448,7 +445,7 @@
             e.preventDefault();
             const adm = obterUsuarioAtual();
             if (!adm || adm.perfil !== 'stefania') {
-                alert('Apenas o ADM Master pode alterar a conexão com o GitHub.');
+                alert('Apenas o ADM Master pode configurar a conexão direta com o GitHub.');
                 return;
             }
             const cfg = {
@@ -459,23 +456,28 @@
                 token: document.getElementById('ghToken').value.trim()
             };
             localStorage.setItem('fs_github_config', JSON.stringify(cfg));
-            atualizarIndicadorGithub();
-            registrarLogGeral(adm.nome, 'GitHub', `Atualizou conexão direta com ${cfg.owner}/${cfg.repo} (${cfg.path}).`);
-            document.getElementById('msgStatusGithub').innerText = 'Configuração salva! As próximas publicações serão enviadas automaticamente.';
+            registrarLogGeral(adm.nome, 'GitHub', `Configurou conexão direta com ${cfg.owner}/${cfg.repo} (${cfg.path}).`);
+            document.getElementById('msgStatusGithub').innerText = 'Conexão salva! Ao clicar em Publicar, o envio será feito automaticamente.';
             alert('Conexão com o GitHub salva com sucesso!');
         }
 
-        async function publicarDadosNoGithub(mensagemCommit = 'Atualiza publicações via painel admin') {
-            const cfg = obterConfigGithub();
-            if (!cfg || !cfg.owner || !cfg.repo || !cfg.token || !cfg.path) {
-                return { ok: false, motivo: 'nao_configurado' };
-            }
-
+        function montarConteudoArquivoGithub(caminhoRepo) {
             const payload = {
                 atualizadoEm: new Date().toISOString(),
                 blog: JSON.parse(localStorage.getItem('fs_blog_posts') || '[]'),
                 instagram: JSON.parse(localStorage.getItem('fs_insta_ativos') || '[]')
             };
+            if (caminhoRepo && caminhoRepo.toLowerCase().endsWith('.js')) {
+                return 'window.DADOS_SITE_FS = ' + JSON.stringify(payload, null, 2) + ';';
+            }
+            return JSON.stringify(payload, null, 2);
+        }
+
+        async function enviarAutomaticoGithub(mensagemCommit = 'Atualiza publicações via painel admin') {
+            const cfg = obterConfigGithub();
+            if (!cfg || !cfg.owner || !cfg.repo || !cfg.token || !cfg.path) {
+                return { ok: false, motivo: 'nao_configurado' };
+            }
 
             const baseUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.owner)}/${encodeURIComponent(cfg.repo)}/contents/${cfg.path.split('/').map(encodeURIComponent).join('/')}`;
             const headers = {
@@ -492,9 +494,10 @@
                     shaAtual = infoArquivo.sha || null;
                 }
 
+                const conteudoStr = montarConteudoArquivoGithub(cfg.path);
                 const bodyPut = {
                     message: mensagemCommit,
-                    content: codificarBase64Utf8(JSON.stringify(payload, null, 2)),
+                    content: codificarBase64Utf8(conteudoStr),
                     branch: cfg.branch
                 };
                 if (shaAtual) bodyPut.sha = shaAtual;
@@ -517,32 +520,52 @@
         }
 
         async function sincronizarAgoraGithub(mostrarAlerta = false) {
-            const res = await publicarDadosNoGithub('Sincronização manual de publicações');
+            const res = await enviarAutomaticoGithub('Sincronização manual via aba Conexão GitHub');
             const msgEl = document.getElementById('msgStatusGithub');
             if (res.ok) {
-                if (msgEl) msgEl.innerText = `Última sincronização concluída às ${new Date().toLocaleTimeString('pt-BR')}.`;
-                if (mostrarAlerta) alert('Dados enviados ao GitHub com sucesso! O site online será atualizado em instantes.');
+                if (msgEl) msgEl.innerText = `Sincronizado com sucesso às ${new Date().toLocaleTimeString('pt-BR')}.`;
+                if (mostrarAlerta) alert('Dados enviados ao GitHub com sucesso!');
             } else {
                 if (msgEl) msgEl.innerText = `Não foi possível enviar: ${res.motivo}.`;
                 if (mostrarAlerta) alert(`Falha ao enviar ao GitHub: ${res.motivo}`);
             }
         }
 
-        function exportarDadosManual() {
-            const dadosExportacao = {
-                atualizadoEm: new Date().toISOString(),
-                blog: JSON.parse(localStorage.getItem('fs_blog_posts') || '[]'),
-                instagram: JSON.parse(localStorage.getItem('fs_insta_ativos') || '[]')
-            };
-            const blob = new Blob([JSON.stringify(dadosExportacao, null, 2)], { type: "application/json;charset=utf-8" });
+        function exportarDadosManualJson() {
+            const cfg = obterConfigGithub();
+            const caminho = (cfg && cfg.path) ? cfg.path : 'dados.json';
+            const conteudo = montarConteudoArquivoGithub(caminho);
+            const nomeArquivo = caminho.split('/').pop() || 'dados.json';
+            const blob = new Blob([conteudo], { type: "application/json;charset=utf-8" });
             const url = URL.createObjectURL(blob);
             const a = document.createElement("a");
             a.href = url;
-            a.download = "dados.json";
+            a.download = nomeArquivo;
             document.body.appendChild(a);
             a.click();
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
+        }
+
+        function exportarDadosParaSite() {
+            const dadosExportacao = {
+                blog: JSON.parse(localStorage.getItem('fs_blog_posts') || '[]'),
+                instagram: JSON.parse(localStorage.getItem('fs_insta_ativos') || '[]')
+            };
+
+            const conteudoArquivo = "window.DADOS_SITE_FS = " + JSON.stringify(dadosExportacao, null, 2) + ";";
+            const blob = new Blob([conteudoArquivo], { type: "application/javascript;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+
+            const linkDownload = document.createElement("a");
+            linkDownload.href = url;
+            linkDownload.download = "dados-site.js";
+            document.body.appendChild(linkDownload);
+            linkDownload.click();
+            document.body.removeChild(linkDownload);
+            URL.revokeObjectURL(url);
+
+            alert("Ficheiro 'dados-site.js' baixado! Suba-o na pasta do projeto no GitHub para atualizar o site online.");
         }
 
         function inicializarSistema() {
@@ -582,7 +605,7 @@
                 document.getElementById('loginScreen').style.display = 'none';
                 document.getElementById('adminPanel').style.display = 'grid';
                 document.getElementById('userLogadoNome').innerText = admObj.nome || admObj.usuario;
-                document.getElementById('userLogadoPerfil').innerText = admObj.perfil === 'stefania' ? 'ADM_MASTER' : admObj.perfil.toUpperCase();
+                document.getElementById('userLogadoPerfil').innerText = admObj.perfil.toUpperCase();
 
                 if (admObj.perfil === 'stefania' || admObj.perfil === 'eliane') {
                     document.getElementById('nav-admins').style.display = 'flex';
@@ -593,7 +616,6 @@
                     carregarFormularioGithub();
                 }
 
-                atualizarIndicadorGithub();
                 carregarHistoricoGeral();
                 carregarPostsAdmin();
                 listarPostsInstagramAdmin();
@@ -781,13 +803,13 @@
                 carregarHistoricoGeral();
 
                 if (statusEscolhido === 'Publicado') {
-                    const sync = await publicarDadosNoGithub(`Publica artigo: ${titulo}`);
+                    const sync = await enviarAutomaticoGithub(`Publica artigo: ${titulo}`);
                     if (sync.ok) {
-                        alert('Artigo publicado e enviado para o site online!');
+                        alert('Artigo publicado e enviado automaticamente para o GitHub!');
                     } else if (sync.motivo === 'nao_configurado') {
-                        alert('Artigo salvo localmente. Configure a aba "Conexão GitHub" (ADM Master) para publicar automaticamente no site.');
+                        alert('Artigo salvo! (Configure a aba Conexão GitHub pelo ADM Master para envio automático ou clique em Baixar dados-site.js).');
                     } else {
-                        alert(`Artigo salvo localmente, mas houve falha no envio ao GitHub: ${sync.motivo}`);
+                        alert(`Artigo salvo localmente. Envio automático ao GitHub: ${sync.motivo}`);
                     }
                 } else {
                     alert('Rascunho salvo com sucesso!');
@@ -842,7 +864,7 @@
             localStorage.setItem('fs_blog_posts', JSON.stringify(posts));
             carregarPostsAdmin();
             carregarHistoricoGeral();
-            await publicarDadosNoGithub(`Altera status de "${posts[index].titulo}" para ${posts[index].status}`);
+            await enviarAutomaticoGithub(`Altera status de "${posts[index].titulo}" para ${posts[index].status}`);
         }
 
         async function excluirPost(index) {
@@ -853,7 +875,7 @@
             localStorage.setItem('fs_blog_posts', JSON.stringify(posts));
             carregarPostsAdmin();
             carregarHistoricoGeral();
-            await publicarDadosNoGithub(`Remove artigo "${titulo}"`);
+            await enviarAutomaticoGithub(`Remove artigo "${titulo}"`);
         }
 
         function visualizarPostBlog(index) {
@@ -909,13 +931,13 @@
                 listarPostsInstagramAdmin();
                 carregarHistoricoGeral();
 
-                const sync = await publicarDadosNoGithub('Atualiza card do Instagram');
+                const sync = await enviarAutomaticoGithub('Atualiza card do Instagram');
                 if (sync.ok) {
-                    alert('Card do Instagram publicado e enviado para o site online!');
+                    alert('Card do Instagram publicado e enviado automaticamente para o GitHub!');
                 } else if (sync.motivo === 'nao_configurado') {
-                    alert('Card salvo localmente. Configure a aba "Conexão GitHub" (ADM Master) para publicar automaticamente no site.');
+                    alert('Card salvo! (Configure a aba Conexão GitHub pelo ADM Master para envio automático ou clique em Baixar dados-site.js).');
                 } else {
-                    alert(`Card salvo localmente, mas houve falha no envio ao GitHub: ${sync.motivo}`);
+                    alert(`Card salvo localmente. Envio automático ao GitHub: ${sync.motivo}`);
                 }
             }, 650);
         }
@@ -998,7 +1020,7 @@
             localStorage.setItem('fs_insta_historico', JSON.stringify(historico));
             listarPostsInstagramAdmin();
             carregarHistoricoGeral();
-            await publicarDadosNoGithub('Reativa card do Instagram');
+            await enviarAutomaticoGithub('Reativa card do Instagram');
         }
 
         async function excluirCardInsta(origem, index) {
@@ -1009,7 +1031,7 @@
             localStorage.setItem(chave, JSON.stringify(lista));
             listarPostsInstagramAdmin();
             carregarHistoricoGeral();
-            if (origem === 'ativo') await publicarDadosNoGithub('Remove card ativo do Instagram');
+            if (origem === 'ativo') await enviarAutomaticoGithub('Remove card ativo do Instagram');
         }
 
         function carregarPerfilPessoal() {
@@ -1121,6 +1143,7 @@
         }
 
         function excluirAdmin(index) {
+            const admLogado = obterUsuarioAtual();
             let admins = JSON.parse(localStorage.getItem('fs_admins')) || [];
 
             if (admins[index].perfil === 'stefania') {

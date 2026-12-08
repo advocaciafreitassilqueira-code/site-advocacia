@@ -202,6 +202,65 @@
         .artigo-titulo-full { font-size: 34px; margin-bottom: 25px; line-height: 1.3; color: var(--cor-branco); }
         .artigo-corpo-texto { font-size: 15px; color: #e0e0e0; line-height: 1.9; text-align: justify; margin-bottom: 50px; }
 
+        /* FORMATAÇÃO DO CONTEÚDO DO ARTIGO — ajustes visuais sem alterar a estrutura */
+        #leitorConteudo {
+            color: #d8d3c9;
+            font-size: 15px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+        #leitorConteudo p {
+            color: #d8d3c9 !important;
+            margin: 0 0 18px;
+            line-height: 1.9;
+            text-align: left;
+        }
+        #leitorConteudo h2,
+        #leitorConteudo h3,
+        #leitorConteudo h4 {
+            color: var(--cor-dourado) !important;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            line-height: 1.4;
+            letter-spacing: 0.4px;
+            margin: 30px 0 14px;
+        }
+        #leitorConteudo h2 { font-size: 23px; }
+        #leitorConteudo h3 { font-size: 19px; }
+        #leitorConteudo h4 { font-size: 16px; }
+        #leitorConteudo ul,
+        #leitorConteudo ol {
+            display: block;
+            margin: 14px 0 22px;
+            padding-left: 34px;
+            list-style-position: outside;
+        }
+        #leitorConteudo ul { list-style-type: disc; }
+        #leitorConteudo ol { list-style-type: decimal; }
+        #leitorConteudo li {
+            display: list-item;
+            color: #d8d3c9 !important;
+            margin: 0 0 9px;
+            padding-left: 5px;
+            line-height: 1.8;
+        }
+        #leitorConteudo li::marker { color: var(--cor-dourado); }
+        #leitorConteudo strong,
+        #leitorConteudo b { color: #f0d49a !important; font-weight: 700; }
+        #leitorConteudo a { color: var(--cor-dourado-hover) !important; text-decoration: underline; text-underline-offset: 3px; }
+        #leitorConteudo blockquote {
+            margin: 22px 0;
+            padding: 14px 20px;
+            border-left: 3px solid var(--cor-dourado);
+            background: rgba(197, 160, 89, 0.07);
+            color: #d8d3c9 !important;
+        }
+        #leitorConteudo hr { border: 0; border-top: 1px solid rgba(197, 160, 89, 0.35); margin: 26px 0; }
+        #leitorConteudo span[style*="color"] { color: inherit !important; }
+        #leitorConteudo p[style*="color"] { color: #d8d3c9 !important; }
+        #leitorConteudo li[style*="color"] { color: #d8d3c9 !important; }
+
+
         /* ESTRUTURA DUPLA CONTATO ABA BLOG */
         .secao-contato-dupla { background-color: var(--bg-grafite); width: 100%; padding: 100px 60px; border-top: 1px solid #222; }
         .container-contato-duplo { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 1fr; gap: 60px; align-items: start; }
@@ -455,6 +514,38 @@
             #leitorArtigoCompleto { padding: 22px 18px; }
             .artigo-titulo-full { font-size: 22px; }
             .artigo-banner-container { padding: 10px; }
+
+            /* LEITURA DO ARTIGO EM CELULARES — ajustes responsivos específicos */
+            #leitorConteudo {
+                font-size: 14px;
+                line-height: 1.8;
+                text-align: left;
+                overflow-wrap: anywhere;
+            }
+            #leitorConteudo p {
+                font-size: 14px;
+                line-height: 1.8;
+                margin-bottom: 15px;
+                text-align: left;
+            }
+            #leitorConteudo h2 { font-size: 19px; line-height: 1.4; margin: 25px 0 12px; }
+            #leitorConteudo h3 { font-size: 17px; line-height: 1.4; margin: 22px 0 10px; }
+            #leitorConteudo h4 { font-size: 15px; line-height: 1.4; margin: 18px 0 9px; }
+            #leitorConteudo ul,
+            #leitorConteudo ol {
+                padding-left: 25px;
+                margin: 12px 0 18px;
+            }
+            #leitorConteudo li {
+                font-size: 14px;
+                line-height: 1.75;
+                padding-left: 3px;
+                margin-bottom: 8px;
+            }
+            #leitorConteudo blockquote { padding: 12px 14px; margin: 18px 0; }
+            #leitorConteudo img,
+            #leitorConteudo video,
+            #leitorConteudo iframe { max-width: 100%; height: auto; }
 
             .container-contato-duplo { grid-template-columns: 1fr; gap: 35px; }
             .contato-info-lado { padding-right: 0; }

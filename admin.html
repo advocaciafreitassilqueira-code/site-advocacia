@@ -1121,6 +1121,7 @@
                 <button type="button" class="nav-lateral-btn ativa" data-aba="inicioPainel" onclick="trocarAba('inicioPainel', this)">📅 Agenda</button>
                 <button type="button" class="nav-lateral-btn" data-aba="abaBlog" onclick="trocarAba('abaBlog', this)">📝 Blog</button>
                 <button type="button" class="nav-lateral-btn" data-aba="abaInstagram" onclick="trocarAba('abaInstagram', this)">📸 Instagram</button>
+                <button type="button" class="nav-lateral-btn" data-aba="abaAvisos" onclick="trocarAba('abaAvisos', this)">📢 Avisos</button>
                 <button type="button" class="nav-lateral-btn" data-aba="abaContaPerfil" onclick="trocarAba('abaContaPerfil', this)">👤 Conta & Perfil</button>
                 <button type="button" class="nav-lateral-btn" id="btnAbaMembros" data-aba="abaMembros" onclick="trocarAba('abaMembros', this)">👥 Gestão de ADMS</button>
                 <button type="button" class="nav-lateral-btn" id="btnAbaGithub" data-aba="abaGithub" onclick="trocarAba('abaGithub', this)" style="display: none;">🔗 Conexão GitHub</button>
@@ -1296,11 +1297,12 @@
                         <div id="conteudoGuiaNavegacao" class="guia-corpo">
                             <ul>
                                 <li><strong>Tela de Login:</strong> Informe seu usuário e senha cadastrados para acessar o painel administrativo.</li>
-                                <li><strong>Menu Lateral Esquerdo:</strong> Navega entre <em>Agenda</em>, <em>Blog</em>, <em>Instagram</em>, <em>Conta &amp; Perfil</em>, <em>Gestão de ADMS</em> (Master e Advogada CEO) e <em>Conexão GitHub</em> (exclusivo Master).</li>
+                                <li><strong>Menu Lateral Esquerdo:</strong> Navega entre <em>Agenda</em>, <em>Blog</em>, <em>Instagram</em>, <em>Avisos</em>, <em>Conta &amp; Perfil</em>, <em>Gestão de ADMS</em> (Master e Advogada CEO) e <em>Conexão GitHub</em> (exclusivo Master).</li>
                                 <li><strong>📅 Agenda &amp; 🔔 Lembretes:</strong> Exibe os lembretes do dia e a semana atual; clique em <strong>+</strong> para agendar, na lupa (<strong>🔍</strong>) para filtrar ou clique diretamente nos dias para gerenciar agendamentos.</li>
                                 <li><strong>📝 Blog:</strong> Crie, edite, salve rascunhos, visualize prévias e publique artigos jurídicos; ao publicar ou alterar, o site é atualizado automaticamente via GitHub.</li>
                                 <li><strong>Editor do Artigo:</strong> Na primeira faixa, escolha o estilo do parágrafo (texto normal, título, subtítulo ou citação), a fonte e o tamanho. Na segunda, aplique negrito, itálico, sublinhado, tachado, alinhamento, listas e recuos. Em <strong>Mais opções</strong>, altere a cor do texto, aplique ou remova realces, escolha uma cor personalizada, insira links ou linhas e limpe a formatação. Para formatar apenas um trecho, selecione-o antes de usar o comando; para mudar o parágrafo inteiro, posicione o cursor nele. Ao colar texto do Word, a formatação compatível é preservada e elementos desnecessários são removidos.</li>
                                 <li><strong>📸 Instagram:</strong> Cadastre o link da publicação e a imagem do card (mantendo até 3 cards visíveis no site), com atualização automática ao salvar.</li>
+                                <li><strong>📢 Avisos:</strong> Cadastre comunicados com data e hora de início e fim, texto livre e link opcional. O aviso entra e sai automaticamente no site conforme o horário configurado.</li>
                                 <li><strong>👤 Conta &amp; Perfil:</strong> Cada administrador visualiza e edita apenas os seus próprios dados de nome, login e senha.</li>
                                 <li><strong>👥 Gestão de ADMS:</strong> Visível apenas para <strong>Master</strong> e <strong>Advogada CEO</strong>. O CEO pode cadastrar e gerenciar outros ADMs, sem alterar ou excluir o perfil Master; o Master pode visualizar e editar tudo de todos, incluindo senhas com máscara (<strong>🎭</strong>).</li>
                                 <li><strong>🔗 Conexão GitHub:</strong> Exclusivo do <strong>Master</strong> para configurar o repositório e token da atualização automática do site e realizar backup manual (<strong>⬇️ Baixar dados.json</strong>) quando desejar.</li>
@@ -1526,7 +1528,80 @@
                     </div>
                 </div>
 
-                <!-- ABA 4: CONTA & PERFIL (SOMENTE INFORMAÇÕES DO PRÓPRIO ADMINISTRADOR LOGADO) -->
+                <!-- ABA 4: AVISOS (RECEPÇÃO / RECESSO / FERIADOS COM DATA E HORA AUTOMÁTICA) -->
+                <div id="abaAvisos" class="conteudo-aba" style="display: none;">
+                    <div class="admin-section">
+                        <h3>
+                            <span>📢 Faixa de Avisos Automática</span>
+                            <button type="button" class="btn-admin" onclick="abrirFormularioAviso()">➕ Novo Aviso</button>
+                        </h3>
+                        <p style="font-size: 12px; color: #b5bcc7; margin-bottom: 14px;">
+                            Cadastre comunicados de recesso, feriados ou plantão com <strong>data e hora de início e fim</strong>. O aviso aparece e some automaticamente no site no horário configurado.
+                        </p>
+
+                        <div id="boxFormularioAviso" style="display: none; background: #10131c; border: 1px solid rgba(197, 160, 89, 0.4); padding: 18px; border-radius: 5px; margin-bottom: 22px;">
+                            <h4 style="margin-top: 0;" id="tituloFormAviso">Novo Aviso</h4>
+                            <form id="formAviso" onsubmit="salvarAviso(event)">
+                                <input type="hidden" id="editAvisoId" value="">
+                                <div class="form-group">
+                                    <label>Texto do Aviso *</label>
+                                    <textarea id="avisoTexto" rows="2" required placeholder="Ex.: Recesso forense de 20/12 a 06/01. Atendimento remoto para urgências."></textarea>
+                                </div>
+                                <div class="grid-duplo" style="gap: 14px;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label for="avisoInicio">Início (Data e Hora) *</label>
+                                        <input type="datetime-local" id="avisoInicio" required>
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label for="avisoFim">Fim (Data e Hora) *</label>
+                                        <input type="datetime-local" id="avisoFim" required>
+                                    </div>
+                                </div>
+                                <div class="grid-duplo" style="gap: 14px; margin-top: 14px;">
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label for="avisoLinkUrl">Link Opcional (URL)</label>
+                                        <input type="url" id="avisoLinkUrl" placeholder="https://freitassilqueira.com.br/areas">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label for="avisoLinkTexto">Texto do Link (Opcional)</label>
+                                        <input type="text" id="avisoLinkTexto" placeholder="Ex.: Saiba mais / Falar com o escritório">
+                                    </div>
+                                </div>
+                                <div class="form-group" style="margin-top: 14px;">
+                                    <label for="avisoAtivo">Situação *</label>
+                                    <select id="avisoAtivo">
+                                        <option value="true">Ativo (respeita data e hora de início/fim)</option>
+                                        <option value="false">Pausado (não exibe no site)</option>
+                                    </select>
+                                </div>
+                                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+                                    <button type="submit" class="btn-admin">💾 Salvar Aviso</button>
+                                    <button type="button" class="btn-secundario" onclick="limparFormAviso()">🧹 Limpar</button>
+                                    <button type="button" class="btn-emoji" onclick="fecharFormularioAviso()">✖️ Fechar</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <h4>Avisos Cadastrados</h4>
+                        <div class="tabela-responsiva">
+                            <table class="tabela-historico">
+                                <thead>
+                                    <tr>
+                                        <th>Aviso</th>
+                                        <th>Início</th>
+                                        <th>Fim</th>
+                                        <th>Link</th>
+                                        <th>Status Agora</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="corpoTabelaAvisos"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ABA 5: CONTA & PERFIL (SOMENTE INFORMAÇÕES DO PRÓPRIO ADMINISTRADOR LOGADO) -->
                 <div id="abaContaPerfil" class="conteudo-aba" style="display: none;">
                     <div class="admin-section" style="max-width: 680px;">
                         <h3><span>👤 Conta & Perfil</span></h3>
@@ -1571,7 +1646,7 @@
                     </div>
                 </div>
 
-                <!-- ABA 5: GESTÃO DE ADMS (SOMENTE MASTER E ADVOGADA CEO) -->
+                <!-- ABA 6: GESTÃO DE ADMS (SOMENTE MASTER E ADVOGADA CEO) -->
                 <div id="abaMembros" class="conteudo-aba" style="display: none;">
                     <div class="admin-section">
                         <h3>
@@ -1638,12 +1713,12 @@
                     </div>
                 </div>
 
-                <!-- ABA 6: CONEXÃO GITHUB (EXCLUSIVA DO MASTER) -->
+                <!-- ABA 7: CONEXÃO GITHUB (EXCLUSIVA DO MASTER) -->
                 <div id="abaGithub" class="conteudo-aba" style="display: none;">
                     <div class="admin-section">
                         <h3><span>🔗 Conexão Direta com o GitHub</span></h3>
                         <p style="font-size: 12px; color: #b5bcc7; margin-bottom: 16px;">
-                            Aba exclusiva do <strong>Master</strong>. Quando configurada, toda publicação ou alteração no Blog ou Instagram atualiza automaticamente o arquivo no repositório do site.
+                            Aba exclusiva do <strong>Master</strong>. Quando configurada, toda publicação ou alteração no Blog, Instagram ou Avisos atualiza automaticamente o arquivo no repositório do site.
                         </p>
                         <form id="formGithubConfig" onsubmit="salvarConfigGithub(event)">
                             <div class="grid-duplo" style="gap: 14px;">
@@ -1743,6 +1818,7 @@
         const POSTS_INICIAIS = [];
         const INSTA_INICIAIS = [];
         const LEMBRETES_INICIAIS = [];
+        const AVISOS_INICIAIS = [];
 
         let diaAgendaSelecionado = null;
         let lembreteExpandidoId = null;
@@ -1818,6 +1894,7 @@
             if (!localStorage.getItem('fs_v8_blog')) localStorage.setItem('fs_v8_blog', JSON.stringify(POSTS_INICIAIS));
             if (!localStorage.getItem('fs_v8_insta')) localStorage.setItem('fs_v8_insta', JSON.stringify(INSTA_INICIAIS));
             if (!localStorage.getItem('fs_v8_lembretes')) localStorage.setItem('fs_v8_lembretes', JSON.stringify(LEMBRETES_INICIAIS));
+            if (!localStorage.getItem('fs_v8_avisos')) localStorage.setItem('fs_v8_avisos', JSON.stringify(AVISOS_INICIAIS));
         }
 
         function obterMembros() { return JSON.parse(localStorage.getItem('fs_v8_membros') || '[]'); }
@@ -1828,6 +1905,207 @@
         function salvarCardsInsta(v) { localStorage.setItem('fs_v8_insta', JSON.stringify(v)); }
         function obterLembretes() { return JSON.parse(localStorage.getItem('fs_v8_lembretes') || '[]'); }
         function salvarLembretes(v) { localStorage.setItem('fs_v8_lembretes', JSON.stringify(v)); }
+        function obterAvisos() { return JSON.parse(localStorage.getItem('fs_v8_avisos') || '[]'); }
+        function salvarAvisos(v) { localStorage.setItem('fs_v8_avisos', JSON.stringify(v)); }
+
+        /* AVISOS COM DATA E HORA AUTOMÁTICA */
+        function parseDataHoraLocal(valor) {
+            if (!valor) return null;
+            const d = new Date(valor);
+            return Number.isNaN(d.getTime()) ? null : d;
+        }
+
+        function formatarDataHoraBr(valor) {
+            const d = parseDataHoraLocal(valor);
+            if (!d) return '-';
+            const pad = n => String(n).padStart(2, '0');
+            return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+        }
+
+        function avisoEstaAtivoAgora(aviso, agora = new Date()) {
+            if (!aviso || aviso.ativo === false) return false;
+            const inicio = parseDataHoraLocal(aviso.inicio);
+            const fim = parseDataHoraLocal(aviso.fim);
+            if (inicio && agora < inicio) return false;
+            if (fim && agora > fim) return false;
+            return true;
+        }
+
+        function obterStatusVisualAviso(aviso, agora = new Date()) {
+            if (!aviso || aviso.ativo === false) {
+                return { rotulo: 'Pausado', classe: 'status-oculto' };
+            }
+            const inicio = parseDataHoraLocal(aviso.inicio);
+            const fim = parseDataHoraLocal(aviso.fim);
+            if (inicio && agora < inicio) {
+                return { rotulo: 'Agendado', classe: 'status-rascunho' };
+            }
+            if (fim && agora > fim) {
+                return { rotulo: 'Encerrado', classe: 'status-naorealizado' };
+            }
+            return { rotulo: 'Ativo agora', classe: 'status-publicado' };
+        }
+
+        function abrirFormularioAviso() {
+            limparFormAviso();
+            const agora = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            const localAtual = `${agora.getFullYear()}-${pad(agora.getMonth() + 1)}-${pad(agora.getDate())}T${pad(agora.getHours())}:${pad(agora.getMinutes())}`;
+            const amanha = new Date(agora.getTime() + 24 * 60 * 60 * 1000);
+            const localFim = `${amanha.getFullYear()}-${pad(amanha.getMonth() + 1)}-${pad(amanha.getDate())}T23:59`;
+            document.getElementById('avisoInicio').value = localAtual;
+            document.getElementById('avisoFim').value = localFim;
+            document.getElementById('tituloFormAviso').innerText = 'Novo Aviso';
+            document.getElementById('boxFormularioAviso').style.display = 'block';
+        }
+
+        function fecharFormularioAviso() {
+            document.getElementById('boxFormularioAviso').style.display = 'none';
+        }
+
+        function limparFormAviso() {
+            document.getElementById('formAviso').reset();
+            document.getElementById('editAvisoId').value = '';
+            document.getElementById('avisoAtivo').value = 'true';
+        }
+
+        function editarAviso(id) {
+            const aviso = obterAvisos().find(a => a.id === id);
+            if (!aviso) return;
+            document.getElementById('editAvisoId').value = aviso.id;
+            document.getElementById('avisoTexto').value = aviso.texto || '';
+            document.getElementById('avisoInicio').value = aviso.inicio || '';
+            document.getElementById('avisoFim').value = aviso.fim || '';
+            document.getElementById('avisoLinkUrl').value = aviso.linkUrl || '';
+            document.getElementById('avisoLinkTexto').value = aviso.linkTexto || '';
+            document.getElementById('avisoAtivo').value = aviso.ativo === false ? 'false' : 'true';
+            document.getElementById('tituloFormAviso').innerText = 'Editar Aviso';
+            document.getElementById('boxFormularioAviso').style.display = 'block';
+            voltarAoTopo();
+        }
+
+        async function alternarAtivoAviso(id) {
+            const lista = obterAvisos();
+            const idx = lista.findIndex(a => a.id === id);
+            if (idx === -1) return;
+            lista[idx].ativo = lista[idx].ativo === false ? true : false;
+            lista[idx].atualizadoEm = agoraFormatado();
+            salvarAvisos(lista);
+            renderizarAbaAvisos();
+            await sincronizarAutomaticoComGithub('Atualiza status da faixa de avisos');
+        }
+
+        async function excluirAviso(id) {
+            if (!confirm('Excluir este aviso?')) return;
+            salvarAvisos(obterAvisos().filter(a => a.id !== id));
+            renderizarAbaAvisos();
+            await sincronizarAutomaticoComGithub('Remove aviso da faixa');
+        }
+
+        async function salvarAviso(e) {
+            e.preventDefault();
+            const user = obterUsuarioLogado();
+            if (!user) return;
+
+            const texto = document.getElementById('avisoTexto').value.trim();
+            const inicio = document.getElementById('avisoInicio').value;
+            const fim = document.getElementById('avisoFim').value;
+            const linkBruto = document.getElementById('avisoLinkUrl').value.trim();
+            const linkTexto = document.getElementById('avisoLinkTexto').value.trim();
+            const ativo = document.getElementById('avisoAtivo').value === 'true';
+
+            if (!texto || !inicio || !fim) {
+                alert('Preencha o texto do aviso e as datas/horas de início e fim.');
+                return;
+            }
+
+            const dIni = parseDataHoraLocal(inicio);
+            const dFim = parseDataHoraLocal(fim);
+            if (dIni && dFim && dFim < dIni) {
+                alert('A data e hora de fim não pode ser anterior à de início.');
+                return;
+            }
+
+            let linkUrl = '';
+            if (linkBruto) {
+                linkUrl = normalizarUrlPublicacao(linkBruto);
+                if (!linkUrl) {
+                    alert('Informe um link válido começando com http:// ou https://.');
+                    return;
+                }
+            }
+
+            const editId = document.getElementById('editAvisoId').value;
+            const lista = obterAvisos();
+            const registro = {
+                id: editId || ('av_' + Date.now()),
+                texto,
+                inicio,
+                fim,
+                linkUrl,
+                linkTexto: linkUrl ? (linkTexto || 'Saiba mais') : '',
+                ativo,
+                autor: user.nome,
+                atualizadoEm: agoraFormatado()
+            };
+
+            if (editId) {
+                const idx = lista.findIndex(a => a.id === editId);
+                if (idx !== -1) lista[idx] = registro;
+            } else {
+                lista.unshift(registro);
+            }
+
+            salvarAvisos(lista);
+            atualizarUltimoAcesso(user.id);
+            limparFormAviso();
+            fecharFormularioAviso();
+            renderizarAbaAvisos();
+
+            const sync = await sincronizarAutomaticoComGithub('Atualiza faixa de avisos via painel');
+            if (sync.ok) {
+                alert('Aviso salvo e sincronizado automaticamente no site!');
+            } else {
+                alert('Aviso salvo com sucesso!');
+            }
+        }
+
+        function renderizarAbaAvisos() {
+            const tbody = document.getElementById('corpoTabelaAvisos');
+            if (!tbody) return;
+            const lista = obterAvisos();
+            const agora = new Date();
+
+            if (lista.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="color:#9ca3af;">Nenhum aviso cadastrado ainda. Clique em <strong>➕ Novo Aviso</strong> para criar.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = lista.map(av => {
+                const st = obterStatusVisualAviso(av, agora);
+                const linkHtml = av.linkUrl
+                    ? `<a href="${av.linkUrl}" target="_blank" rel="noopener noreferrer" class="link-publicacao-card">${av.linkTexto || av.linkUrl}</a>`
+                    : '<span style="color:#9ca3af; font-size:11px;">Sem link</span>';
+                const labelPausa = av.ativo === false ? '▶️ Ativar' : '⏸️ Pausar';
+
+                return `
+                    <tr>
+                        <td><strong>${av.texto}</strong><div style="font-size:11px; color:#9ca3af;">Por ${av.autor || 'Admin'}</div></td>
+                        <td>${formatarDataHoraBr(av.inicio)}</td>
+                        <td>${formatarDataHoraBr(av.fim)}</td>
+                        <td>${linkHtml}</td>
+                        <td><span class="tag-status ${st.classe}">${st.rotulo}</span></td>
+                        <td>
+                            <div class="acoes-item">
+                                <button type="button" class="btn-emoji" onclick="editarAviso('${av.id}')">✏️ <span>Editar</span></button>
+                                <button type="button" class="btn-emoji" onclick="alternarAtivoAviso('${av.id}')">${labelPausa}</button>
+                                <button type="button" class="btn-emoji" onclick="excluirAviso('${av.id}')">🗑️ <span>Excluir</span></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
 
         /* CONEXÃO GITHUB E SINCRONIZAÇÃO AUTOMÁTICA */
         function obterConfigGithub() {
@@ -1873,11 +2151,23 @@
         }
 
         function montarPayloadDadosSite(caminhoRepo = 'dados.json') {
+            const agora = new Date();
             const blogPublicados = obterPostsBlog().filter((p) => p && p.status === 'Publicado');
             const instaPublicados = obterCardsInsta().filter((c) => c && c.status === 'Publicado').slice(-3);
+            const avisosAtivosAgora = obterAvisos()
+                .filter((av) => avisoEstaAtivoAgora(av, agora))
+                .map((av) => ({
+                    id: av.id,
+                    texto: av.texto,
+                    inicio: av.inicio,
+                    fim: av.fim,
+                    linkUrl: av.linkUrl || '',
+                    linkTexto: av.linkTexto || ''
+                }));
             const payload = {
                 blog: blogPublicados,
-                instagram: instaPublicados
+                instagram: instaPublicados,
+                avisos: avisosAtivosAgora
             };
             if (caminhoRepo && caminhoRepo.toLowerCase().endsWith('.js')) {
                 return 'window.DADOS_SITE_FS = ' + JSON.stringify(payload, null, 2) + ';';
@@ -3594,6 +3884,7 @@
             renderizarTabelaHistoricoGeral();
             renderizarAbaBlog();
             renderizarAbaInstagram();
+            renderizarAbaAvisos();
             renderizarContaPerfil();
             renderizarMembros();
         }
@@ -3602,11 +3893,13 @@
         window.addEventListener('focus', function() {
             if (document.getElementById('listaLembretesLimpa')) renderizarLembretes();
             if (document.getElementById('gradeCalendarioAgenda')) renderizarAgendaSemanaAtual();
+            if (document.getElementById('corpoTabelaAvisos')) renderizarAbaAvisos();
         });
         document.addEventListener('visibilitychange', function() {
             if (!document.hidden) {
                 if (document.getElementById('listaLembretesLimpa')) renderizarLembretes();
                 if (document.getElementById('gradeCalendarioAgenda')) renderizarAgendaSemanaAtual();
+                if (document.getElementById('corpoTabelaAvisos')) renderizarAbaAvisos();
             }
         });
         window.addEventListener('DOMContentLoaded', function() {

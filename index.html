@@ -22,6 +22,7 @@
             --cor-branco: #ffffff;
             --cor-borda: #2a2a2a;
             --cor-erro: #e74c3c;
+            --altura-faixa-aviso: 0px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -29,11 +30,77 @@
         body { font-family: 'Montserrat', sans-serif; background-color: var(--bg-preto); color: var(--cor-texto); line-height: 1.8; overflow-x: hidden; width: 100%; }
         h1, h2, h3, h4, h5 { font-family: 'Cinzel', serif; color: var(--cor-branco); letter-spacing: 1px; }
 
+        /* FAIXA DE AVISOS AUTOMÁTICA NO TOPO */
+        .faixa-avisos-topo {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(90deg, #0c0c0c 0%, #161616 50%, #0c0c0c 100%);
+            border-bottom: 1px solid rgba(197, 160, 89, 0.45);
+            color: var(--cor-branco);
+            z-index: 1050;
+            padding: 8px 60px;
+            min-height: 40px;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+        }
+        .faixa-avisos-topo.ativa {
+            display: flex;
+        }
+        .faixa-avisos-conteudo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            text-align: center;
+            max-width: 1240px;
+            font-size: 12px;
+            line-height: 1.45;
+            color: var(--cor-branco);
+        }
+        .faixa-aviso-etiqueta {
+            background-color: rgba(197, 160, 89, 0.16);
+            border: 1px solid rgba(197, 160, 89, 0.55);
+            color: var(--cor-dourado);
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 2px;
+            white-space: nowrap;
+        }
+        .faixa-aviso-texto {
+            color: var(--cor-branco);
+            font-weight: 400;
+        }
+        .faixa-aviso-link {
+            color: var(--cor-dourado);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 1px solid rgba(197, 160, 89, 0.55);
+            padding-bottom: 1px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.25s ease, border-color 0.25s ease;
+            white-space: nowrap;
+        }
+        .faixa-aviso-link:hover {
+            color: var(--cor-dourado-hover);
+            border-bottom-color: var(--cor-dourado-hover);
+        }
+
         /* MENU FIXO NO TOPO (DESKTOP ORIGINAL) */
         header {
-            position: fixed; top: 0; left: 0; width: 100%; background-color: rgba(12, 12, 12, 0.95);
+            position: fixed; top: var(--altura-faixa-aviso, 0px); left: 0; width: 100%; background-color: rgba(12, 12, 12, 0.95);
             border-bottom: 1px solid rgba(197, 160, 89, 0.25); display: flex; justify-content: space-between;
             align-items: center; padding: 15px 60px; z-index: 1000; backdrop-filter: blur(10px);
+            transition: top 0.25s ease;
         }
         .logo-link { text-decoration: none; display: flex; align-items: center; transition: opacity 0.3s; }
         .logo-link:hover { opacity: 0.85; }
@@ -69,6 +136,14 @@
             flex-shrink: 0;
         }
         .btn-menu-mobile:hover { background-color: var(--cor-dourado); color: var(--bg-preto); }
+
+        /* COMPENSAÇÃO QUANDO A FAIXA DE AVISO ESTÁ ATIVA */
+        body.com-aviso-ativo #conteudoSitePrincipal {
+            padding-top: var(--altura-faixa-aviso, 0px);
+        }
+        body.com-aviso-ativo #secaoBlogCompleta {
+            padding-top: calc(150px + var(--altura-faixa-aviso, 0px));
+        }
 
         /* HERO SECTION */
         .hero {
@@ -381,6 +456,18 @@
 
         /* APARELHOS MÓVEIS (CELULARES) */
         @media (max-width: 768px) {
+            .faixa-avisos-topo {
+                padding: 6px 12px;
+                min-height: 36px;
+            }
+            .faixa-avisos-conteudo {
+                font-size: 11px;
+                gap: 6px;
+            }
+            .faixa-aviso-etiqueta {
+                font-size: 9px;
+                padding: 2px 6px;
+            }
             header {
                 padding: 12px 15px;
                 flex-wrap: wrap;
@@ -458,6 +545,9 @@
                 padding: 105px 20px 60px 20px;
                 background-position: center center;
                 background-size: cover;
+            }
+            body.com-aviso-ativo #secaoBlogCompleta {
+                padding-top: calc(90px + var(--altura-faixa-aviso, 0px));
             }
             .hero h2 { font-size: 28px; line-height: 1.3; margin-bottom: 18px; }
             .hero p { font-size: 14px; margin-bottom: 30px; }
@@ -589,6 +679,12 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>
+
+    <!-- FAIXA DE AVISOS AUTOMÁTICA NO TOPO -->
+    <div id="faixaAvisosTopo" class="faixa-avisos-topo" role="region" aria-label="Avisos importantes">
+        <div id="faixaAvisosConteudo" class="faixa-avisos-conteudo"></div>
+    </div>
+
     <!-- MENU FIXO NO TOPO -->
     <header>
         <a href="/inicio" onclick="navegarRota(event, '/inicio', 'inicio')" class="logo-link">
@@ -916,6 +1012,153 @@
     <script>
         let artigosCarregadosAtuais = [];
         let cacheDadosJsonPromessa = null;
+        let avisosCarregadosCache = [];
+
+        function atualizarAlturaFaixaAviso() {
+            const faixa = document.getElementById('faixaAvisosTopo');
+            if (!faixa) return;
+            const ativa = faixa.classList.contains('ativa');
+            const altura = ativa ? Math.ceil(faixa.getBoundingClientRect().height) : 0;
+            document.documentElement.style.setProperty('--altura-faixa-aviso', altura + 'px');
+            document.body.classList.toggle('com-aviso-ativo', ativa && altura > 0);
+        }
+
+        function interpretarDataHoraAviso(valor, limiteFim = false) {
+            if (!valor) return null;
+            if (valor instanceof Date) {
+                return Number.isFinite(valor.getTime()) ? valor.getTime() : null;
+            }
+            const str = String(valor).trim();
+            if (!str) return null;
+
+            // Formato YYYY-MM-DD (somente data)
+            const isoSoData = str.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+            if (isoSoData) {
+                const ano = Number(isoSoData[1]);
+                const mes = Number(isoSoData[2]) - 1;
+                const dia = Number(isoSoData[3]);
+                const d = limiteFim
+                    ? new Date(ano, mes, dia, 23, 59, 59, 999)
+                    : new Date(ano, mes, dia, 0, 0, 0, 0);
+                return Number.isFinite(d.getTime()) ? d.getTime() : null;
+            }
+
+            // Formato DD/MM/YYYY ou DD/MM/YYYY HH:mm[:ss]
+            const brMatch = str.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+            if (brMatch) {
+                const dia = Number(brMatch[1]);
+                const mes = Number(brMatch[2]) - 1;
+                const ano = Number(brMatch[3]);
+                const hasTime = brMatch[4] !== undefined;
+                const hora = hasTime ? Number(brMatch[4]) : (limiteFim ? 23 : 0);
+                const min = hasTime ? Number(brMatch[5]) : (limiteFim ? 59 : 0);
+                const seg = hasTime && brMatch[6] !== undefined ? Number(brMatch[6]) : (limiteFim ? 59 : 0);
+                const ms = hasTime ? 0 : (limiteFim ? 999 : 0);
+                const d = new Date(ano, mes, dia, hora, min, seg, ms);
+                return Number.isFinite(d.getTime()) ? d.getTime() : null;
+            }
+
+            // ISO / datetime-local (ex.: 2026-12-14T09:00 ou 2026-12-14T09:00:00-03:00)
+            const parsed = Date.parse(str);
+            return Number.isFinite(parsed) ? parsed : null;
+        }
+
+        function avisoEstaAtivoAgora(aviso, agoraMs) {
+            if (!aviso || typeof aviso !== 'object') return false;
+            if (aviso.ativo === false || aviso.enabled === false) return false;
+            if (aviso.status && String(aviso.status).toLowerCase() === 'inativo') return false;
+            if (aviso.status && String(aviso.status).toLowerCase() === 'rascunho') return false;
+
+            const inicioBruto = aviso.inicio ?? aviso.dataInicio ?? aviso.inicioDataHora ?? aviso.data_inicio ?? '';
+            const fimBruto = aviso.fim ?? aviso.dataFim ?? aviso.fimDataHora ?? aviso.data_fim ?? '';
+
+            const inicioMs = interpretarDataHoraAviso(inicioBruto, false);
+            const fimMs = interpretarDataHoraAviso(fimBruto, true);
+
+            if (inicioMs !== null && agoraMs < inicioMs) return false;
+            if (fimMs !== null && agoraMs > fimMs) return false;
+
+            const texto = String(aviso.texto ?? aviso.mensagem ?? aviso.aviso ?? aviso.titulo ?? '').trim();
+            return texto.length > 0;
+        }
+
+        function obterUrlSeguraAviso(aviso) {
+            const urlBruta = String(aviso.linkUrl ?? aviso.url ?? aviso.link ?? '').trim();
+            if (!urlBruta) return '';
+            if (urlBruta.startsWith('/') || urlBruta.startsWith('#')) return urlBruta;
+            try {
+                const parsed = new URL(urlBruta, window.location.origin);
+                if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+                    return parsed.href;
+                }
+            } catch (_) {}
+            return '';
+        }
+
+        function escaparHtmlSimples(texto) {
+            return String(texto)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function renderizarFaixaAvisos() {
+            const faixa = document.getElementById('faixaAvisosTopo');
+            const conteudo = document.getElementById('faixaAvisosConteudo');
+            if (!faixa || !conteudo) return;
+
+            const agoraMs = Date.now();
+            const ativos = avisosCarregadosCache.filter(item => avisoEstaAtivoAgora(item, agoraMs));
+
+            if (ativos.length === 0) {
+                faixa.classList.remove('ativa');
+                conteudo.innerHTML = '';
+                atualizarAlturaFaixaAviso();
+                return;
+            }
+
+            // Exibe o aviso ativo mais recente (ou o primeiro válido)
+            const aviso = ativos[ativos.length - 1];
+            const etiqueta = String(aviso.etiqueta ?? aviso.tag ?? aviso.badge ?? aviso.titulo ?? '').trim();
+            const texto = String(aviso.texto ?? aviso.mensagem ?? aviso.aviso ?? '').trim();
+            const linkTexto = String(aviso.linkTexto ?? aviso.textoLink ?? aviso.cta ?? 'Saiba mais').trim();
+            const linkUrl = obterUrlSeguraAviso(aviso);
+
+            let html = '';
+            if (etiqueta) {
+                html += `<span class="faixa-aviso-etiqueta">${escaparHtmlSimples(etiqueta)}</span>`;
+            }
+            if (texto) {
+                html += `<span class="faixa-aviso-texto">${escaparHtmlSimples(texto)}</span>`;
+            }
+            if (linkUrl) {
+                const externo = linkUrl.startsWith('http');
+                const attrs = externo ? ' target="_blank" rel="noopener noreferrer"' : '';
+                html += `<a href="${escaparHtmlSimples(linkUrl)}"${attrs} class="faixa-aviso-link">${escaparHtmlSimples(linkTexto)} <i class="fas fa-arrow-right" style="font-size: 10px;"></i></a>`;
+            }
+
+            conteudo.innerHTML = html;
+            faixa.classList.add('ativa');
+            atualizarAlturaFaixaAviso();
+        }
+
+        async function carregarFaixaAvisos() {
+            let listaAvisos = [];
+            const dados = await obterDadosPublicos();
+
+            if (dados && Array.isArray(dados.avisos)) {
+                listaAvisos = dados.avisos;
+            } else if (dados && dados.aviso && typeof dados.aviso === 'object') {
+                listaAvisos = [dados.aviso];
+            } else {
+                listaAvisos = lerStorageJson(['fs_v8_avisos', 'fs_avisos', 'avisos_fs', 'fs_aviso_topo']);
+            }
+
+            avisosCarregadosCache = Array.isArray(listaAvisos) ? listaAvisos : [];
+            renderizarFaixaAvisos();
+        }
 
         function toggleMenuMobile() {
             const nav = document.getElementById('menuPrincipalNav');
@@ -926,6 +1169,7 @@
             if (icone) {
                 icone.className = nav.classList.contains('aberto') ? 'fas fa-times' : 'fas fa-bars';
             }
+            atualizarAlturaFaixaAviso();
         }
 
         function fecharMenuMobile() {
@@ -936,6 +1180,7 @@
                 const icone = btn ? btn.querySelector('i') : null;
                 if (icone) icone.className = 'fas fa-bars';
             }
+            atualizarAlturaFaixaAviso();
         }
 
         function toggleAreasMobile() {
@@ -1127,6 +1372,10 @@
             processarRotaAtual();
         });
 
+        window.addEventListener('resize', function() {
+            atualizarAlturaFaixaAviso();
+        });
+
         function processarRotaAtual() {
             let rawPath = decodeURIComponent(window.location.pathname);
             if (rawPath.length > 1 && rawPath.endsWith('/')) {
@@ -1252,6 +1501,7 @@
                     if (raw) {
                         const parsed = JSON.parse(raw);
                         if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+                        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) return [parsed];
                     }
                 } catch (_) {}
             }
@@ -1443,6 +1693,8 @@
         }
 
         window.addEventListener('DOMContentLoaded', function() {
+            carregarFaixaAvisos();
+            setInterval(renderizarFaixaAvisos, 30000);
             carregarPostsInstagram();
             processarRotaAtual();
         });

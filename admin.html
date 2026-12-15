@@ -1389,20 +1389,54 @@
                                 <div class="form-group" style="margin-top:14px;">
                                     <label>Texto do Aviso *</label>
                                     <div class="editor-word-toolbar aviso-editor-toolbar">
-                                        <div class="editor-toolbar-row">
-                                            <div class="editor-tool-group">
-                                                <button type="button" onclick="formatarAviso('bold')" title="Negrito"><b>B</b></button>
-                                                <button type="button" onclick="formatarAviso('italic')" title="Itálico"><i>I</i></button>
-                                                <button type="button" onclick="formatarAviso('underline')" title="Sublinhado"><u>U</u></button>
-                                                <button type="button" onclick="formatarAviso('insertUnorderedList')" title="Lista">☷ Lista</button>
-                                                <button type="button" onclick="inserirLinkAviso()" title="Inserir link em uma palavra">🔗 Link</button>
+                                        <div class="editor-toolbar-row editor-toolbar-base">
+                                            <div class="editor-tool-group editor-tool-selects">
+                                                <label class="editor-control"><span>Fonte</span>
+                                                    <select id="avisoFonte" onchange="formatarAvisoValor('fontName', this.value)" title="Fonte da letra">
+                                                        <option value="Montserrat">Montserrat</option><option value="Arial">Arial</option><option value="Times New Roman">Times New Roman</option><option value="Georgia">Georgia</option><option value="Playfair Display">Playfair Display</option><option value="Cinzel">Cinzel</option>
+                                                    </select>
+                                                </label>
+                                                <label class="editor-control"><span>Tamanho</span>
+                                                    <select id="avisoTamanho" onchange="formatarAvisoValor('fontSize', this.value)" title="Tamanho da letra">
+                                                        <option value="2">12px</option><option value="3" selected>14px</option><option value="4">16px</option><option value="5">18px</option><option value="6">24px</option><option value="7">32px</option>
+                                                    </select>
+                                                </label>
                                             </div>
                                             <div class="editor-tool-group">
-                                                <button type="button" onclick="inserirEmojiAviso('📢')">📢</button>
-                                                <button type="button" onclick="inserirEmojiAviso('⚖️')">⚖️</button>
-                                                <button type="button" onclick="inserirEmojiAviso('📅')">📅</button>
-                                                <button type="button" onclick="inserirEmojiAviso('✨')">✨</button>
-                                                <button type="button" onclick="inserirEmojiAviso('📌')">📌</button>
+                                                <button type="button" onmousedown="event.preventDefault()" onclick="formatarAviso('bold')" title="Negrito"><b>B</b></button>
+                                                <button type="button" onmousedown="event.preventDefault()" onclick="formatarAviso('italic')" title="Itálico"><i>I</i></button>
+                                                <button type="button" onmousedown="event.preventDefault()" onclick="formatarAviso('underline')" title="Sublinhado"><u>U</u></button>
+                                                <button type="button" onmousedown="event.preventDefault()" onclick="formatarAviso('insertUnorderedList')" title="Lista">☷ Lista</button>
+                                                <button type="button" onmousedown="event.preventDefault()" onclick="inserirLinkAviso()" title="Inserir link em uma palavra">↗ Link</button>
+                                            </div>
+                                        </div>
+                                        <details class="editor-toolbar-more" open>
+                                            <summary>Cores do texto e realce <span>· Paleta do escritório</span></summary>
+                                            <div class="editor-toolbar-more-content">
+                                                <div class="editor-tool-group" aria-label="Cor do texto">
+                                                    <span class="editor-tool-label">Texto</span>
+                                                    <button type="button" class="editor-cor-btn" style="--cor-amostra:#FFFFFF" onmousedown="event.preventDefault()" onclick="formatarAvisoValor('foreColor','#FFFFFF')" title="Branco"></button>
+                                                    <button type="button" class="editor-cor-btn" style="--cor-amostra:#C5A059" onmousedown="event.preventDefault()" onclick="formatarAvisoValor('foreColor','#C5A059')" title="Dourado"></button>
+                                                    <button type="button" class="editor-cor-btn" style="--cor-amostra:#C7D2E0" onmousedown="event.preventDefault()" onclick="formatarAvisoValor('foreColor','#C7D2E0')" title="Cinza suave"></button>
+                                                    <button type="button" class="editor-cor-btn" style="--cor-amostra:#FFE066" onmousedown="event.preventDefault()" onclick="formatarAvisoValor('foreColor','#FFE066')" title="Amarelo"></button>
+                                                    <label class="editor-color-picker-label"><span>Personalizada</span><input type="color" value="#C5A059" oninput="formatarAvisoValor('foreColor',this.value)"></label>
+                                                </div>
+                                                <div class="editor-tool-group" aria-label="Cor de realce">
+                                                    <span class="editor-tool-label">Realce</span>
+                                                    <button type="button" class="editor-fundo-limpar" onmousedown="event.preventDefault()" onclick="formatarAvisoValor('hiliteColor','transparent')">Sem fundo</button>
+                                                    <button type="button" class="editor-cor-btn editor-fundo-btn" style="--cor-amostra:#C5A059" onmousedown="event.preventDefault()" onclick="formatarAvisoValor('hiliteColor','#C5A059')" title="Fundo dourado"></button>
+                                                    <button type="button" class="editor-cor-btn editor-fundo-btn" style="--cor-amostra:#FFF3B0" onmousedown="event.preventDefault()" onclick="formatarAvisoValor('hiliteColor','#FFF3B0')" title="Fundo amarelo suave"></button>
+                                                    <button type="button" class="editor-cor-btn editor-fundo-btn" style="--cor-amostra:#1D3B66" onmousedown="event.preventDefault()" onclick="formatarAvisoValor('hiliteColor','#1D3B66')" title="Fundo azul-marinho"></button>
+                                                </div>
+                                            </div>
+                                        </details>
+                                        <div class="editor-toolbar-row" style="margin-top:8px">
+                                            <div class="editor-tool-group">
+                                                <button type="button" onmousedown="event.preventDefault()" onclick="inserirEmojiAviso('📢')">📢</button>
+                                                <button type="button" onmousedown="event.preventDefault()" onclick="inserirEmojiAviso('⚖️')">⚖️</button>
+                                                <button type="button" onmousedown="event.preventDefault()" onclick="inserirEmojiAviso('📅')">📅</button>
+                                                <button type="button" onmousedown="event.preventDefault()" onclick="inserirEmojiAviso('✨')">✨</button>
+                                                <button type="button" onmousedown="event.preventDefault()" onclick="inserirEmojiAviso('📌')">📌</button>
                                             </div>
                                         </div>
                                     </div>
@@ -3084,42 +3118,79 @@
         }
 
         function sanitizarHtmlAviso(html) {
-            const permitido = new Set(['B','STRONG','I','EM','U','BR','P','DIV','UL','OL','LI','A','SPAN']);
             const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
-            const limpar = (no) => {
-                [...no.childNodes].forEach(n => {
-                    if (n.nodeType === Node.COMMENT_NODE) { n.remove(); return; }
-                    if (n.nodeType !== Node.ELEMENT_NODE) return;
-                    if (!permitido.has(n.tagName)) {
-                        n.replaceWith(...n.childNodes);
-                        return;
-                    }
-                    [...n.attributes].forEach(attr => {
-                        if (n.tagName === 'A' && attr.name === 'href') {
-                            const u = normalizarUrlPublicacao(attr.value);
-                            if (u) n.setAttribute('href', u); else n.removeAttribute('href');
-                        } else if (n.tagName === 'A' && attr.name === 'target') {
-                            n.setAttribute('target', '_blank');
-                        } else if (n.tagName === 'A' && attr.name === 'rel') {
-                            n.setAttribute('rel', 'noopener noreferrer');
-                        } else n.removeAttribute(attr.name);
-                    });
-                    if (n.tagName === 'A' && n.getAttribute('href')) {
-                        n.setAttribute('target','_blank');
-                        n.setAttribute('rel','noopener noreferrer');
-                    }
-                    limpar(n);
+            const permitido = new Set(['B','STRONG','I','EM','U','BR','P','DIV','UL','OL','LI','A','SPAN']);
+            const limpar = (no) => [...no.childNodes].forEach(n => {
+                if (n.nodeType === Node.COMMENT_NODE) { n.remove(); return; }
+                if (n.nodeType !== Node.ELEMENT_NODE) return;
+                if (n.tagName === 'FONT') {
+                    const span = doc.createElement('span');
+                    if (n.getAttribute('face')) span.style.fontFamily = n.getAttribute('face');
+                    if (n.getAttribute('color') && /^(#[0-9a-f]{3,8}|[a-z]+)$/i.test(n.getAttribute('color'))) span.style.color = n.getAttribute('color');
+                    const sizes = {'1':'10px','2':'12px','3':'14px','4':'16px','5':'18px','6':'24px','7':'32px'};
+                    if (sizes[n.getAttribute('size')]) span.style.fontSize = sizes[n.getAttribute('size')];
+                    span.innerHTML = n.innerHTML; n.replaceWith(span); n = span;
+                }
+                if (!permitido.has(n.tagName)) { n.replaceWith(...n.childNodes); return; }
+                [...n.attributes].forEach(attr => {
+                    if (n.tagName === 'A' && attr.name === 'href') {
+                        const u = normalizarUrlPublicacao(attr.value); if (u) n.setAttribute('href',u); else n.removeAttribute('href');
+                    } else if (n.tagName === 'A' && attr.name === 'target') n.setAttribute('target','_blank');
+                    else if (n.tagName === 'A' && attr.name === 'rel') n.setAttribute('rel','noopener noreferrer');
+                    else if (n.tagName === 'SPAN' && attr.name === 'style') {
+                        const st = n.style; const safe = {};
+                        if (/^(#[0-9a-f]{3,8}|rgba?\([\d.,% ]+\)|[a-z]+)$/i.test(st.color || '')) safe.color = st.color;
+                        if (/^(#[0-9a-f]{3,8}|rgba?\([\d.,% ]+\)|[a-z]+)$/i.test(st.backgroundColor || '')) safe.backgroundColor = st.backgroundColor;
+                        if (/^(\d{1,2}(px|pt|em|rem|%)?)$/i.test(st.fontSize || '')) safe.fontSize = st.fontSize;
+                        if (/^[\w ,"'-]{1,60}$/.test(st.fontFamily || '')) safe.fontFamily = st.fontFamily;
+                        n.removeAttribute('style'); Object.entries(safe).forEach(([k,v]) => n.style[k] = v);
+                    } else n.removeAttribute(attr.name);
                 });
-            };
-            limpar(doc.body);
-            return doc.body.innerHTML;
+                if (n.tagName === 'A' && n.getAttribute('href')) { n.setAttribute('target','_blank'); n.setAttribute('rel','noopener noreferrer'); }
+                limpar(n);
+            });
+            limpar(doc.body); return doc.body.innerHTML;
         }
 
-        function formatarAviso(comando) {
-            document.getElementById('avisoTextoCompleto').focus();
-            document.execCommand(comando, false, null);
+        let selecaoAvisoSalva = null;
+        function salvarSelecaoAviso() {
+            const editor = document.getElementById('avisoTextoCompleto');
+            const sel = window.getSelection();
+            if (!editor || !sel || !sel.rangeCount) return;
+            const range = sel.getRangeAt(0);
+            if (editor.contains(range.commonAncestorContainer)) selecaoAvisoSalva = range.cloneRange();
+        }
+        function restaurarSelecaoAviso() {
+            const editor = document.getElementById('avisoTextoCompleto');
+            if (!editor) return;
+            editor.focus();
+            const sel = window.getSelection();
+            if (sel && selecaoAvisoSalva) {
+                try { sel.removeAllRanges(); sel.addRange(selecaoAvisoSalva); } catch (e) { selecaoAvisoSalva = null; }
+            }
+        }
+        function formatarAvisoValor(comando, valor) {
+            restaurarSelecaoAviso();
+            document.execCommand(comando, false, valor);
+            salvarSelecaoAviso();
             atualizarPreviaAviso();
         }
+        function aplicarTamanhoAviso(tamanho) {
+            restaurarSelecaoAviso();
+            const editor = document.getElementById('avisoTextoCompleto');
+            const sel = window.getSelection();
+            if (!editor || !sel || !sel.rangeCount || sel.isCollapsed || !editor.contains(sel.getRangeAt(0).commonAncestorContainer)) return;
+            const range = sel.getRangeAt(0);
+            const span = document.createElement('span'); span.style.fontSize = tamanho;
+            try { span.appendChild(range.extractContents()); range.insertNode(span); sel.removeAllRanges(); const r=document.createRange(); r.selectNodeContents(span); sel.addRange(r); salvarSelecaoAviso(); } catch(e) { document.execCommand('fontSize',false,'4'); }
+            atualizarPreviaAviso();
+        }
+        function formatarAviso(comando) { formatarAvisoValor(comando, null); }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const editorAviso = document.getElementById('avisoTextoCompleto');
+            if (editorAviso) { editorAviso.addEventListener('mouseup', salvarSelecaoAviso); editorAviso.addEventListener('keyup', salvarSelecaoAviso); }
+        });
 
         function inserirEmojiAviso(emoji) {
             const editor = document.getElementById('avisoTextoCompleto');

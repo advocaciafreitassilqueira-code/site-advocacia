@@ -92,6 +92,11 @@
             box-shadow:inset 0 0 10px rgba(197,160,89,.045);
         }
         .faixa-aviso-texto { color:var(--cor-branco); font-weight:400; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex:1 1 auto; }
+        .faixa-aviso-texto p,.faixa-aviso-texto div { display:inline; margin:0; }
+        .faixa-aviso-expandir { flex:0 0 auto; border:0; background:transparent; color:var(--cor-dourado); font-size:17px; line-height:1; padding:3px 5px; cursor:pointer; }
+        .faixa-avisos-conteudo.expandida { align-items:flex-start; flex-wrap:wrap; white-space:normal; }
+        .faixa-avisos-conteudo.expandida .faixa-aviso-texto { white-space:normal; overflow:visible; text-overflow:clip; flex-basis:100%; order:5; padding:5px 0 2px; }
+        .faixa-avisos-conteudo.expandida .faixa-aviso-expandir { transform:rotate(180deg); }
         .faixa-aviso-indicador { flex:0 0 auto; font-size:14px; line-height:1; margin-left:2px; }
         .faixa-avisos-topo .faixa-avisos-conteudo, .faixa-avisos-rodape .faixa-avisos-conteudo { width:100%; max-width:none; }
 
@@ -1188,22 +1193,32 @@
                 const limpar = (no) => [...no.childNodes].forEach(n => {
                     if (n.nodeType === Node.COMMENT_NODE) { n.remove(); return; }
                     if (n.nodeType !== Node.ELEMENT_NODE) return;
+                    if (n.tagName === 'FONT') {
+                        const span=doc.createElement('span');
+                        if(n.getAttribute('face')) span.style.fontFamily=n.getAttribute('face');
+                        if(n.getAttribute('color') && /^(#[0-9a-f]{3,8}|[a-z]+)$/i.test(n.getAttribute('color'))) span.style.color=n.getAttribute('color');
+                        const sizes={'1':'10px','2':'12px','3':'14px','4':'16px','5':'18px','6':'24px','7':'32px'};
+                        if(sizes[n.getAttribute('size')]) span.style.fontSize=sizes[n.getAttribute('size')];
+                        span.innerHTML=n.innerHTML; n.replaceWith(span); n=span;
+                    }
                     if (!permitido.has(n.tagName)) { n.replaceWith(...n.childNodes); return; }
                     [...n.attributes].forEach(attr => {
-                        if (n.tagName === 'A' && attr.name === 'href') {
-                            const seguro = obterUrlSeguraAviso({linkUrl:attr.value});
-                            if (seguro) n.setAttribute('href',seguro); else n.removeAttribute('href');
-                        } else if (n.tagName === 'A' && attr.name === 'target') n.setAttribute('target','_blank');
+                        if (n.tagName === 'A' && attr.name === 'href') { const safe=obterUrlSeguraAviso({linkUrl:attr.value}); if(safe)n.setAttribute('href',safe);else n.removeAttribute('href'); }
+                        else if (n.tagName === 'A' && attr.name === 'target') n.setAttribute('target','_blank');
                         else if (n.tagName === 'A' && attr.name === 'rel') n.setAttribute('rel','noopener noreferrer');
-                        else n.removeAttribute(attr.name);
+                        else if (n.tagName === 'SPAN' && attr.name === 'style') {
+                            const st=n.style, safe={};
+                            if (/^(#[0-9a-f]{3,8}|rgba?\([\d.,% ]+\)|[a-z]+)$/i.test(st.color||'')) safe.color=st.color;
+                            if (/^(#[0-9a-f]{3,8}|rgba?\([\d.,% ]+\)|[a-z]+)$/i.test(st.backgroundColor||'')) safe.backgroundColor=st.backgroundColor;
+                            if (/^(\d{1,2}(px|pt|em|rem|%)?)$/i.test(st.fontSize||'')) safe.fontSize=st.fontSize;
+                            if (/^[\w ,"'-]{1,60}$/.test(st.fontFamily||'')) safe.fontFamily=st.fontFamily;
+                            n.removeAttribute('style'); Object.entries(safe).forEach(([k,v])=>n.style[k]=v);
+                        } else n.removeAttribute(attr.name);
                     });
-                    if (n.tagName === 'A' && n.getAttribute('href')) {
-                        n.setAttribute('target','_blank'); n.setAttribute('rel','noopener noreferrer');
-                    }
+                    if (n.tagName === 'A' && n.getAttribute('href')) { n.setAttribute('target','_blank'); n.setAttribute('rel','noopener noreferrer'); }
                     limpar(n);
                 });
-                limpar(doc.body);
-                return doc.body.innerHTML;
+                limpar(doc.body); return doc.body.innerHTML;
             }
             return escaparHtmlSimples(aviso.textoCompleto ?? aviso.texto ?? aviso.mensagem ?? '').replace(/\n/g,'<br>');
         }
@@ -1214,6 +1229,15 @@
             return '';
         }
 
+
+        function alternarFaixaAviso(botao) {
+            const conteudo = botao?.closest('.faixa-avisos-conteudo');
+            if (!conteudo) return;
+            const expandida = conteudo.classList.toggle('expandida');
+            botao.setAttribute('aria-expanded', String(expandida));
+            botao.setAttribute('aria-label', expandida ? 'Recolher aviso' : 'Expandir aviso');
+            botao.textContent = expandida ? '⌃' : '⌄';
+        }
 
         function renderizarFaixaAvisos() {
             const topo = document.getElementById('faixaAvisosTopo');
@@ -1231,14 +1255,14 @@
             });
 
             const renderFaixa = (aviso) => {
+                const textoHtml = textoAvisoHtmlSeguro(aviso).replace(/<\/(p|div)>\s*<(p|div)[^>]*>/gi,' ').replace(/<(p|div)[^>]*>/gi,'').replace(/<\/(p|div)>/gi,' ');
                 const texto = String(aviso.textoCompleto || aviso.texto || aviso.mensagem || '').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim();
                 const url = obterUrlSeguraAviso(aviso);
                 const linkTexto = String(aviso.linkTexto || 'Saiba mais').trim();
-                const resumo = texto.length > 125 ? texto.slice(0,122).replace(/\s+\S*$/,'') + '…' : texto;
                 let html = `<strong class="faixa-aviso-titulo">${escaparHtmlSimples(aviso.titulo || '')}</strong>`;
-                if (resumo) html += `<span class="faixa-aviso-texto">${escaparHtmlSimples(resumo)}</span>`;
+                if (texto) html += `<span class="faixa-aviso-texto">${textoHtml || escaparHtmlSimples(texto)}</span>`;
                 if (url) html += `<a href="${escaparHtmlSimples(url)}" ${url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="faixa-aviso-link">${escaparHtmlSimples(linkTexto)}</a>`;
-                html += `<span class="faixa-aviso-indicador" aria-hidden="true">→</span>`;
+                html += `<button type="button" class="faixa-aviso-expandir" aria-label="Expandir aviso" aria-expanded="false" onclick="alternarFaixaAviso(this)">⌄</button>`;
                 return html;
             };
 

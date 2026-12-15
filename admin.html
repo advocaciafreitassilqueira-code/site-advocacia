@@ -1350,7 +1350,7 @@
                                 <div class="grid-duplo" style="gap: 14px;">
                                     <div class="form-group" style="margin-bottom: 0;">
                                         <label for="avisoExibicao">Modo de Exibição no Site *</label>
-                                        <select id="avisoExibicao" required>
+                                        <select id="avisoExibicao" required onchange="alternarCamposImagemAviso()">
                                             <option value="Topo do site">Barra no topo</option>
                                             <option value="Pop-up">Pop-up</option>
                                             <option value="Rodapé do site">Barra no rodapé</option>
@@ -1367,29 +1367,13 @@
                                     </div>
                                 </div>
 
-                                <div class="form-group" style="margin-top: 14px;">
-                                    <label for="avisoIconeSelecao">Ícone ou GIF do Aviso</label>
-                                    <select id="avisoIconeSelecao" onchange="alternarCampoGifAviso()">
-                                        <option value="📢">📢 Megafone (Padrão)</option>
-                                        <option value="⚖️">⚖️ Balança da Justiça</option>
-                                        <option value="📌">📌 Atenção / Fixado</option>
-                                        <option value="🕒">🕒 Horário / Plantão</option>
-                                        <option value="sem">Sem ícone</option>
-                                        <option value="gif">GIF personalizado (arquivo ou URL)</option>
-                                    </select>
-                                </div>
-
-                                <div id="boxGifAviso" style="display: none; margin-bottom: 14px; padding: 12px; background: #141926; border: 1px dashed rgba(197, 160, 89, 0.45); border-radius: 4px;">
-                                    <div class="form-group" style="margin-bottom: 10px;">
-                                        <label for="avisoGifArquivo">Enviar GIF do Computador / Celular</label>
-                                        <input type="file" id="avisoGifArquivo" accept="image/gif,image/*" onchange="processarUploadImagem(this, 'avisoGifBase64', 'previaAvisoGif')">
-                                    </div>
-                                    <div class="form-group" style="margin-bottom: 0;">
-                                        <label for="avisoGifUrl">Ou URL do GIF</label>
-                                        <input type="url" id="avisoGifUrl" placeholder="https://.../aviso.gif" oninput="atualizarPreviaGifUrl()">
-                                    </div>
-                                    <input type="hidden" id="avisoGifBase64" value="">
-                                    <img id="previaAvisoGif" class="preview-upload-img" alt="Prévia do GIF do aviso">
+                                <div id="boxImagemPopupAviso" class="form-group" style="margin-top:14px; padding:14px; background:#141926; border:1px solid rgba(197,160,89,.28); border-radius:4px;">
+                                    <label for="avisoImagemArquivo">Imagem do Pop-up (opcional, sem texto incorporado)</label>
+                                    <input type="file" id="avisoImagemArquivo" accept="image/png,image/jpeg,image/webp" onchange="processarUploadImagem(this, 'avisoImagemBase64', 'previaImagemAviso')">
+                                    <input type="url" id="avisoImagemUrl" placeholder="Ou informe a URL da imagem https://..." oninput="atualizarPreviaImagemAviso()" style="margin-top:8px">
+                                    <input type="hidden" id="avisoImagemBase64" value="">
+                                    <img id="previaImagemAviso" class="preview-upload-img" alt="Prévia da imagem do pop-up" style="display:none;max-width:100%;max-height:180px;object-fit:contain;margin-top:10px">
+                                    <small style="display:block;color:#9ca3af;margin-top:6px">Utilize uma imagem limpa, sem frases ou chamadas escritas. Ela será exibida no pop-up e como capa do informativo no Blog.</small>
                                 </div>
 
                                 <div class="grid-duplo" style="gap:14px; margin-top:14px;">
@@ -1422,8 +1406,8 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div id="avisoTextoCompleto" class="aviso-editor-conteudo" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Escreva o comunicado. Selecione uma palavra e use o botão Link para vinculá-la a uma página."></div>
-                                    <small style="display:block;color:#9ca3af;margin-top:5px;">Você pode formatar o texto, incluir emojis e transformar palavras selecionadas em links.</small>
+                                    <div id="avisoTextoCompleto" class="aviso-editor-conteudo" contenteditable="true" role="textbox" aria-multiline="true" data-placeholder="Escreva uma mensagem breve e objetiva. Selecione uma palavra e use o botão Link para vinculá-la a uma página."></div>
+                                    <small style="display:block;color:#9ca3af;margin-top:5px;">Use os recursos desta barra para formatar o texto, inserir emojis e adicionar links. Para topo e rodapé, prefira mensagens curtas.</small>
                                 </div>
                                 <div class="grid-duplo" style="gap:14px;">
                                     <div class="form-group" style="margin-bottom:0;">
@@ -3165,44 +3149,35 @@
             if (!destino) return;
             const editor = document.getElementById('avisoTextoCompleto');
             const html = editor ? sanitizarHtmlAviso(editor.innerHTML) : '';
-            const tipo = document.getElementById('avisoTipo')?.value || 'Comunicado';
             const titulo = document.getElementById('avisoTitulo')?.value || 'Título do aviso';
-            const icone = document.getElementById('avisoIconeSelecao')?.value || '📢';
-            const midia = icone === 'gif'
-                ? (document.getElementById('avisoGifBase64')?.value || document.getElementById('avisoGifUrl')?.value || '')
-                : (icone === 'sem' ? '' : icone);
-            const midiaHtml = midia && icone === 'gif'
-                ? `<img src="${escaparHtmlAdmin(midia)}" alt="GIF">`
-                : `<span style="font-size:18px;margin-right:7px">${escaparHtmlAdmin(midia)}</span>`;
-            destino.innerHTML = `<div style="border-left:3px solid #C5A059;padding:12px;background:#111722;border-radius:3px">
-                <div style="font-size:10px;color:#C5A059;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px">${escaparHtmlAdmin(tipo)}</div>
-                <div style="font-weight:700;color:#fff;margin-bottom:7px">${midiaHtml}${escaparHtmlAdmin(titulo)}</div>
+            const imagem = document.getElementById('avisoImagemBase64')?.value || document.getElementById('avisoImagemUrl')?.value || '';
+            const imagemHtml = imagem ? `<img src="${escaparHtmlAdmin(imagem)}" alt="Imagem ilustrativa" style="max-width:100%;max-height:170px;object-fit:cover;border-radius:3px;margin-bottom:10px">` : '';
+            destino.innerHTML = `<div style="border-left:3px solid #C5A059;padding:16px;background:#111722;border-radius:3px">
+                ${imagemHtml}<div style="display:inline-flex;align-items:center;justify-content:center;padding:4px 11px;border:1px solid rgba(197,160,89,.68);border-radius:3px;background:rgba(197,160,89,.07);color:#C5A059;font-size:10px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase;margin-bottom:10px">${escaparHtmlAdmin(titulo)}</div>
                 <div>${html || '<span style="color:#8993a3">O texto do aviso aparecerá aqui.</span>'}</div>
-                ${document.getElementById('avisoLinkUrl')?.value ? `<div style="margin-top:8px;color:#ddb972">↗ ${escaparHtmlAdmin(document.getElementById('avisoLinkTexto')?.value || 'Saiba mais')}</div>` : ''}
+                ${document.getElementById('avisoLinkUrl')?.value ? `<div style="margin-top:10px;color:#ddb972;font-weight:700">↗ ${escaparHtmlAdmin(document.getElementById('avisoLinkTexto')?.value || 'Saiba mais')}</div>` : ''}
             </div>`;
         }
 
+        function alternarCamposImagemAviso() {
+            const modo = document.getElementById('avisoExibicao')?.value;
+            const box = document.getElementById('boxImagemPopupAviso');
+            if (box) box.style.display = (modo === 'Pop-up' || modo === 'Página interna / Blog') ? 'block' : 'none';
+        }
+
+        function atualizarPreviaImagemAviso() {
+            const url = normalizarUrlPublicacao(document.getElementById('avisoImagemUrl')?.value || '');
+            const img = document.getElementById('previaImagemAviso');
+            if (!img) return;
+            if (url) { document.getElementById('avisoImagemBase64').value = url; img.src = url; img.style.display = 'block'; }
+            else { img.src = ''; img.style.display = 'none'; }
+            atualizarPreviaAviso();
+        }
+
         document.addEventListener('input', function(e) {
-            if (e.target && ['avisoTextoCompleto','avisoTitulo','avisoLinkUrl','avisoLinkTexto','avisoTipo'].includes(e.target.id)) atualizarPreviaAviso();
+            if (e.target && ['avisoTextoCompleto','avisoTitulo','avisoLinkUrl','avisoLinkTexto','avisoTipo','avisoImagemUrl'].includes(e.target.id)) atualizarPreviaAviso();
         });
 
-        function alternarCampoGifAviso() {
-            const modo = document.getElementById('avisoIconeSelecao').value;
-            const boxGif = document.getElementById('boxGifAviso');
-            if (!boxGif) return;
-            boxGif.style.display = (modo === 'gif') ? 'block' : 'none';
-        }
-
-        function atualizarPreviaGifUrl() {
-            const url = normalizarUrlPublicacao(document.getElementById('avisoGifUrl').value);
-            const img = document.getElementById('previaAvisoGif');
-            if (!img) return;
-            if (url) {
-                document.getElementById('avisoGifBase64').value = url;
-                img.src = url;
-                img.style.display = 'block';
-            }
-        }
 
         function abrirFormularioAviso() {
             limparFormAviso();
@@ -3221,18 +3196,17 @@
             document.getElementById('avisoArea').value = 'Geral';
             document.getElementById('avisoExibicao').value = 'Topo do site';
             document.getElementById('avisoStatus').value = 'Publicado';
-            document.getElementById('avisoIconeSelecao').value = '📢';
-            document.getElementById('avisoGifBase64').value = '';
-            document.getElementById('avisoGifUrl').value = '';
+            document.getElementById('avisoImagemBase64').value = '';
+            document.getElementById('avisoImagemUrl').value = '';
+            const imagemPreview = document.getElementById('previaImagemAviso');
+            if (imagemPreview) { imagemPreview.src = ''; imagemPreview.style.display = 'none'; }
             document.getElementById('avisoInicio').value = '';
             document.getElementById('avisoFim').value = '';
             document.getElementById('avisoLinkUrl').value = '';
             document.getElementById('avisoLinkTexto').value = '';
             document.getElementById('avisoTextoCompleto').innerHTML = '';
+            alternarCamposImagemAviso();
             atualizarPreviaAviso();
-            const img = document.getElementById('previaAvisoGif');
-            if (img) { img.src = ''; img.style.display = 'none'; }
-            alternarCampoGifAviso();
         }
 
         function editarAviso(id) {
@@ -3251,23 +3225,16 @@
             document.getElementById('avisoTitulo').value = a.titulo || '';
             document.getElementById('avisoExibicao').value = a.exibicao || 'Topo do site';
             document.getElementById('avisoStatus').value = a.status || 'Publicado';
-            document.getElementById('avisoTextoCompleto').value = a.textoCompleto || '';
+            alternarCamposImagemAviso();
+            document.getElementById('avisoTextoCompleto').innerHTML = a.textoHtml || a.textoCompleto || '';
 
-            const tipoIcone = a.iconeTipo || '📢';
-            document.getElementById('avisoIconeSelecao').value = tipoIcone;
-            alternarCampoGifAviso();
-
-            const gifSrc = a.gifUrl || a.gifBase64 || '';
-            document.getElementById('avisoGifBase64').value = a.gifBase64 || gifSrc || '';
-            document.getElementById('avisoGifUrl').value = a.gifUrl || '';
-            const img = document.getElementById('previaAvisoGif');
-            if (tipoIcone === 'gif' && gifSrc && img) {
-                img.src = gifSrc;
-                img.style.display = 'block';
-            } else if (img) {
-                img.src = '';
-                img.style.display = 'none';
-            }
+            const imagemSalva = a.imagemBase64 || a.imagemUrl || '';
+            document.getElementById('avisoImagemBase64').value = imagemSalva;
+            document.getElementById('avisoImagemUrl').value = a.imagemUrl || '';
+            const img = document.getElementById('previaImagemAviso');
+            if (imagemSalva && img) { img.src = imagemSalva; img.style.display = 'block'; }
+            else if (img) { img.src = ''; img.style.display = 'none'; }
+            atualizarPreviaAviso();
             voltarAoTopo();
         }
 
@@ -3283,15 +3250,15 @@
             const titulo = document.getElementById('avisoTitulo').value.trim();
             const exibicao = document.getElementById('avisoExibicao').value;
             const status = document.getElementById('avisoStatus').value;
-            const iconeTipo = document.getElementById('avisoIconeSelecao').value;
+            const imagemDigitada = document.getElementById('avisoImagemBase64').value || document.getElementById('avisoImagemUrl').value || '';
+            const imagemUrlDigitada = normalizarUrlPublicacao(document.getElementById('avisoImagemUrl').value || '');
             const textoHtml = sanitizarHtmlAviso(document.getElementById('avisoTextoCompleto').innerHTML);
             const textoCompleto = (document.getElementById('avisoTextoCompleto').innerText || '').trim();
             const inicio = document.getElementById('avisoInicio').value;
             const fim = document.getElementById('avisoFim').value;
             const linkUrl = normalizarUrlPublicacao(document.getElementById('avisoLinkUrl').value);
             const linkTexto = document.getElementById('avisoLinkTexto').value.trim();
-            const gifUrlDigitada = normalizarUrlPublicacao(document.getElementById('avisoGifUrl').value);
-            const gifBase64Digitado = document.getElementById('avisoGifBase64').value || '';
+
 
             if (!titulo || !textoCompleto) {
                 alert('Preencha o título e o texto completo do aviso.');
@@ -3321,9 +3288,7 @@
                 }
             }
 
-            const gifFinal = iconeTipo === 'gif'
-                ? await comprimirDataUrlImagem(gifBase64Digitado || gifUrlDigitada || (existente ? (existente.gifBase64 || existente.gifUrl || '') : ''))
-                : '';
+            const imagemFinal = imagemDigitada ? await comprimirDataUrlImagem(imagemDigitada) : (existente?.imagemBase64 || '');
 
             const iso = existente?.dataIso || obterDataAtualISO();
             const registro = {
@@ -3339,10 +3304,8 @@
                 linkUrl,
                 linkTexto,
                 textoHtml,
-                iconeTipo,
-                iconeEmoji: (iconeTipo !== 'sem' && iconeTipo !== 'gif') ? iconeTipo : '',
-                gifUrl: gifUrlDigitada,
-                gifBase64: gifFinal,
+                imagemUrl: imagemUrlDigitada,
+                imagemBase64: imagemFinal,
                 textoCompleto,
                 resumo: textoCompleto,
                 data: existente?.data || formatarDataBr(iso),
@@ -3375,15 +3338,8 @@
         }
 
         function renderizarMidiaAviso(aviso) {
-            if (aviso.iconeTipo === 'gif') {
-                const src = aviso.gifBase64 || aviso.gifUrl || '';
-                if (src) {
-                    return `<img src="${src}" alt="GIF do aviso" style="max-width:72px; max-height:48px; object-fit:contain; border-radius:4px; vertical-align:middle; margin-right:6px;">`;
-                }
-                return '';
-            }
-            if (aviso.iconeTipo === 'sem') return '';
-            return `<span style="font-size:15px;">${aviso.iconeEmoji || '📢'}</span>`;
+            const src = aviso.imagemBase64 || aviso.imagemUrl || '';
+            return src ? `<img src="${escaparHtmlAdmin(src)}" alt="Imagem do aviso" style="max-width:58px;max-height:42px;object-fit:cover;border-radius:3px;vertical-align:middle">` : '';
         }
 
         function renderizarAbaAvisos() {

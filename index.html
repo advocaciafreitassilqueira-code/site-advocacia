@@ -95,6 +95,40 @@
             border-bottom-color: var(--cor-dourado-hover);
         }
 
+
+        /* AVISOS: POP-UP, RODAPÉ E INFORMATIVOS NO BLOG */
+        .aviso-popup-overlay { display:none; position:fixed; inset:0; z-index:13000; background:rgba(0,0,0,.78); align-items:center; justify-content:center; padding:20px; }
+        .aviso-popup-overlay.ativo { display:flex; }
+        .aviso-popup-card { width:min(560px,100%); max-height:85vh; overflow:auto; background:#141414; border:1px solid rgba(197,160,89,.65); border-radius:6px; box-shadow:0 20px 70px rgba(0,0,0,.75); padding:28px; position:relative; }
+        .aviso-popup-fechar { position:absolute; top:10px; right:12px; border:1px solid rgba(197,160,89,.4); background:#0c0c0c; color:#C5A059; width:32px; height:32px; cursor:pointer; border-radius:3px; }
+        .aviso-popup-tipo { color:#C5A059; font-size:10px; text-transform:uppercase; letter-spacing:2px; margin-bottom:8px; }
+        .aviso-popup-titulo { color:#fff; font:600 21px/1.35 'Cinzel',serif; margin:0 35px 14px 0; }
+        .aviso-popup-texto { color:#ddd; font-size:13px; line-height:1.8; overflow-wrap:anywhere; }
+        .aviso-popup-texto a, .aviso-blog-card a { color:#ddb972; text-decoration:underline; }
+        .aviso-popup-midia { margin-bottom:10px; font-size:23px; }
+        .aviso-popup-midia img { max-width:100px; max-height:70px; object-fit:contain; vertical-align:middle; }
+        .aviso-popup-link { display:inline-block; margin-top:14px; color:#C5A059!important; font-size:12px; font-weight:700; }
+        .faixa-avisos-rodape { display:none; position:fixed; bottom:0; left:0; right:0; z-index:1050; background:linear-gradient(90deg,#0c0c0c,#191919,#0c0c0c); border-top:1px solid rgba(197,160,89,.5); padding:10px 55px; box-shadow:0 -4px 18px rgba(0,0,0,.5); text-align:center; }
+        .faixa-avisos-rodape.ativa { display:block; }
+        .faixa-avisos-rodape .faixa-avisos-conteudo { margin:auto; }
+        body.com-aviso-rodape { padding-bottom:64px; }
+        body.com-aviso-rodape .btn-wpp-float { bottom:76px; }
+        .faixa-aviso-texto a { color:#ddb972; text-decoration:underline; text-underline-offset:2px; }
+        .avisos-blog-container { display:none; max-width:1300px; margin:0 auto 28px; padding:0 60px; }
+        .avisos-blog-container.ativo { display:block; }
+        .avisos-blog-titulo { color:#C5A059; font:600 18px 'Cinzel',serif; margin:0 0 12px; }
+        .avisos-blog-lista { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px; }
+        .aviso-blog-card { background:rgba(20,20,20,.95); border:1px solid rgba(197,160,89,.35); border-left:3px solid #C5A059; padding:16px 18px; border-radius:3px; }
+        .aviso-blog-card .tipo { color:#C5A059; font-size:10px; text-transform:uppercase; letter-spacing:1px; margin-bottom:5px; }
+        .aviso-blog-card h3 { color:#fff; font:600 15px 'Montserrat',sans-serif; letter-spacing:0; margin:0 0 8px; }
+        .aviso-blog-card .texto { color:#ccc; font-size:12px; line-height:1.7; }
+        .aviso-blog-card .midia { font-size:18px; margin-bottom:6px; }
+        @media(max-width:768px) {
+            .faixa-avisos-rodape { padding:8px 12px; }
+            .avisos-blog-container { padding:0 18px; }
+            .aviso-popup-card { padding:22px 18px; }
+        }
+
         /* MENU FIXO NO TOPO (DESKTOP ORIGINAL) */
         header {
             position: fixed; top: var(--altura-faixa-aviso, 0px); left: 0; width: 100%; background-color: rgba(12, 12, 12, 0.95);
@@ -684,6 +718,19 @@
     <div id="faixaAvisosTopo" class="faixa-avisos-topo" role="region" aria-label="Avisos importantes">
         <div id="faixaAvisosConteudo" class="faixa-avisos-conteudo"></div>
     </div>
+    <div id="faixaAvisosRodape" class="faixa-avisos-rodape" role="region" aria-label="Avisos importantes no rodapé">
+        <div id="faixaAvisosRodapeConteudo" class="faixa-avisos-conteudo"></div>
+    </div>
+    <div id="avisoPopupOverlay" class="aviso-popup-overlay" role="dialog" aria-modal="true" aria-labelledby="avisoPopupTitulo" onclick="fecharPopupAvisoBackdrop(event)">
+        <div class="aviso-popup-card">
+            <button type="button" class="aviso-popup-fechar" aria-label="Fechar aviso" onclick="fecharPopupAviso()">✕</button>
+            <div id="avisoPopupMidia" class="aviso-popup-midia"></div>
+            <div id="avisoPopupTipo" class="aviso-popup-tipo"></div>
+            <h2 id="avisoPopupTitulo" class="aviso-popup-titulo"></h2>
+            <div id="avisoPopupTexto" class="aviso-popup-texto"></div>
+            <a id="avisoPopupLink" class="aviso-popup-link" style="display:none" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+    </div>
 
     <!-- MENU FIXO NO TOPO -->
     <header>
@@ -820,6 +867,11 @@
     <!-- 🗂️ TELA DEDICADA DO BLOG -->
     <div id="secaoBlogCompleta">
         <div class="blog-container-principal">
+            <div id="avisosBlogContainer" class="avisos-blog-container">
+                <h2 class="avisos-blog-titulo">Comunicados e Informativos</h2>
+                <div id="avisosBlogLista" class="avisos-blog-lista"></div>
+            </div>
+
             
             <!-- LISTA DOS CARDS DO BLOG -->
             <div id="visaoListaBlog">
@@ -1066,8 +1118,7 @@
         function avisoEstaAtivoAgora(aviso, agoraMs) {
             if (!aviso || typeof aviso !== 'object') return false;
             if (aviso.ativo === false || aviso.enabled === false) return false;
-            if (aviso.status && String(aviso.status).toLowerCase() === 'inativo') return false;
-            if (aviso.status && String(aviso.status).toLowerCase() === 'rascunho') return false;
+            if (aviso.status && String(aviso.status).toLowerCase() !== 'publicado') return false;
 
             const inicioBruto = aviso.inicio ?? aviso.dataInicio ?? aviso.inicioDataHora ?? aviso.data_inicio ?? '';
             const fimBruto = aviso.fim ?? aviso.dataFim ?? aviso.fimDataHora ?? aviso.data_fim ?? '';
@@ -1078,7 +1129,7 @@
             if (inicioMs !== null && agoraMs < inicioMs) return false;
             if (fimMs !== null && agoraMs > fimMs) return false;
 
-            const texto = String(aviso.texto ?? aviso.mensagem ?? aviso.aviso ?? aviso.titulo ?? '').trim();
+            const texto = String(aviso.textoCompleto ?? aviso.texto ?? aviso.mensagem ?? aviso.aviso ?? aviso.titulo ?? '').trim();
             return texto.length > 0;
         }
 
@@ -1104,44 +1155,122 @@
                 .replace(/'/g, '&#39;');
         }
 
+        function textoAvisoHtmlSeguro(aviso) {
+            const html = String(aviso.textoHtml || '').trim();
+            if (html) {
+                const doc = new DOMParser().parseFromString(html, 'text/html');
+                const permitido = new Set(['B','STRONG','I','EM','U','BR','P','DIV','UL','OL','LI','A','SPAN']);
+                const limpar = (no) => [...no.childNodes].forEach(n => {
+                    if (n.nodeType === Node.COMMENT_NODE) { n.remove(); return; }
+                    if (n.nodeType !== Node.ELEMENT_NODE) return;
+                    if (!permitido.has(n.tagName)) { n.replaceWith(...n.childNodes); return; }
+                    [...n.attributes].forEach(attr => {
+                        if (n.tagName === 'A' && attr.name === 'href') {
+                            const seguro = obterUrlSeguraAviso({linkUrl:attr.value});
+                            if (seguro) n.setAttribute('href',seguro); else n.removeAttribute('href');
+                        } else if (n.tagName === 'A' && attr.name === 'target') n.setAttribute('target','_blank');
+                        else if (n.tagName === 'A' && attr.name === 'rel') n.setAttribute('rel','noopener noreferrer');
+                        else n.removeAttribute(attr.name);
+                    });
+                    if (n.tagName === 'A' && n.getAttribute('href')) {
+                        n.setAttribute('target','_blank'); n.setAttribute('rel','noopener noreferrer');
+                    }
+                    limpar(n);
+                });
+                limpar(doc.body);
+                return doc.body.innerHTML;
+            }
+            return escaparHtmlSimples(aviso.textoCompleto ?? aviso.texto ?? aviso.mensagem ?? '').replace(/\n/g,'<br>');
+        }
+
+        function midiaHtmlAviso(aviso) {
+            if (aviso.iconeTipo === 'gif') {
+                const src = String(aviso.gifBase64 || aviso.gifUrl || '');
+                if (/^(https?:|data:image\/)/i.test(src)) return `<img src="${escaparHtmlSimples(src)}" alt="Imagem do aviso">`;
+                return '';
+            }
+            const emoji = aviso.iconeEmoji || (aviso.iconeTipo && aviso.iconeTipo !== 'sem' && aviso.iconeTipo !== 'gif' ? aviso.iconeTipo : '');
+            return emoji ? `<span>${escaparHtmlSimples(emoji)}</span>` : '';
+        }
+
         function renderizarFaixaAvisos() {
-            const faixa = document.getElementById('faixaAvisosTopo');
-            const conteudo = document.getElementById('faixaAvisosConteudo');
-            if (!faixa || !conteudo) return;
+            const topo = document.getElementById('faixaAvisosTopo');
+            const topoConteudo = document.getElementById('faixaAvisosConteudo');
+            const rodape = document.getElementById('faixaAvisosRodape');
+            const rodapeConteudo = document.getElementById('faixaAvisosRodapeConteudo');
+            if (!topo || !topoConteudo) return;
 
             const agoraMs = Date.now();
             const ativos = avisosCarregadosCache.filter(item => avisoEstaAtivoAgora(item, agoraMs));
+            const porData = [...ativos].sort((a,b) => {
+                const da = Date.parse(a.atualizadoEm || a.dataIso || '') || 0;
+                const db = Date.parse(b.atualizadoEm || b.dataIso || '') || 0;
+                return da - db;
+            });
 
-            if (ativos.length === 0) {
-                faixa.classList.remove('ativa');
-                conteudo.innerHTML = '';
-                atualizarAlturaFaixaAviso();
-                return;
+            const renderFaixa = (aviso) => {
+                const etiqueta = String(aviso.tipoAviso || aviso.etiqueta || aviso.titulo || 'Comunicado').trim();
+                const texto = String(aviso.textoCompleto || aviso.texto || aviso.mensagem || '').trim();
+                const url = obterUrlSeguraAviso(aviso);
+                const linkTexto = String(aviso.linkTexto || 'Saiba mais').trim();
+                let html = `${midiaHtmlAviso(aviso)}<span class="faixa-aviso-etiqueta">${escaparHtmlSimples(etiqueta)}</span>`;
+                html += `<span class="faixa-aviso-texto">${textoAvisoHtmlSeguro(aviso)}</span>`;
+                if (url) html += `<a href="${escaparHtmlSimples(url)}" ${url.startsWith('http') ? 'target="_blank" rel="noopener noreferrer"' : ''} class="faixa-aviso-link">${escaparHtmlSimples(linkTexto)} <i class="fas fa-arrow-right" style="font-size:10px"></i></a>`;
+                return html;
+            };
+
+            const avisoTopo = porData.filter(a => (a.exibicao || 'Topo do site') === 'Topo do site').slice(-1)[0];
+            topoConteudo.innerHTML = avisoTopo ? renderFaixa(avisoTopo) : '';
+            topo.classList.toggle('ativa', !!avisoTopo);
+
+            const avisoRodape = porData.filter(a => a.exibicao === 'Rodapé do site').slice(-1)[0];
+            if (rodape && rodapeConteudo) {
+                rodapeConteudo.innerHTML = avisoRodape ? renderFaixa(avisoRodape) : '';
+                rodape.classList.toggle('ativa', !!avisoRodape);
+                document.body.classList.toggle('com-aviso-rodape', !!avisoRodape);
             }
 
-            // Exibe o aviso ativo mais recente (ou o primeiro válido)
-            const aviso = ativos[ativos.length - 1];
-            const etiqueta = String(aviso.etiqueta ?? aviso.tag ?? aviso.badge ?? aviso.titulo ?? '').trim();
-            const texto = String(aviso.texto ?? aviso.mensagem ?? aviso.aviso ?? '').trim();
-            const linkTexto = String(aviso.linkTexto ?? aviso.textoLink ?? aviso.cta ?? 'Saiba mais').trim();
-            const linkUrl = obterUrlSeguraAviso(aviso);
-
-            let html = '';
-            if (etiqueta) {
-                html += `<span class="faixa-aviso-etiqueta">${escaparHtmlSimples(etiqueta)}</span>`;
-            }
-            if (texto) {
-                html += `<span class="faixa-aviso-texto">${escaparHtmlSimples(texto)}</span>`;
-            }
-            if (linkUrl) {
-                const externo = linkUrl.startsWith('http');
-                const attrs = externo ? ' target="_blank" rel="noopener noreferrer"' : '';
-                html += `<a href="${escaparHtmlSimples(linkUrl)}"${attrs} class="faixa-aviso-link">${escaparHtmlSimples(linkTexto)} <i class="fas fa-arrow-right" style="font-size: 10px;"></i></a>`;
+            const blogAvisos = porData.filter(a => a.exibicao === 'Página interna / Blog');
+            const blogBox = document.getElementById('avisosBlogContainer');
+            const blogLista = document.getElementById('avisosBlogLista');
+            if (blogBox && blogLista) {
+                blogLista.innerHTML = blogAvisos.map(a => `
+                    <article class="aviso-blog-card">
+                        <div class="midia">${midiaHtmlAviso(a)}</div>
+                        <div class="tipo">${escaparHtmlSimples(a.tipoAviso || 'Informativo')}</div>
+                        <h3>${escaparHtmlSimples(a.titulo || '')}</h3>
+                        <div class="texto">${textoAvisoHtmlSeguro(a)}</div>
+                        ${obterUrlSeguraAviso(a) ? `<a href="${escaparHtmlSimples(obterUrlSeguraAviso(a))}" target="_blank" rel="noopener noreferrer">${escaparHtmlSimples(a.linkTexto || 'Saiba mais')}</a>` : ''}
+                    </article>`).join('');
+                blogBox.classList.toggle('ativo', blogAvisos.length > 0);
             }
 
-            conteudo.innerHTML = html;
-            faixa.classList.add('ativa');
+            // Exibe apenas um pop-up por sessão, evitando interromper repetidamente a navegação.
+            const popups = porData.filter(a => a.exibicao === 'Pop-up');
+            const popup = popups[popups.length - 1];
+            if (popup && !sessionStorage.getItem('fs_aviso_popup_' + popup.id)) {
+                document.getElementById('avisoPopupMidia').innerHTML = midiaHtmlAviso(popup);
+                document.getElementById('avisoPopupTipo').textContent = popup.tipoAviso || 'Comunicado';
+                document.getElementById('avisoPopupTitulo').textContent = popup.titulo || '';
+                document.getElementById('avisoPopupTexto').innerHTML = textoAvisoHtmlSeguro(popup);
+                const link = document.getElementById('avisoPopupLink');
+                const url = obterUrlSeguraAviso(popup);
+                link.style.display = url ? 'inline-block' : 'none';
+                link.href = url || '#';
+                link.textContent = popup.linkTexto || 'Saiba mais';
+                document.getElementById('avisoPopupOverlay').classList.add('ativo');
+                sessionStorage.setItem('fs_aviso_popup_' + popup.id, '1');
+            }
+
             atualizarAlturaFaixaAviso();
+        }
+
+        function fecharPopupAviso() {
+            const modal = document.getElementById('avisoPopupOverlay');
+            if (modal) modal.classList.remove('ativo');
+        }
+        function fecharPopupAvisoBackdrop(event) {
+            if (event && event.target && event.target.id === 'avisoPopupOverlay') fecharPopupAviso();
         }
 
         async function carregarFaixaAvisos() {

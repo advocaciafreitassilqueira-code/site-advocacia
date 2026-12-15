@@ -116,20 +116,25 @@
       "tipoAviso": "Destaque",
       "area": "Geral",
       "titulo": "Atenção: Alerta contra o Golpe do Falso Advogado",
-      "exibicao": "Página interna / Blog",
+      "exibicao": "Pop-up",
       "status": "Publicado",
+      "inicio": "",
+      "fim": "",
+      "linkUrl": "",
+      "linkTexto": "",
+      "textoHtml": "<div>Recebeu mensagem urgente de um <span>número desconhecido</span> com nossa foto alegando <span>audiência em cima da hora</span> ou pedindo <span>Pix para liberar seu processo</span>? <span>É golpe.<br><br></span></div><div>Não realize Pix ou transferências, não informe dados bancários, senhas, códigos recebidos por SMS ou informações da sua conta, e não compartilhe a tela do celular nem aceite chamadas de vídeo para mostrar aplicativos de banco ou validar dados.<br><br></div><div>Não responda ao contato suspeito e fale imediatamente com a nossa equipe pelo nosso único número&nbsp;<span>oficial de WhatsApp deste site</span>.</div>",
       "iconeTipo": "📢",
       "iconeEmoji": "📢",
       "gifUrl": "",
       "gifBase64": "",
-      "textoCompleto": "Criminosos estão usando fotos de advogados em números desconhecidos para cobrar falsas taxas judiciais.\n\nNunca pague valores antecipados para receber direitos ganhos na Justiça. Utilize apenas o WhatsApp e o telefone oficial informados nesta página.\n\nConfirme sempre pelo nosso WhatsApp / telefone oficial.",
-      "resumo": "Criminosos estão usando fotos de advogados em números desconhecidos para cobrar falsas taxas judiciais.\n\nNunca pague valores antecipados para receber direitos ganhos na Justiça. Utilize apenas o WhatsApp e o telefone oficial informados nesta página.\n\nConfirme sempre pelo nosso WhatsApp / telefone oficial.",
+      "textoCompleto": "Recebeu mensagem urgente de um número desconhecido com nossa foto alegando audiência em cima da hora ou pedindo Pix para liberar seu processo? É golpe.\n\n\nNão realize Pix ou transferências, não informe dados bancários, senhas, códigos recebidos por SMS ou informações da sua conta, e não compartilhe a tela do celular nem aceite chamadas de vídeo para mostrar aplicativos de banco ou validar dados.\n\n\nNão responda ao contato suspeito e fale imediatamente com a nossa equipe pelo nosso único número oficial de WhatsApp deste site.",
+      "resumo": "Recebeu mensagem urgente de um número desconhecido com nossa foto alegando audiência em cima da hora ou pedindo Pix para liberar seu processo? É golpe.\n\n\nNão realize Pix ou transferências, não informe dados bancários, senhas, códigos recebidos por SMS ou informações da sua conta, e não compartilhe a tela do celular nem aceite chamadas de vídeo para mostrar aplicativos de banco ou validar dados.\n\n\nNão responda ao contato suspeito e fale imediatamente com a nossa equipe pelo nosso único número oficial de WhatsApp deste site.",
       "data": "15/12/2026",
       "dataIso": "2026-12-15",
       "autor": "Stefania Freitas",
       "autorPerfil": "Master",
       "autorId": "u1",
-      "atualizadoEm": "15/12/2026 15:13"
+      "atualizadoEm": "15/12/2026 16:37"
     }
   ]
 }

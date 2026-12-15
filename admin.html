@@ -2165,7 +2165,6 @@
             if (st === 'Rascunho') {
                 btns.push(`<button type="button" class="btn-emoji" ${!pode ? 'disabled' : ''} onclick="alterarStatusPost('${tipo}', '${item.id}', 'Publicado')">🚀 <span>Publicar</span></button>`);
                 btns.push(`<button type="button" class="btn-emoji" ${!pode ? 'disabled' : ''} onclick="${acaoEditar}">✏️ <span>Editar</span></button>`);
-                btns.push(`<button type="button" class="btn-emoji" ${!pode ? 'disabled' : ''} onclick="excluirPost('${tipo}', '${item.id}')">🗑️ <span>Excluir</span></button>`);
             } else if (st === 'Publicado') {
                 btns.push(`<button type="button" class="btn-emoji" ${!pode ? 'disabled' : ''} onclick="alterarStatusPost('${tipo}', '${item.id}', 'Oculto')">🙈 <span>Ocultar</span></button>`);
                 btns.push(`<button type="button" class="btn-emoji" ${!pode ? 'disabled' : ''} onclick="${acaoEditar}">✏️ <span>Editar</span></button>`);
@@ -2173,6 +2172,8 @@
                 btns.push(`<button type="button" class="btn-emoji" ${!pode ? 'disabled' : ''} onclick="alterarStatusPost('${tipo}', '${item.id}', 'Publicado')">🚀 <span>Publicar</span></button>`);
                 btns.push(`<button type="button" class="btn-emoji" ${!pode ? 'disabled' : ''} onclick="${acaoEditar}">✏️ <span>Editar</span></button>`);
             }
+            // Exclusão disponível em qualquer status, respeitando as permissões do usuário.
+            btns.push(`<button type="button" class="btn-emoji btn-excluir-item" ${!pode ? 'disabled' : ''} onclick="excluirPost('${tipo}', '${item.id}')">🗑️ <span>Excluir</span></button>`);
             return `<div class="acoes-item">${btns.join('')}</div>`;
         }
 

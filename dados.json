@@ -146,13 +146,11 @@
       "status": "Publicado",
       "inicio": "",
       "fim": "",
-      "linkUrl": "",
-      "linkTexto": "",
-      "textoHtml": "<div>Recebeu mensagem urgente de um <span>número desconhecido</span> com nossa foto alegando <span>audiência em cima da hora</span> ou pedindo <span>Pix para liberar seu processo</span>? <span>É golpe.<br><br></span></div><div>Não realize Pix ou transferências, não informe dados bancários, senhas, códigos recebidos por SMS ou informações da sua conta, e não compartilhe a tela do celular nem aceite chamadas de vídeo para mostrar aplicativos de banco ou validar dados.<br><br></div><div>Não responda ao contato suspeito e fale imediatamente com a nossa equipe pelo nosso único número&nbsp;<span>oficial de WhatsApp deste site</span>.</div>",
-      "iconeTipo": "📢",
-      "iconeEmoji": "📢",
-      "gifUrl": "",
-      "gifBase64": "",
+      "linkUrl": "https://freitassilqueira.com.br/blog/golpe-falso-advogado",
+      "linkTexto": "Saiba mais.",
+      "textoHtml": "<div><span style=\"font-size: 16px; font-family: Montserrat;\"><b>Recebeu mensagem urgente</b> de um número desconhecido com nossa foto alegando audiência em cima da hora ou pedindo Pix para liberar seu processo? É golpe.<br><br></span></div><div><span style=\"font-size: 16px; font-family: Montserrat;\">Não realize Pix ou transferências, não informe dados bancários, senhas, códigos recebidos por SMS ou informações da sua conta, e não compartilhe a tela do celular nem aceite chamadas de vídeo para mostrar aplicativos de banco ou validar dados.<br><br></span></div><div><span style=\"font-size: 16px; font-family: Montserrat;\">Não responda ao contato suspeito e fale imediatamente com a nossa equipe pelo nosso único número&nbsp;oficial de WhatsApp deste site.&nbsp;</span></div>",
+      "imagemUrl": "",
+      "imagemBase64": "",
       "textoCompleto": "Recebeu mensagem urgente de um número desconhecido com nossa foto alegando audiência em cima da hora ou pedindo Pix para liberar seu processo? É golpe.\n\n\nNão realize Pix ou transferências, não informe dados bancários, senhas, códigos recebidos por SMS ou informações da sua conta, e não compartilhe a tela do celular nem aceite chamadas de vídeo para mostrar aplicativos de banco ou validar dados.\n\n\nNão responda ao contato suspeito e fale imediatamente com a nossa equipe pelo nosso único número oficial de WhatsApp deste site.",
       "resumo": "Recebeu mensagem urgente de um número desconhecido com nossa foto alegando audiência em cima da hora ou pedindo Pix para liberar seu processo? É golpe.\n\n\nNão realize Pix ou transferências, não informe dados bancários, senhas, códigos recebidos por SMS ou informações da sua conta, e não compartilhe a tela do celular nem aceite chamadas de vídeo para mostrar aplicativos de banco ou validar dados.\n\n\nNão responda ao contato suspeito e fale imediatamente com a nossa equipe pelo nosso único número oficial de WhatsApp deste site.",
       "data": "15/12/2026",
@@ -160,7 +158,7 @@
       "autor": "Stefania Freitas",
       "autorPerfil": "Master",
       "autorId": "u1",
-      "atualizadoEm": "15/12/2026 16:37"
+      "atualizadoEm": "15/12/2026 17:49"
     }
   ]
 }

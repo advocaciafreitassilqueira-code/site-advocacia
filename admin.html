@@ -1,614 +1,362 @@
 <!DOCTYPE html>
-<!-- Desenvolvido por Stefania Freitas | Freitas Silqueira Advocacia e Consultoria Jurídica -->
-<!-- site criado por @Stefania freitas -->
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="author" content="Stefania Freitas — Freitas Silqueira Advocacia">
-    <title>Painel Administrativo Blog · Freitas Silqueira</title>
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+    <title>Painel Administrativo · Freitas Silqueira Advocacia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-preto: #0b0d14;
-            --bg-marinho: #0f172a;
-            --bg-grafite: #141414;
-            --bg-grafite-claro: #1c1c1c;
+            --bg-preto: #090c14;
+            --bg-grafite: #101522;
+            --bg-grafite-claro: #171e30;
             --cor-dourado: #C5A059;
-            --cor-dourado-hover: #d8b56e;
-            --cor-texto: #d1d5db;
-            --cor-branco: #ffffff;
-            --cor-borda: #2a2f3d;
-            --cor-sucesso: #27ae60;
-            --cor-erro: #e74c3c;
+            --cor-dourado-hover: #ddb972;
+            --cor-branco: #F8FAFC;
+            --cor-borda: rgba(197, 160, 89, 0.28);
             --cor-aviso: #f39c12;
+            --cor-erro: #e74c3c;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; overflow-x: hidden; width: 100%; }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
         body {
-            font-family: 'Montserrat', sans-serif;
             background-color: var(--bg-preto);
-            color: var(--cor-texto);
-            line-height: 1.6;
-            overflow-x: hidden;
-            width: 100%;
-        }
-        h1, h2, h3, h4 {
-            font-family: 'Cinzel', serif;
             color: var(--cor-branco);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        h2, h3, h4 {
+            font-family: 'Cinzel', serif;
+            color: var(--cor-dourado);
             letter-spacing: 0.4px;
         }
 
         /* TELA DE LOGIN */
         #loginScreen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: radial-gradient(circle at top, #15223b 0%, var(--bg-preto) 70%);
+        }
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background-color: var(--bg-grafite);
+            border: 1px solid var(--cor-dourado);
+            border-radius: 8px;
+            padding: 28px 24px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+        }
+        .login-brand {
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-            background: linear-gradient(rgba(11, 13, 20, 0.88), rgba(11, 13, 20, 0.96)),
-                        url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
-        }
-        .login-card {
-            background-color: var(--bg-grafite);
-            border: 1px solid var(--cor-dourado);
-            padding: 36px 30px;
-            width: 100%;
-            max-width: 450px;
-            border-radius: 6px;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.85);
-            text-align: center;
-        }
-        .login-brand {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
             margin-bottom: 12px;
         }
         .login-logo-img {
-            max-height: 68px;
-            width: auto;
-            max-width: 240px;
+            max-height: 58px;
+            max-width: 180px;
             object-fit: contain;
-            display: block;
         }
         .login-dra-foto-wrap {
             display: flex;
             justify-content: center;
-            margin: 4px 0 16px;
+            margin-bottom: 12px;
         }
         .login-dra-foto {
-            width: 92px;
-            height: 92px;
+            width: 78px;
+            height: 78px;
             border-radius: 50%;
             object-fit: cover;
-            object-position: center 25%;
             border: 2px solid var(--cor-dourado);
-            box-shadow: 0 4px 16px rgba(0,0,0,.35);
         }
-        .login-card h2 { font-size: 21px; margin-bottom: 6px; }
+        .login-card h2 {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
         .login-sub {
-            font-size: 11px;
-            color: var(--cor-dourado);
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            margin-bottom: 22px;
+            text-align: center;
+            font-size: 12px;
+            color: #9ca3af;
+            margin-bottom: 20px;
         }
-        .form-group { margin-bottom: 16px; text-align: left; }
+
+        /* FORMULÁRIOS E BOTÕES */
+        .form-group { margin-bottom: 14px; }
         .form-group label {
             display: block;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--cor-dourado);
-            margin-bottom: 6px;
+            font-size: 12px;
             font-weight: 600;
+            color: #e2e8f0;
+            margin-bottom: 6px;
         }
-        .form-group input, .form-group select, .form-group textarea {
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
             width: 100%;
+            padding: 10px 12px;
             background-color: var(--bg-preto);
-            border: 1px solid var(--cor-borda);
-            padding: 11px 13px;
+            border: 1px solid #334155;
+            border-radius: 4px;
             color: var(--cor-branco);
             font-family: 'Montserrat', sans-serif;
             font-size: 13px;
-            border-radius: 4px;
-            outline: none;
-            transition: border-color 0.25s;
         }
-        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
             border-color: var(--cor-dourado);
         }
-
         .btn-admin {
             background-color: var(--cor-dourado);
             color: var(--bg-preto);
             border: none;
-            padding: 10px 15px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: background 0.25s;
+            padding: 10px 16px;
             border-radius: 4px;
-            font-size: 11px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 12px;
+            cursor: pointer;
+            transition: background 0.2s;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
         }
         .btn-admin:hover { background-color: var(--cor-dourado-hover); }
-        .btn-admin-full { width: 100%; }
-
+        .btn-admin-full { width: 100%; padding: 12px; }
         .btn-secundario {
-            background-color: transparent;
-            border: 1px solid var(--cor-dourado);
-            color: var(--cor-dourado);
-            padding: 10px 15px;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: all 0.25s;
+            background-color: var(--bg-grafite-claro);
+            color: var(--cor-branco);
+            border: 1px solid var(--cor-borda);
+            padding: 9px 14px;
             border-radius: 4px;
-            font-size: 11px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 6px;
         }
-        .btn-secundario:hover { background-color: var(--cor-dourado); color: var(--bg-preto); }
-
-        /* BOTÕES SOLTOS DE EMOJI (+ E LUPA) EM DOURADO SEM QUADRO */
-        .btn-icone-dourado {
+        .btn-secundario:hover { border-color: var(--cor-dourado); }
+        .btn-mascara-senha {
             background: transparent;
-            border: none;
-            box-shadow: none;
-            padding: 2px 6px;
-            margin: 0;
-            cursor: pointer;
+            border: 1px solid rgba(197, 160, 89, 0.45);
             color: var(--cor-dourado);
-            font-size: 19px;
-            line-height: 1;
+            padding: 2px 7px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            margin-left: 6px;
+        }
+        .senha-celula-box {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
-            transition: color 0.2s, transform 0.2s, filter 0.2s;
-            filter: sepia(1) saturate(4) hue-rotate(5deg) brightness(1.05);
-        }
-        .btn-icone-dourado:hover {
-            color: var(--cor-dourado-hover);
-            transform: scale(1.12);
-            filter: sepia(1) saturate(5) hue-rotate(5deg) brightness(1.2);
+            gap: 6px;
+            font-size: 12px;
         }
 
-        /* CABEÇALHO FIXO SUPERIOR */
-        #adminPanel { display: none; min-height: 100vh; padding-top: 76px; padding-bottom: 84px; }
-
+        /* ESTRUTURA DO PAINEL */
+        #adminPanel { display: none; min-height: 100vh; padding-top: 72px; }
         .topbar-fixo {
             position: fixed;
             top: 0;
             left: 0;
             right: 0;
-            height: 70px;
-            background-color: rgba(11, 13, 20, 0.97);
-            border-bottom: 1px solid rgba(197, 160, 89, 0.45);
-            backdrop-filter: blur(8px);
-            z-index: 1200;
+            height: 72px;
+            background-color: var(--bg-grafite);
+            border-bottom: 1px solid var(--cor-borda);
             display: flex;
+            align-items: center;
             justify-content: space-between;
-            align-items: center;
-            padding: 0 22px;
-            gap: 14px;
-        }
-
-        .topbar-esquerda {
-            display: flex;
-            align-items: center;
+            padding: 0 20px;
+            z-index: 1200;
             gap: 12px;
-            min-width: 0;
         }
+        .topbar-esquerda { display: flex; align-items: center; gap: 12px; min-width: 0; }
         .btn-menu-mobile {
             display: none;
             background: var(--bg-grafite-claro);
-            border: 1px solid var(--cor-dourado);
+            border: 1px solid var(--cor-borda);
             color: var(--cor-dourado);
-            padding: 7px 10px;
+            width: 38px;
+            height: 38px;
             border-radius: 4px;
-            font-size: 14px;
+            font-size: 18px;
             cursor: pointer;
         }
-        .logo-topo-box {
-            height: 44px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-        .logo-topo-img {
-            max-height: 42px;
-            width: auto;
-            max-width: 140px;
-            object-fit: contain;
-            display: block;
-        }
+        .logo-topo-box { display: flex; align-items: center; }
+        .logo-topo-img { max-height: 44px; max-width: 130px; object-fit: contain; }
         .titulo-topo-painel {
             font-family: 'Cinzel', serif;
-            font-size: 14px;
-            font-weight: 700;
+            font-size: 13px;
             color: var(--cor-dourado);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-
-        .topbar-direita {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-shrink: 0;
-        }
-        .sessao-topo-texto {
-            font-size: 12px;
-            color: var(--cor-branco);
-            white-space: nowrap;
-        }
-        .sessao-topo-texto span.perfil-sep { color: var(--cor-dourado); margin: 0 6px; }
-        .sessao-topo-texto span.perfil-nome { color: var(--cor-dourado); font-weight: 600; }
-
+        .topbar-direita { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .sessao-topo-texto { font-size: 12px; color: #e2e8f0; }
+        .perfil-sep { margin: 0 6px; color: #64748b; }
+        .perfil-nome { color: var(--cor-dourado); font-weight: 700; }
         .btn-sair {
-            background: transparent;
-            border: 1px solid var(--cor-erro);
-            color: var(--cor-erro);
-            padding: 7px 13px;
-            cursor: pointer;
-            font-size: 11px;
-            text-transform: uppercase;
-            font-weight: 700;
+            background: rgba(231, 76, 60, 0.14);
+            border: 1px solid rgba(231, 76, 60, 0.45);
+            color: #ff8787;
+            padding: 7px 12px;
             border-radius: 4px;
-            transition: all 0.2s;
-            white-space: nowrap;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
         }
-        .btn-sair:hover { background: var(--cor-erro); color: #fff; }
+        .btn-sair:hover { background: rgba(231, 76, 60, 0.25); }
 
-        /* ESTRUTURA LATERAL ESQUERDA + CONTEÚDO */
-        .layout-principal {
-            display: flex;
-            min-height: calc(100vh - 76px);
-            position: relative;
-        }
-
+        .layout-principal { display: flex; min-height: calc(100vh - 72px); }
         .menu-lateral-esquerdo {
-            position: fixed;
-            top: 70px;
-            left: 0;
-            bottom: 0;
-            width: 255px;
-            background-color: var(--bg-marinho);
+            width: 245px;
+            background-color: var(--bg-grafite);
             border-right: 1px solid var(--cor-borda);
-            padding: 20px 14px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            z-index: 1050;
+            padding: 18px 12px;
+            position: fixed;
+            top: 72px;
+            bottom: 0;
+            left: 0;
             overflow-y: auto;
+            z-index: 1100;
             transition: transform 0.25s ease;
         }
         .menu-lateral-titulo {
             font-size: 10px;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.2px;
             color: #9ca3af;
-            padding: 0 8px 8px 8px;
-            border-bottom: 1px solid var(--cor-borda);
-            margin-bottom: 6px;
+            padding: 0 10px 10px;
+            font-weight: 700;
         }
         .nav-lateral-btn {
             width: 100%;
-            text-align: left;
-            background-color: transparent;
+            background: transparent;
             border: 1px solid transparent;
-            color: var(--cor-texto);
-            padding: 12px 14px;
+            color: #d1d5db;
+            padding: 11px 12px;
             border-radius: 5px;
+            text-align: left;
             font-family: 'Montserrat', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
+            font-size: 13px;
+            font-weight: 500;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
+            margin-bottom: 5px;
             transition: all 0.2s;
         }
         .nav-lateral-btn:hover {
-            background-color: rgba(197, 160, 89, 0.1);
-            border-color: rgba(197, 160, 89, 0.35);
+            background-color: var(--bg-grafite-claro);
             color: var(--cor-branco);
         }
         .nav-lateral-btn.ativa {
-            background-color: var(--cor-dourado);
-            color: var(--bg-preto);
+            background-color: rgba(197, 160, 89, 0.16);
+            border-color: rgba(197, 160, 89, 0.5);
+            color: var(--cor-dourado);
             font-weight: 700;
         }
 
         .conteudo-principal {
-            margin-left: 255px;
             flex: 1;
+            margin-left: 245px;
+            padding: 24px;
             min-width: 0;
-            padding: 24px 30px 40px 30px;
-            max-width: 1280px;
         }
+        .conteudo-aba { max-width: 1180px; margin: 0 auto; }
 
-        .admin-section {
-            background-color: var(--bg-grafite);
-            border: 1px solid var(--cor-borda);
-            padding: 22px;
-            border-radius: 6px;
-            margin-bottom: 24px;
-        }
-        .admin-section h3 {
-            margin-bottom: 12px;
-            font-size: 16px;
-            border-bottom: 1px solid var(--cor-borda);
-            padding-bottom: 10px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-        .admin-section h4 {
-            margin: 16px 0 10px 0;
-            font-size: 14px;
-            color: var(--cor-dourado);
-        }
-
-        /* OPÇÕES DE MÍDIA / EXIBIÇÃO NA ABA DE AVISOS */
-        .aviso-midia-opcoes {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 7px;
-            margin-top: 4px;
-        }
-        .btn-midia-aviso {
-            background-color: var(--bg-preto);
-            border: 1px solid var(--cor-borda);
-            color: var(--cor-branco);
-            padding: 7px 11px;
-            border-radius: 4px;
-            font-family: 'Montserrat', sans-serif;
-            font-size: 12px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .btn-midia-aviso:hover {
-            border-color: var(--cor-dourado);
-        }
-        .btn-midia-aviso.ativo {
-            background-color: rgba(197, 160, 89, 0.2);
-            border-color: var(--cor-dourado);
-            color: var(--cor-dourado);
-        }
-        .bloco-gif-aviso {
-            display: none;
-            margin-top: 10px;
-            padding: 12px;
-            background-color: var(--bg-grafite-claro);
-            border: 1px dashed rgba(197, 160, 89, 0.45);
-            border-radius: 4px;
-        }
-        .bloco-gif-aviso.visivel {
-            display: block;
-        }
-        .bloco-pagina-aviso {
-            display: none;
-            margin-top: 14px;
-            padding: 14px;
-            background-color: var(--bg-grafite-claro);
-            border: 1px solid rgba(197, 160, 89, 0.35);
-            border-radius: 4px;
-        }
-        .bloco-pagina-aviso.visivel {
-            display: block;
-        }
-        .previa-gif-pequena {
-            max-height: 34px;
-            max-width: 80px;
-            object-fit: cover;
-            border-radius: 3px;
-            vertical-align: middle;
-        }
-
-        /* BOAS-VINDAS E CAIXINHA EXPANSÍVEL QUEM ESTÁ ONLINE */
+        /* SEÇÕES E BOAS-VINDAS */
         .boas-vindas-box {
-            background: linear-gradient(135deg, rgba(197, 160, 89, 0.12), rgba(20, 20, 20, 0.96));
-            border: 1px solid rgba(197, 160, 89, 0.45);
+            background: linear-gradient(135deg, #131b2e 0%, var(--bg-grafite) 100%);
+            border: 1px solid var(--cor-borda);
             border-radius: 6px;
             padding: 20px 22px;
-            margin-bottom: 22px;
+            margin-bottom: 20px;
         }
-        .boas-vindas-box h2 { font-size: 21px; margin-bottom: 8px; }
-        .boas-vindas-box h2 span { color: var(--cor-dourado); }
-        .boas-vindas-box p { font-size: 13px; color: #e5e7eb; }
+        .boas-vindas-box h2 { font-size: 20px; margin-bottom: 6px; }
+        .boas-vindas-box p { font-size: 13px; color: #cbd5e1; }
         .link-guia-inline {
-            color: var(--cor-dourado);
-            font-weight: 700;
-            text-decoration: underline;
-            cursor: pointer;
             background: none;
             border: none;
+            color: var(--cor-dourado);
+            text-decoration: underline;
             font-family: inherit;
             font-size: inherit;
+            font-weight: 600;
+            cursor: pointer;
             padding: 0;
         }
 
         .caixinha-online-expansivel {
             margin-top: 14px;
-            background-color: var(--bg-preto);
             border: 1px solid rgba(197, 160, 89, 0.35);
             border-radius: 5px;
+            background-color: var(--bg-preto);
             overflow: hidden;
         }
         .caixinha-online-topo {
             width: 100%;
-            background: #12151f;
+            background: rgba(197, 160, 89, 0.08);
             border: none;
             color: var(--cor-branco);
-            padding: 11px 15px;
+            padding: 10px 14px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            cursor: pointer;
-            font-family: 'Montserrat', sans-serif;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 600;
+            cursor: pointer;
         }
-        .caixinha-online-topo:hover { background: #181d2b; }
-        .caixinha-online-corpo {
-            display: none;
-            padding: 12px 15px;
-            border-top: 1px solid var(--cor-borda);
-        }
+        .caixinha-online-corpo { display: none; padding: 12px 14px; }
         .caixinha-online-corpo.aberto { display: block; }
         .lista-online-chips { display: flex; flex-wrap: wrap; gap: 8px; }
         .chip-online {
-            background-color: var(--bg-grafite-claro);
-            border: 1px solid #374151;
-            padding: 5px 11px;
-            border-radius: 20px;
-            font-size: 11px;
-            color: var(--cor-branco);
+            background: var(--bg-grafite-claro);
+            border: 1px solid #334155;
+            padding: 6px 10px;
+            border-radius: 4px;
+            font-size: 12px;
         }
-        .chip-online small { color: var(--cor-dourado); margin-left: 4px; }
 
-        .grid-duplo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
-
-        /* FILTROS */
-        .barra-filtros {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 12px;
-            align-items: center;
-        }
-        .barra-filtros select, .barra-filtros input {
-            background-color: var(--bg-preto);
+        .admin-section {
+            background-color: var(--bg-grafite);
             border: 1px solid var(--cor-borda);
-            color: var(--cor-branco);
-            padding: 7px 10px;
-            font-size: 11px;
-            border-radius: 4px;
-            font-family: 'Montserrat', sans-serif;
+            border-radius: 6px;
+            padding: 20px 22px;
+            margin-bottom: 20px;
         }
-
-        .painel-filtro-agenda {
-            display: none;
-            margin-bottom: 14px;
-            padding: 14px;
-            background-color: #10131c;
-            border: 1px solid rgba(197, 160, 89, 0.45);
-            border-radius: 5px;
-        }
-        .painel-filtro-agenda.aberto { display: block; }
-        .grid-filtros-agenda {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-        .campos-periodo-agenda {
-            display: none;
-            flex-wrap: wrap;
-            gap: 10px;
-            align-items: center;
-            margin-top: 8px;
-            padding-top: 10px;
-            border-top: 1px solid var(--cor-borda);
-            font-size: 12px;
-        }
-        .campos-periodo-agenda.aberto { display: flex; }
-
-        /* CALENDÁRIO SEMANA ATUAL (SOMENTE 7 DIAS) */
-        .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
-        .cal-header h4 { margin: 0; font-size: 13px; color: var(--cor-dourado); }
-        .cal-grid-semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; text-align: center; }
-        .cal-dia-semana { font-size: 10px; font-weight: 700; color: var(--cor-dourado); text-transform: uppercase; padding: 4px 2px; }
-        .cal-dia {
-            background-color: var(--bg-preto);
-            border: 1px solid #262a36;
-            padding: 8px 4px;
-            border-radius: 4px;
-            font-size: 12px;
-            cursor: pointer;
-            min-height: 54px;
-            color: #e5e7eb;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            transition: all 0.2s;
-        }
-        .cal-dia:hover { border-color: var(--cor-dourado); }
-        .cal-dia.hoje { border-color: var(--cor-dourado); font-weight: 700; color: var(--cor-dourado); }
-        .cal-dia.selecionado { background-color: var(--cor-dourado); color: var(--bg-preto); font-weight: 700; }
-        .cal-badge-evento {
-            font-size: 9px;
-            font-weight: 700;
-            padding: 1px 6px;
-            border-radius: 8px;
-            background: rgba(39, 174, 96, 0.22);
-            color: #2ecc71;
-        }
-        .cal-dia.selecionado .cal-badge-evento {
-            background: rgba(11, 13, 20, 0.25);
-            color: var(--bg-preto);
-        }
-
-        /* FORMULÁRIO NOVO AGENDAMENTO / EDIÇÃO E GAVETA DO DIA */
-        .formulario-dia-agenda {
-            display: none;
-            margin-top: 14px;
-            background-color: #10131c;
-            border: 1px solid rgba(197, 160, 89, 0.45);
-            border-radius: 5px;
-            padding: 14px;
-        }
-        .formulario-dia-agenda.aberto { display: block; }
-
-        .detalhes-dia-selecionado {
-            display: none;
-            margin-top: 14px;
-            background-color: #10131c;
-            border: 1px solid rgba(197, 160, 89, 0.4);
-            border-radius: 5px;
-            padding: 14px;
-        }
-        .detalhes-dia-selecionado.aberto { display: block; }
-        .detalhes-dia-topo {
+        .admin-section > h3 {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 10px;
             flex-wrap: wrap;
-            margin-bottom: 10px;
-            padding-bottom: 8px;
+            gap: 10px;
+            font-size: 17px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
             border-bottom: 1px solid var(--cor-borda);
         }
-        .detalhes-dia-topo h4 {
-            margin: 0;
-            font-size: 14px;
-            color: var(--cor-dourado);
-        }
+        .grid-duplo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
 
-        /* LEMBRETES LIMPOS */
+        /* LEMBRETES */
         .lembrete-item-limpo {
             background-color: var(--bg-preto);
-            border: 1px solid var(--cor-borda);
-            border-left: 3px solid var(--cor-dourado);
+            border: 1px solid #263044;
             border-radius: 5px;
             margin-bottom: 10px;
             overflow: hidden;
@@ -617,158 +365,134 @@
             width: 100%;
             background: transparent;
             border: none;
-            padding: 11px 14px;
+            color: var(--cor-branco);
+            padding: 12px 14px;
             text-align: left;
             cursor: pointer;
-            color: var(--cor-branco);
-            font-family: 'Montserrat', sans-serif;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-        }
-        .lembrete-cabecalho-clicavel:hover { background-color: rgba(197, 160, 89, 0.06); }
-        .lembrete-linha-superior {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            font-size: 12px;
-            font-weight: 700;
-        }
-        .lembrete-resumo-linha {
-            font-size: 12px;
-            color: #d1d5db;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        .lembrete-gaveta-acoes {
-            display: none;
-            padding: 10px 14px 13px 14px;
-            border-top: 1px solid var(--cor-borda);
-            background-color: #111520;
-        }
-        .lembrete-gaveta-acoes.aberto { display: block; }
-        .lembrete-nota-exibida {
-            margin-bottom: 10px;
-            padding: 7px 10px;
-            background: var(--bg-preto);
-            border-left: 2px solid var(--cor-dourado);
-            font-size: 11px;
-            color: #e5e7eb;
-            border-radius: 2px;
-        }
-
-        /* CARDS ATUAIS VISÍVEIS NO SITE (MÁX. 3) EM LINHA ÚNICA */
-        .cards-linha-unica {
-            display: flex;
-            flex-wrap: nowrap;
-            gap: 14px;
-            overflow-x: auto;
-            margin-top: 12px;
-            padding-bottom: 4px;
-        }
-        .cards-linha-unica > .card-visivel-item {
-            flex: 1 1 0;
-            min-width: 240px;
-            max-width: calc(33.333% - 10px);
-            background-color: var(--bg-preto);
-            border: 1px solid var(--cor-borda);
-            border-top: 3px solid var(--cor-dourado);
-            border-radius: 5px;
-            padding: 14px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            gap: 10px;
-        }
-        .link-publicacao-card {
-            display: inline-block;
-            font-size: 11px;
-            color: var(--cor-dourado);
-            text-decoration: underline;
-            word-break: break-all;
-            margin: 4px 0 6px 0;
-        }
-        .link-publicacao-card:hover { color: var(--cor-dourado-hover); }
-        .link-imagem-card {
             display: block;
-            margin: 8px 0;
-            border-radius: 4px;
-            transition: opacity 0.2s, transform 0.2s;
+            font-family: 'Montserrat', sans-serif;
         }
-        .link-imagem-card:hover {
-            opacity: 0.92;
-            transform: scale(1.01);
-        }
+        .lembrete-cabecalho-clicavel:hover { background: rgba(197, 160, 89, 0.06); }
+        .lembrete-linha-superior { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; margin-bottom: 4px; }
+        .lembrete-resumo-linha { font-size: 13px; color: #e2e8f0; }
+        .lembrete-gaveta-acoes { display: none; padding: 10px 14px 14px; border-top: 1px solid #1e293b; background: #0d121d; }
+        .lembrete-gaveta-acoes.aberto { display: block; }
+        .lembrete-nota-exibida { font-size: 12px; color: #cbd5e1; margin-bottom: 10px; }
 
-        /* TABELAS (HISTÓRICO E MEMBROS) */
-        .tabela-responsiva {
-            width: 100%;
-            overflow-x: auto;
-            margin-top: 10px;
-            border: 1px solid var(--cor-borda);
-            border-radius: 5px;
-        }
-        table.tabela-historico {
-            width: 100%;
-            border-collapse: collapse;
-            background-color: var(--bg-preto);
-            font-size: 12px;
-        }
-        table.tabela-historico th {
-            background-color: #121622;
+        /* AGENDA SEMANAL */
+        .btn-icone-dourado {
+            background-color: var(--bg-grafite-claro);
+            border: 1px solid rgba(197, 160, 89, 0.5);
             color: var(--cor-dourado);
-            text-align: left;
-            padding: 10px 12px;
-            font-size: 11px;
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            border-bottom: 1px solid var(--cor-borda);
-            white-space: nowrap;
-        }
-        table.tabela-historico td {
-            padding: 10px 12px;
-            border-bottom: 1px solid #1f2433;
-            color: #e5e7eb;
-            vertical-align: middle;
-        }
-        table.tabela-historico tr:hover td { background-color: rgba(197, 160, 89, 0.04); }
-
-        .senha-celula-box {
+            width: 34px;
+            height: 34px;
+            border-radius: 4px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            font-family: monospace;
-            font-size: 12px;
+            justify-content: center;
         }
-        .btn-mascara-senha {
-            background: transparent;
-            border: none;
-            color: var(--cor-dourado);
+        .btn-icone-dourado:hover { background-color: rgba(197, 160, 89, 0.16); }
+        .painel-filtro-agenda {
+            display: none;
+            background: #0d121d;
+            border: 1px solid #2b354b;
+            border-radius: 5px;
+            padding: 14px;
+            margin-top: 10px;
+        }
+        .painel-filtro-agenda.aberto { display: block; }
+        .grid-filtros-agenda { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        .campos-periodo-agenda { display: none; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 12px; font-size: 12px; }
+        .campos-periodo-agenda.aberto { display: flex; }
+        .campos-periodo-agenda input { width: auto; padding: 7px 10px; background: var(--bg-preto); border: 1px solid #334155; color: var(--cor-branco); border-radius: 4px; }
+        .formulario-dia-agenda {
+            display: none;
+            background: #101624;
+            border: 1px solid var(--cor-dourado);
+            border-radius: 5px;
+            padding: 16px;
+            margin-top: 14px;
+        }
+        .formulario-dia-agenda.aberto { display: block; }
+        .cal-header h4 { font-size: 14px; color: #e2e8f0; }
+        .cal-grid-semana { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin-top: 10px; }
+        .cal-dia-semana { text-align: center; font-size: 11px; font-weight: 700; color: #9ca3af; padding: 4px 0; }
+        .cal-dia {
+            background-color: var(--bg-preto);
+            border: 1px solid #263044;
+            border-radius: 5px;
+            min-height: 58px;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
             cursor: pointer;
             font-size: 14px;
-            padding: 2px 4px;
-            line-height: 1;
-            transition: transform 0.15s;
+            font-weight: 600;
+            transition: all 0.2s;
         }
-        .btn-mascara-senha:hover {
-            transform: scale(1.15);
-            color: var(--cor-dourado-hover);
+        .cal-dia:hover { border-color: var(--cor-dourado); }
+        .cal-dia.hoje { border-color: #38bdf8; }
+        .cal-dia.selecionado { background-color: rgba(197, 160, 89, 0.18); border-color: var(--cor-dourado); color: var(--cor-dourado); }
+        .cal-badge-evento {
+            background-color: var(--cor-dourado);
+            color: var(--bg-preto);
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 6px;
+            border-radius: 999px;
+        }
+        .detalhes-dia-selecionado {
+            display: none;
+            margin-top: 14px;
+            background: #0d121d;
+            border: 1px solid var(--cor-borda);
+            border-radius: 5px;
+            padding: 14px;
+        }
+        .detalhes-dia-selecionado.aberto { display: block; }
+        .detalhes-dia-topo { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+        .detalhes-dia-topo h4 { margin: 0; font-size: 14px; }
+
+        /* TABELAS */
+        .tabela-responsiva { width: 100%; overflow-x: auto; margin-top: 10px; }
+        .tabela-historico { width: 100%; border-collapse: collapse; font-size: 12px; }
+        .tabela-historico th {
+            text-align: left;
+            padding: 10px 12px;
+            background-color: var(--bg-preto);
+            color: var(--cor-dourado);
+            border-bottom: 1px solid var(--cor-borda);
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .tabela-historico td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #1e293b;
+            color: #e2e8f0;
+            vertical-align: middle;
         }
 
-        /* ITENS E BOTÕES */
-        .lista-gerenciamento { margin-top: 12px; display: grid; gap: 11px; }
-        .item-gerenciado {
+        /* LISTAS E CARDS GERENCIADOS */
+        .lista-gerenciamento { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; margin-bottom: 18px; }
+        .cards-linha-unica { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 10px; }
+        .item-gerenciado, .card-visivel-item {
             background-color: var(--bg-preto);
-            border: 1px solid var(--cor-borda);
-            border-left: 3px solid var(--cor-dourado);
+            border: 1px solid #263044;
+            border-left: 4px solid var(--cor-dourado);
+            border-radius: 4px;
             padding: 14px 16px;
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             gap: 14px;
-            border-radius: 4px;
         }
+        .card-visivel-item { flex-direction: column; justify-content: space-between; }
         .item-gerenciado.rascunho { border-left-color: var(--cor-aviso); }
         .item-gerenciado.oculto { border-left-color: #6b7280; opacity: 0.88; }
         .item-info { flex: 1; min-width: 0; }
@@ -828,6 +552,13 @@
         }
         .item-resumo { font-size: 12px; color: #b5bcc7; margin-bottom: 5px; word-break: break-word; }
         .item-autor-data { font-size: 11px; color: #9ca3af; }
+        .link-publicacao-card {
+            display: inline-block;
+            color: var(--cor-dourado);
+            font-size: 12px;
+            word-break: break-all;
+            margin: 6px 0;
+        }
 
         .acoes-item { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex-shrink: 0; }
         .btn-emoji {
@@ -851,7 +582,7 @@
         }
         .btn-emoji:disabled { opacity: 0.35; cursor: not-allowed; }
 
-        /* EDITOR ESTILO WORD — BARRA COMPACTA E ORGANIZADA */
+        /* EDITOR ESTILO WORD */
         .editor-word-toolbar {
             display: flex;
             flex-direction: column;
@@ -898,11 +629,8 @@
             outline: none;
             overflow-y: auto;
         }
-
         .editor-word-area:focus { border-color: var(--cor-dourado); }
-
-        .editor-word-area > h2,
-        .editor-word-area h2 {
+        .editor-word-area > h2, .editor-word-area h2 {
             margin: 18px 0 10px;
             padding-bottom: 7px;
             color: var(--cor-dourado);
@@ -911,8 +639,7 @@
             line-height: 1.35;
             border-bottom: 1px solid rgba(197, 160, 89, 0.45);
         }
-        .editor-word-area > h3,
-        .editor-word-area h3 {
+        .editor-word-area > h3, .editor-word-area h3 {
             margin: 14px 0 7px;
             color: #e8d4aa;
             font-family: 'Playfair Display', serif;
@@ -929,19 +656,10 @@
             font-family: 'Playfair Display', serif;
             font-style: italic;
         }
-        .editor-word-area ul,
-        .editor-word-area ol { margin: 9px 0 9px 25px; padding-left: 14px; }
+        .editor-word-area ul, .editor-word-area ol { margin: 9px 0 9px 25px; padding-left: 14px; }
         .editor-word-area li { margin: 4px 0; }
-        .editor-word-area ul.lista-tracos-dourados {
-            margin-left: 0;
-            padding-left: 0;
-            list-style: none;
-        }
-        .editor-word-area ul.lista-tracos-dourados > li {
-            position: relative;
-            padding-left: 22px;
-            margin: 6px 0;
-        }
+        .editor-word-area ul.lista-tracos-dourados { margin-left: 0; padding-left: 0; list-style: none; }
+        .editor-word-area ul.lista-tracos-dourados > li { position: relative; padding-left: 22px; margin: 6px 0; }
         .editor-word-area ul.lista-tracos-dourados > li::before {
             content: "—";
             position: absolute;
@@ -950,11 +668,7 @@
             color: #C5A059;
             font-weight: 800;
         }
-        .editor-word-area hr {
-            border: 0;
-            border-top: 1px solid var(--cor-dourado);
-            margin: 18px 0;
-        }
+        .editor-word-area hr { border: 0; border-top: 1px solid var(--cor-dourado); margin: 18px 0; }
         .editor-word-area a { color: #d8b56e; text-decoration: underline; }
         @media (max-width: 720px) {
             .editor-toolbar-row { align-items: flex-start; }
@@ -962,6 +676,7 @@
             .editor-toolbar-hint { width: 100%; margin-left: 0; }
             .editor-control select { max-width: 100%; }
             .editor-toolbar-more-content { align-items: flex-start; flex-direction: column; }
+            .grid-filtros-agenda { grid-template-columns: 1fr; }
         }
 
         .preview-upload-img {
@@ -1016,7 +731,7 @@
             margin-bottom: 14px;
         }
 
-        /* BOTÃO FIXO VOLTAR AO TOPO (MENOR, APENAS EMOJI, SÓ APARECE AO ROLAR) */
+        /* BOTÃO FIXO VOLTAR AO TOPO */
         .btn-voltar-topo {
             display: none;
             position: fixed;
@@ -1037,13 +752,8 @@
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
             transition: transform 0.2s, background 0.2s;
         }
-        .btn-voltar-topo.visivel {
-            display: inline-flex;
-        }
-        .btn-voltar-topo:hover {
-            background-color: var(--cor-dourado-hover);
-            transform: translateY(-2px);
-        }
+        .btn-voltar-topo.visivel { display: inline-flex; }
+        .btn-voltar-topo:hover { background-color: var(--cor-dourado-hover); transform: translateY(-2px); }
 
         /* MODAL */
         .modal-backdrop {
@@ -1117,9 +827,8 @@
         }
     </style>
 </head>
-<body>
+    <body>
 
-    <!-- FALLBACK SVG CASO logosemfundo.png NÃO SEJA ENCONTRADO -->
     <template id="tmplLogoFallback">
         <svg width="32" height="32" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Freitas Silqueira Advocacia">
             <path d="M32 6L52 14V31C52 44.5 43.4 54.8 32 58C20.6 54.8 12 44.5 12 31V14L32 6Z" stroke="#C5A059" stroke-width="2.5" fill="#0d1526"/>
@@ -1154,7 +863,6 @@
 
     <!-- PAINEL PRINCIPAL -->
     <div id="adminPanel">
-        <!-- CABEÇALHO FIXO SUPERIOR -->
         <header class="topbar-fixo">
             <div class="topbar-esquerda">
                 <button type="button" class="btn-menu-mobile" onclick="alternarMenuMobile()" aria-label="Abrir menu">☰</button>
@@ -1172,7 +880,6 @@
         </header>
 
         <div class="layout-principal">
-            <!-- MENU NA LATERAL ESQUERDA -->
             <aside class="menu-lateral-esquerdo" id="menuLateralEsquerdo">
                 <div class="menu-lateral-titulo">Navegação do Painel</div>
                 <button type="button" class="nav-lateral-btn ativa" data-aba="inicioPainel" onclick="trocarAba('inicioPainel', this)">📅 Agenda</button>
@@ -1184,12 +891,10 @@
                 <button type="button" class="nav-lateral-btn" id="btnAbaGithub" data-aba="abaGithub" onclick="trocarAba('abaGithub', this)" style="display: none;">🔗 Conexão GitHub</button>
             </aside>
 
-            <!-- ÁREA DE CONTEÚDO -->
             <main class="conteudo-principal" id="topoConteudo">
 
                 <!-- ABA 1: AGENDA -->
                 <div id="inicioPainel" class="conteudo-aba">
-                    <!-- BOAS-VINDAS + CAIXINHA EXPANSÍVEL QUEM ESTÁ ONLINE -->
                     <div class="boas-vindas-box">
                         <h2>Seja bem-vindo(a), <span id="nomeBoasVindas"></span>!</h2>
                         <p>
@@ -1208,13 +913,11 @@
                         </div>
                     </div>
 
-                    <!-- 1. LEMBRETES DO DIA ACIMA DO QUADRO 🗓️ AGENDA DE POSTAGENS -->
                     <div class="admin-section">
                         <h3><span>🔔 Lembretes</span></h3>
                         <div id="listaLembretesLimpa" style="margin-top: 10px;"></div>
                     </div>
 
-                    <!-- 2. AGENDA DE POSTAGENS -->
                     <div class="admin-section">
                         <h3>
                             <span>🗓️ Agenda de Postagens</span>
@@ -1227,7 +930,6 @@
                             Clique em um dia da semana atual para visualizar os agendamentos daquela data ou clique em <strong>+</strong>.
                         </p>
 
-                        <!-- PAINEL DE FILTROS AO CLICAR NA LUPA 🔍 -->
                         <div id="painelFiltroAgenda" class="painel-filtro-agenda">
                             <div class="grid-filtros-agenda">
                                 <div class="form-group" style="margin-bottom: 0;">
@@ -1269,7 +971,6 @@
                             </div>
                         </div>
 
-                        <!-- FORMULÁRIO DE NOVO AGENDAMENTO / EDIÇÃO (OCULTO ATÉ CLICAR NO BOTÃO OU EDITAR) -->
                         <div id="formAgendaDiaExpandido" class="formulario-dia-agenda">
                             <h4 style="margin-top: 0;" id="tituloFormAgendamento">Novo Agendamento</h4>
                             <form onsubmit="salvarAgendamentoDia(event)">
@@ -1312,7 +1013,6 @@
                         </div>
                         <div class="cal-grid-semana" id="gradeCalendarioAgenda"></div>
 
-                        <!-- PAINEL DE INFORMAÇÕES DO DIA — SÓ ABRE QUANDO CLICAR EM UM DIA -->
                         <div id="painelDetalhesDiaAgenda" class="detalhes-dia-selecionado">
                             <div class="detalhes-dia-topo">
                                 <h4 id="tituloDetalhesDiaAgenda">Postagens do dia</h4>
@@ -1322,7 +1022,6 @@
                         </div>
                     </div>
 
-                    <!-- HISTÓRICO EM FORMATO DE TABELA -->
                     <div class="admin-section" style="margin-top: 24px;">
                         <h3><span>📜 Histórico de Postagens (Tabela)</span></h3>
                         <p style="font-size: 12px; color: #b5bcc7; margin-bottom: 10px;">
@@ -1345,7 +1044,6 @@
                         </div>
                     </div>
 
-                    <!-- QUADRO EXPANSÍVEL GUIA DE NAVEGAÇÃO -->
                     <div id="quadroGuiaNavegacao" class="guia-expansivel">
                         <button type="button" class="guia-cabecalho" onclick="alternarGuiaNavegacao()">
                             <span>📖 Guia de Navegação do Painel</span>
@@ -1357,13 +1055,12 @@
                                 <li><strong>Menu Lateral Esquerdo:</strong> Navega entre <em>Agenda</em>, <em>Blog</em>, <em>Instagram</em>, <em>Avisos</em>, <em>Conta &amp; Perfil</em>, <em>Gestão de ADMS</em> (Master e Advogada CEO) e <em>Conexão GitHub</em> (exclusivo Master).</li>
                                 <li><strong>📅 Agenda &amp; 🔔 Lembretes:</strong> Exibe os lembretes do dia e a semana atual; clique em <strong>+</strong> para agendar, na lupa (<strong>🔍</strong>) para filtrar ou clique diretamente nos dias para gerenciar agendamentos.</li>
                                 <li><strong>📝 Blog:</strong> Crie, edite, salve rascunhos, visualize prévias e publique artigos jurídicos; ao publicar ou alterar, o site é atualizado automaticamente via GitHub.</li>
-                                <li><strong>Editor do Artigo:</strong> Na primeira faixa, escolha o estilo do parágrafo (texto normal, título, subtítulo ou citação), a fonte e o tamanho. Na segunda, aplique negrito, itálico, sublinhado, tachado, alinhamento, listas e recuos. Em <strong>Mais opções</strong>, altere a cor do texto, aplique ou remova realces, escolha uma cor personalizada, insira links ou linhas e limpe a formatação. Para formatar apenas um trecho, selecione-o antes de usar o comando; para mudar o parágrafo inteiro, posicione o cursor nele. Ao colar texto do Word, a formatação compatível é preservada e elementos desnecessários são removidos.</li>
+                                <li><strong>Editor do Artigo:</strong> Formate títulos, citações, listas, cores e links com limpeza automática ao colar conteúdo do Word.</li>
                                 <li><strong>📸 Instagram:</strong> Cadastre o link da publicação e a imagem do card (mantendo até 3 cards visíveis no site), com atualização automática ao salvar.</li>
-                                <li><strong>📢 Avisos:</strong> Cadastre comunicados com tipo de aviso, destaque (GIF ou ícone), modo de exibição (topo do site, janela pop-up ou página interna/blog com texto completo), data e hora de início e fim, texto livre e link opcional. O aviso entra e sai automaticamente no site conforme o horário configurado.</li>
+                                <li><strong>📢 Avisos:</strong> Cadastre, edite, publique ou oculte avisos do escritório com tipo, ícone/GIF, modo de exibição e área jurídica.</li>
                                 <li><strong>👤 Conta &amp; Perfil:</strong> Cada administrador visualiza e edita apenas os seus próprios dados de nome, login e senha.</li>
                                 <li><strong>👥 Gestão de ADMS:</strong> Visível apenas para <strong>Master</strong> e <strong>Advogada CEO</strong>. O CEO pode cadastrar e gerenciar outros ADMs, sem alterar ou excluir o perfil Master; o Master pode visualizar e editar tudo de todos, incluindo senhas com máscara (<strong>🎭</strong>).</li>
                                 <li><strong>🔗 Conexão GitHub:</strong> Exclusivo do <strong>Master</strong> para configurar o repositório e token da atualização automática do site e realizar backup manual (<strong>⬇️ Baixar dados.json</strong>) quando desejar.</li>
-                                <li><strong>Suporte:</strong> Caso necessário, procure a <strong>Gerente Stefania Freitas</strong>.</li>
                             </ul>
                         </div>
                     </div>
@@ -1562,11 +1259,9 @@
                             </form>
                         </div>
 
-                        <!-- 3. CARDS ATUAIS VISÍVEIS NO SITE (MÁX. 3) EM LINHA ÚNICA ACIMA DO HISTÓRICO -->
                         <h4>Cards Atuais Visíveis no Site (Máximo de 3)</h4>
                         <div id="listaCardsAtuaisInstagram" class="cards-linha-unica"></div>
 
-                        <!-- HISTÓRICO ABAIXO DOS CARDS ATUAIS (EM TABELA) -->
                         <h4 style="margin-top: 22px;">Histórico dos Cards do Instagram</h4>
                         <div class="tabela-responsiva">
                             <table class="tabela-historico">
@@ -1585,82 +1280,34 @@
                     </div>
                 </div>
 
-                <!-- ABA 4: AVISOS (RECEPÇÃO / RECESSO / FERIADOS COM DATA E HORA AUTOMÁTICA) -->
+                <!-- ABA 3B: AVISOS -->
                 <div id="abaAvisos" class="conteudo-aba" style="display: none;">
                     <div class="admin-section">
                         <h3>
-                            <span>📢 Faixa de Avisos Automática</span>
+                            <span>📢 Avisos do Escritório</span>
                             <button type="button" class="btn-admin" onclick="abrirFormularioAviso()">➕ Novo Aviso</button>
                         </h3>
-                        <p style="font-size: 12px; color: #b5bcc7; margin-bottom: 14px;">
-                            Cadastre comunicados de recesso, feriados ou plantão com <strong>tipo de aviso</strong>, <strong>ícone ou GIF</strong>, <strong>como vai aparecer</strong> e <strong>data e hora de início e fim</strong>. O aviso entra e sai automaticamente no site conforme o horário configurado.
-                        </p>
+                        <div id="avisoPermissaoAvisos" class="aviso-permissao" style="display: none;"></div>
 
                         <div id="boxFormularioAviso" style="display: none; background: #10131c; border: 1px solid rgba(197, 160, 89, 0.4); padding: 18px; border-radius: 5px; margin-bottom: 22px;">
-                            <h4 style="margin-top: 0;" id="tituloFormAviso">Novo Aviso</h4>
+                            <h4 style="margin-top: 0;" id="tituloFormAviso">Novo / Editar Aviso</h4>
                             <form id="formAviso" onsubmit="salvarAviso(event)">
                                 <input type="hidden" id="editAvisoId" value="">
-
                                 <div class="grid-duplo" style="gap: 14px;">
                                     <div class="form-group" style="margin-bottom: 0;">
                                         <label for="avisoTipo">Tipo de Aviso *</label>
                                         <select id="avisoTipo" required>
-                                            <option value="Comunicado">Comunicado</option>
-                                            <option value="Avisos">Avisos</option>
-                                            <option value="Feriado">Feriado</option>
-                                            <option value="Recesso / Plantão">Recesso / Plantão</option>
-                                            <option value="Atualização Jurídica">Atualização Jurídica</option>
-                                            <option value="Evento / Palestra">Evento / Palestra</option>
-                                            <option value="Urgente">Urgente</option>
+                                            <option value="Informativo">Informativo</option>
+                                            <option value="Plantão / Recesso">Plantão / Recesso</option>
+                                            <option value="Prazo / Plantão Jurídico">Prazo / Plantão Jurídico</option>
+                                            <option value="Atendimento">Atendimento</option>
+                                            <option value="Destaque">Destaque</option>
                                         </select>
                                     </div>
                                     <div class="form-group" style="margin-bottom: 0;">
-                                        <label for="avisoExibicao">Como Vai Aparecer *</label>
-                                        <select id="avisoExibicao" required onchange="alternarCamposExibicaoAviso()">
-                                            <option value="topo">No topo do site</option>
-                                            <option value="popup">Janela (pop-up)</option>
-                                            <option value="pagina_blog">Página interna / blog</option>
-                                        </select>
-                                    </div>
-                                </div>
-
-                                <div class="form-group" style="margin-top: 14px;">
-                                    <label>Ícone / GIF do Aviso</label>
-                                    <div class="aviso-midia-opcoes" id="opcoesMidiaAviso">
-                                        <button type="button" class="btn-midia-aviso" data-midia="GIF" onclick="selecionarMidiaAviso('GIF', this)">GIF</button>
-                                        <button type="button" class="btn-midia-aviso ativo" data-midia="📢" onclick="selecionarMidiaAviso('📢', this)">📢</button>
-                                        <button type="button" class="btn-midia-aviso" data-midia="⚖️" onclick="selecionarMidiaAviso('⚖️', this)">⚖️</button>
-                                        <button type="button" class="btn-midia-aviso" data-midia="🎄" onclick="selecionarMidiaAviso('🎄', this)">🎄</button>
-                                        <button type="button" class="btn-midia-aviso" data-midia="💡" onclick="selecionarMidiaAviso('💡', this)">💡</button>
-                                        <button type="button" class="btn-midia-aviso" data-midia="🏛️" onclick="selecionarMidiaAviso('🏛️', this)">🏛️</button>
-                                        <button type="button" class="btn-midia-aviso" data-midia="⚠️" onclick="selecionarMidiaAviso('⚠️', this)">⚠️</button>
-                                        <button type="button" class="btn-midia-aviso" data-midia="" onclick="selecionarMidiaAviso('', this)">Sem ícone</button>
-                                    </div>
-                                    <input type="hidden" id="avisoMidia" value="📢">
-
-                                    <div id="blocoGifAviso" class="bloco-gif-aviso">
-                                        <div class="form-group" style="margin-bottom: 10px;">
-                                            <label for="avisoGifUrl">Link ou Caminho do GIF (.gif)</label>
-                                            <input type="url" id="avisoGifUrl" placeholder="https://.../aviso.gif">
-                                        </div>
-                                        <div class="form-group" style="margin-bottom: 0;">
-                                            <label for="avisoGifArquivo">Ou Selecionar Arquivo GIF do Dispositivo</label>
-                                            <input type="file" id="avisoGifArquivo" accept="image/gif" onchange="processarGifAviso(this)">
-                                            <img id="previaGifAviso" class="preview-upload-img" alt="Prévia do GIF">
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="form-group">
-                                    <label>Texto do Aviso *</label>
-                                    <textarea id="avisoTexto" rows="2" required placeholder="Ex.: Recesso forense de 20/12 a 06/01. Atendimento remoto para urgências."></textarea>
-                                </div>
-
-                                <div id="blocoPaginaBlogAviso" class="bloco-pagina-aviso">
-                                    <div class="form-group">
-                                        <label for="avisoArea">Área Jurídica (Opcional — para Página interna / blog)</label>
+                                        <label for="avisoArea">Área Jurídica Relacionada</label>
                                         <select id="avisoArea">
-                                            <option value="">Geral / Institucional</option>
+                                            <option value="Geral">Geral</option>
                                             <option value="Cível">Cível</option>
                                             <option value="Consumidor">Consumidor</option>
                                             <option value="Família">Família</option>
@@ -1671,40 +1318,63 @@
                                             <option value="Imobiliário">Imobiliário</option>
                                         </select>
                                     </div>
-                                    <div class="form-group" style="margin-bottom: 0;">
-                                        <label for="avisoTextoCompleto">Texto Completo (Ex.: texto completo usado no Instagram)</label>
-                                        <textarea id="avisoTextoCompleto" rows="6" placeholder="Cole aqui o texto completo do comunicado ou postagem do Instagram para exibição na página interna / blog..."></textarea>
-                                    </div>
+                                </div>
+
+                                <div class="form-group" style="margin-top: 14px;">
+                                    <label for="avisoTitulo">Título Curto do Aviso *</label>
+                                    <input type="text" id="avisoTitulo" required placeholder="Ex.: Recesso forense e plantão de atendimento">
                                 </div>
 
                                 <div class="grid-duplo" style="gap: 14px;">
                                     <div class="form-group" style="margin-bottom: 0;">
-                                        <label for="avisoInicio">Início (Data e Hora) *</label>
-                                        <input type="datetime-local" id="avisoInicio" required>
+                                        <label for="avisoExibicao">Modo de Exibição no Site *</label>
+                                        <select id="avisoExibicao" required>
+                                            <option value="Topo do site">Topo do site</option>
+                                            <option value="Pop-up">Pop-up</option>
+                                            <option value="Página interna / Blog">Página interna / Blog</option>
+                                        </select>
                                     </div>
                                     <div class="form-group" style="margin-bottom: 0;">
-                                        <label for="avisoFim">Fim (Data e Hora) *</label>
-                                        <input type="datetime-local" id="avisoFim" required>
+                                        <label for="avisoStatus">Status *</label>
+                                        <select id="avisoStatus" required>
+                                            <option value="Publicado">Publicado</option>
+                                            <option value="Rascunho">Rascunho</option>
+                                            <option value="Oculto">Oculto</option>
+                                        </select>
                                     </div>
                                 </div>
-                                <div class="grid-duplo" style="gap: 14px; margin-top: 14px;">
-                                    <div class="form-group" style="margin-bottom: 0;">
-                                        <label for="avisoLinkUrl">Link Opcional (URL)</label>
-                                        <input type="url" id="avisoLinkUrl" placeholder="https://freitassilqueira.com.br/areas">
-                                    </div>
-                                    <div class="form-group" style="margin-bottom: 0;">
-                                        <label for="avisoLinkTexto">Texto do Link (Opcional)</label>
-                                        <input type="text" id="avisoLinkTexto" placeholder="Ex.: Saiba mais / Falar com o escritório">
-                                    </div>
-                                </div>
+
                                 <div class="form-group" style="margin-top: 14px;">
-                                    <label for="avisoAtivo">Situação *</label>
-                                    <select id="avisoAtivo">
-                                        <option value="true">Ativo (respeita data e hora de início/fim)</option>
-                                        <option value="false">Pausado (não exibe no site)</option>
+                                    <label for="avisoIconeSelecao">Ícone ou GIF do Aviso</label>
+                                    <select id="avisoIconeSelecao" onchange="alternarCampoGifAviso()">
+                                        <option value="📢">📢 Megafone (Padrão)</option>
+                                        <option value="⚖️">⚖️ Balança da Justiça</option>
+                                        <option value="📌">📌 Atenção / Fixado</option>
+                                        <option value="🕒">🕒 Horário / Plantão</option>
+                                        <option value="sem">Sem ícone</option>
+                                        <option value="gif">GIF personalizado (arquivo ou URL)</option>
                                     </select>
                                 </div>
-                                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px;">
+
+                                <div id="boxGifAviso" style="display: none; margin-bottom: 14px; padding: 12px; background: #141926; border: 1px dashed rgba(197, 160, 89, 0.45); border-radius: 4px;">
+                                    <div class="form-group" style="margin-bottom: 10px;">
+                                        <label for="avisoGifArquivo">Enviar GIF do Computador / Celular</label>
+                                        <input type="file" id="avisoGifArquivo" accept="image/gif,image/*" onchange="processarUploadImagem(this, 'avisoGifBase64', 'previaAvisoGif')">
+                                    </div>
+                                    <div class="form-group" style="margin-bottom: 0;">
+                                        <label for="avisoGifUrl">Ou URL do GIF</label>
+                                        <input type="url" id="avisoGifUrl" placeholder="https://.../aviso.gif" oninput="atualizarPreviaGifUrl()">
+                                    </div>
+                                    <input type="hidden" id="avisoGifBase64" value="">
+                                    <img id="previaAvisoGif" class="preview-upload-img" alt="Prévia do GIF do aviso">
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="avisoTextoCompleto">Texto Completo do Aviso *</label>
+                                    <textarea id="avisoTextoCompleto" rows="4" required placeholder="Escreva o texto completo que será exibido no aviso..."></textarea>
+                                </div>
+
+                                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px;">
                                     <button type="submit" class="btn-admin">💾 Salvar Aviso</button>
                                     <button type="button" class="btn-secundario" onclick="limparFormAviso()">🧹 Limpar</button>
                                     <button type="button" class="btn-emoji" onclick="fecharFormularioAviso()">✖️ Fechar</button>
@@ -1712,18 +1382,20 @@
                             </form>
                         </div>
 
-                        <h4>Avisos Cadastrados</h4>
+                        <h4>Avisos Ativos / Publicados</h4>
+                        <div id="listaAvisosAtivos" class="lista-gerenciamento"></div>
+
+                        <h4 style="margin-top: 22px;">Tabela de Avisos Cadastrados</h4>
                         <div class="tabela-responsiva">
                             <table class="tabela-historico">
                                 <thead>
                                     <tr>
-                                        <th>Tipo &amp; Ícone/GIF</th>
-                                        <th>Aviso</th>
+                                        <th>Data</th>
+                                        <th>Tipo / Área</th>
+                                        <th>Título</th>
                                         <th>Exibição</th>
-                                        <th>Início</th>
-                                        <th>Fim</th>
-                                        <th>Link</th>
-                                        <th>Status Agora</th>
+                                        <th>Responsável</th>
+                                        <th>Status</th>
                                         <th>Ações</th>
                                     </tr>
                                 </thead>
@@ -1733,7 +1405,7 @@
                     </div>
                 </div>
 
-                <!-- ABA 5: CONTA & PERFIL (SOMENTE INFORMAÇÕES DO PRÓPRIO ADMINISTRADOR LOGADO) -->
+                <!-- ABA 4: CONTA & PERFIL -->
                 <div id="abaContaPerfil" class="conteudo-aba" style="display: none;">
                     <div class="admin-section" style="max-width: 680px;">
                         <h3><span>👤 Conta & Perfil</span></h3>
@@ -1778,7 +1450,7 @@
                     </div>
                 </div>
 
-                <!-- ABA 6: GESTÃO DE ADMS (SOMENTE MASTER E ADVOGADA CEO) -->
+                <!-- ABA 5: GESTÃO DE ADMS -->
                 <div id="abaMembros" class="conteudo-aba" style="display: none;">
                     <div class="admin-section">
                         <h3>
@@ -1845,7 +1517,7 @@
                     </div>
                 </div>
 
-                <!-- ABA 7: CONEXÃO GITHUB (EXCLUSIVA DO MASTER) -->
+                <!-- ABA 6: CONEXÃO GITHUB -->
                 <div id="abaGithub" class="conteudo-aba" style="display: none;">
                     <div class="admin-section">
                         <h3><span>🔗 Conexão Direta com o GitHub</span></h3>
@@ -1890,7 +1562,6 @@
             </main>
         </div>
 
-        <!-- BOTÃO VOLTAR AO TOPO (APENAS EMOJI, MENOR, APARECE AO ROLAR) -->
         <button type="button" id="btnVoltarTopo" class="btn-voltar-topo" onclick="voltarAoTopo()" title="Voltar ao topo" aria-label="Voltar ao topo">⬆️</button>
     </div>
 
@@ -1906,7 +1577,6 @@
     </div>
 
     <script>
-        // Procura os arquivos pelo nome informado, primeiro na pasta do HTML e depois em pastas comuns.
         const CAMINHOS_LOGO = ['logosemfundo.png', './logosemfundo.png', 'assets/logosemfundo.png', 'img/logosemfundo.png', 'images/logosemfundo.png'];
         const CAMINHOS_DRA_ELIANE = ['dra-eliane.jpg', './dra-eliane.jpg', 'assets/dra-eliane.jpg', 'img/dra-eliane.jpg', 'images/dra-eliane.jpg'];
 
@@ -1922,7 +1592,7 @@
             };
             img.src = caminhos[0];
         }
-        // Data local do navegador: a agenda e os lembretes acompanham o dia real.
+
         function obterDataAtualISO() {
             const agora = new Date();
             const ano = agora.getFullYear();
@@ -1940,7 +1610,7 @@
         };
 
         const MEMBROS_PADRAO = [
-            { id: 'u1', nome: 'Stefania Freitas', usuario: 'stefania', senha: '123', perfil: PERFIS.MASTER, status: 'Ativo', dataCadastro: '01/11/2026 08:00', ultimoAcesso: '03/12/2026 12:50', protegido: true },
+            { id: 'u1', nome: 'Stefania Freitas', usuario: 'stefania', senha: '', perfil: PERFIS.MASTER, status: 'Ativo', dataCadastro: '01/11/2026 08:00', ultimoAcesso: '03/12/2026 12:50', protegido: true },
             { id: 'u2', nome: 'Dra. Eliane de Freitas Silqueira', usuario: 'eliane', senha: '', perfil: PERFIS.CEO, status: 'Ativo', dataCadastro: '01/11/2026 08:15', ultimoAcesso: '03/12/2026 10:20', protegido: true },
             { id: 'u3', nome: 'Advogada/o Geral', usuario: 'advogada', senha: '', perfil: PERFIS.ADVOGADA, status: 'Ativo', dataCadastro: '05/11/2026 09:00', ultimoAcesso: '02/12/2026 16:10', protegido: false },
             { id: 'u4', nome: 'Equipe de Marketing', usuario: 'marketing', senha: '', perfil: PERFIS.MARKETING, status: 'Ativo', dataCadastro: '05/11/2026 09:30', ultimoAcesso: '01/12/2026 11:00', protegido: false },
@@ -1949,8 +1619,8 @@
 
         const POSTS_INICIAIS = [];
         const INSTA_INICIAIS = [];
-        const LEMBRETES_INICIAIS = [];
         const AVISOS_INICIAIS = [];
+        const LEMBRETES_INICIAIS = [];
 
         let diaAgendaSelecionado = null;
         let lembreteExpandidoId = null;
@@ -2025,8 +1695,8 @@
             if (!localStorage.getItem('fs_v8_membros')) localStorage.setItem('fs_v8_membros', JSON.stringify(MEMBROS_PADRAO));
             if (!localStorage.getItem('fs_v8_blog')) localStorage.setItem('fs_v8_blog', JSON.stringify(POSTS_INICIAIS));
             if (!localStorage.getItem('fs_v8_insta')) localStorage.setItem('fs_v8_insta', JSON.stringify(INSTA_INICIAIS));
-            if (!localStorage.getItem('fs_v8_lembretes')) localStorage.setItem('fs_v8_lembretes', JSON.stringify(LEMBRETES_INICIAIS));
             if (!localStorage.getItem('fs_v8_avisos')) localStorage.setItem('fs_v8_avisos', JSON.stringify(AVISOS_INICIAIS));
+            if (!localStorage.getItem('fs_v8_lembretes')) localStorage.setItem('fs_v8_lembretes', JSON.stringify(LEMBRETES_INICIAIS));
         }
 
         function obterMembros() { return JSON.parse(localStorage.getItem('fs_v8_membros') || '[]'); }
@@ -2035,290 +1705,11 @@
         function salvarPostsBlog(v) { localStorage.setItem('fs_v8_blog', JSON.stringify(v)); }
         function obterCardsInsta() { return JSON.parse(localStorage.getItem('fs_v8_insta') || '[]'); }
         function salvarCardsInsta(v) { localStorage.setItem('fs_v8_insta', JSON.stringify(v)); }
-        function obterLembretes() { return JSON.parse(localStorage.getItem('fs_v8_lembretes') || '[]'); }
-        function salvarLembretes(v) { localStorage.setItem('fs_v8_lembretes', JSON.stringify(v)); }
         function obterAvisos() { return JSON.parse(localStorage.getItem('fs_v8_avisos') || '[]'); }
         function salvarAvisos(v) { localStorage.setItem('fs_v8_avisos', JSON.stringify(v)); }
+        function obterLembretes() { return JSON.parse(localStorage.getItem('fs_v8_lembretes') || '[]'); }
+        function salvarLembretes(v) { localStorage.setItem('fs_v8_lembretes', JSON.stringify(v)); }
 
-        /* AVISOS COM TIPO, MÍDIA/GIF, MODO DE EXIBIÇÃO E DATA/HORA AUTOMÁTICA */
-        function parseDataHoraLocal(valor) {
-            if (!valor) return null;
-            const d = new Date(valor);
-            return Number.isNaN(d.getTime()) ? null : d;
-        }
-
-        function formatarDataHoraBr(valor) {
-            const d = parseDataHoraLocal(valor);
-            if (!d) return '-';
-            const pad = n => String(n).padStart(2, '0');
-            return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
-        }
-
-        function avisoEstaAtivoAgora(aviso, agora = new Date()) {
-            if (!aviso || aviso.ativo === false) return false;
-            const inicio = parseDataHoraLocal(aviso.inicio);
-            const fim = parseDataHoraLocal(aviso.fim);
-            if (inicio && agora < inicio) return false;
-            if (fim && agora > fim) return false;
-            return true;
-        }
-
-        function obterStatusVisualAviso(aviso, agora = new Date()) {
-            if (!aviso || aviso.ativo === false) {
-                return { rotulo: 'Pausado', classe: 'status-oculto' };
-            }
-            const inicio = parseDataHoraLocal(aviso.inicio);
-            const fim = parseDataHoraLocal(aviso.fim);
-            if (inicio && agora < inicio) {
-                return { rotulo: 'Agendado', classe: 'status-rascunho' };
-            }
-            if (fim && agora > fim) {
-                return { rotulo: 'Encerrado', classe: 'status-naorealizado' };
-            }
-            return { rotulo: 'Ativo agora', classe: 'status-publicado' };
-        }
-
-        function rotuloExibicaoAviso(modo) {
-            if (modo === 'popup') return 'Janela (pop-up)';
-            if (modo === 'pagina_blog') return 'Página interna / blog';
-            return 'No topo do site';
-        }
-
-        function selecionarMidiaAviso(valor, botao) {
-            document.getElementById('avisoMidia').value = valor;
-            document.querySelectorAll('#opcoesMidiaAviso .btn-midia-aviso').forEach(btn => {
-                btn.classList.toggle('ativo', btn === botao);
-            });
-            document.getElementById('blocoGifAviso').classList.toggle('visivel', valor === 'GIF');
-        }
-
-        function alternarCamposExibicaoAviso() {
-            const modo = document.getElementById('avisoExibicao').value;
-            document.getElementById('blocoPaginaBlogAviso').classList.toggle('visivel', modo === 'pagina_blog');
-        }
-
-        function processarGifAviso(inputEl) {
-            const file = inputEl.files && inputEl.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = async function(ev) {
-                const comprimida = await comprimirDataUrlImagem(ev.target.result);
-                document.getElementById('avisoGifUrl').value = comprimida;
-                const img = document.getElementById('previaGifAviso');
-                img.src = comprimida;
-                img.style.display = 'block';
-            };
-            reader.readAsDataURL(file);
-        }
-
-        function abrirFormularioAviso() {
-            limparFormAviso();
-            const agora = new Date();
-            const pad = n => String(n).padStart(2, '0');
-            const localAtual = `${agora.getFullYear()}-${pad(agora.getMonth() + 1)}-${pad(agora.getDate())}T${pad(agora.getHours())}:${pad(agora.getMinutes())}`;
-            const amanha = new Date(agora.getTime() + 24 * 60 * 60 * 1000);
-            const localFim = `${amanha.getFullYear()}-${pad(amanha.getMonth() + 1)}-${pad(amanha.getDate())}T23:59`;
-            document.getElementById('avisoInicio').value = localAtual;
-            document.getElementById('avisoFim').value = localFim;
-            document.getElementById('tituloFormAviso').innerText = 'Novo Aviso';
-            document.getElementById('boxFormularioAviso').style.display = 'block';
-        }
-
-        function fecharFormularioAviso() {
-            document.getElementById('boxFormularioAviso').style.display = 'none';
-        }
-
-        function limparFormAviso() {
-            document.getElementById('formAviso').reset();
-            document.getElementById('editAvisoId').value = '';
-            document.getElementById('avisoTipo').value = 'Comunicado';
-            document.getElementById('avisoExibicao').value = 'topo';
-            document.getElementById('avisoMidia').value = '📢';
-            document.getElementById('avisoGifUrl').value = '';
-            document.getElementById('avisoTextoCompleto').value = '';
-            document.getElementById('avisoArea').value = '';
-            document.getElementById('avisoAtivo').value = 'true';
-            const btnPadrao = document.querySelector('#opcoesMidiaAviso .btn-midia-aviso[data-midia="📢"]');
-            if (btnPadrao) selecionarMidiaAviso('📢', btnPadrao);
-            alternarCamposExibicaoAviso();
-            const img = document.getElementById('previaGifAviso');
-            if (img) { img.src = ''; img.style.display = 'none'; }
-        }
-
-        function editarAviso(id) {
-            const aviso = obterAvisos().find(a => a.id === id);
-            if (!aviso) return;
-            document.getElementById('editAvisoId').value = aviso.id;
-            document.getElementById('avisoTipo').value = aviso.tipo || 'Comunicado';
-            document.getElementById('avisoExibicao').value = aviso.exibicao || 'topo';
-            document.getElementById('avisoTexto').value = aviso.texto || '';
-            document.getElementById('avisoTextoCompleto').value = aviso.textoCompleto || '';
-            document.getElementById('avisoArea').value = aviso.area || '';
-            document.getElementById('avisoInicio').value = aviso.inicio || '';
-            document.getElementById('avisoFim').value = aviso.fim || '';
-            document.getElementById('avisoLinkUrl').value = aviso.linkUrl || '';
-            document.getElementById('avisoLinkTexto').value = aviso.linkTexto || '';
-            document.getElementById('avisoAtivo').value = aviso.ativo === false ? 'false' : 'true';
-            document.getElementById('avisoGifUrl').value = aviso.gifUrl || '';
-
-            const midiaValor = aviso.midia !== undefined ? aviso.midia : '📢';
-            const btnMidia = Array.from(document.querySelectorAll('#opcoesMidiaAviso .btn-midia-aviso'))
-                .find(b => b.getAttribute('data-midia') === midiaValor);
-            selecionarMidiaAviso(midiaValor, btnMidia || null);
-
-            const img = document.getElementById('previaGifAviso');
-            if (img) {
-                if (aviso.gifUrl) { img.src = aviso.gifUrl; img.style.display = 'block'; }
-                else { img.src = ''; img.style.display = 'none'; }
-            }
-
-            alternarCamposExibicaoAviso();
-            document.getElementById('tituloFormAviso').innerText = 'Editar Aviso';
-            document.getElementById('boxFormularioAviso').style.display = 'block';
-            voltarAoTopo();
-        }
-
-        async function alternarAtivoAviso(id) {
-            const lista = obterAvisos();
-            const idx = lista.findIndex(a => a.id === id);
-            if (idx === -1) return;
-            lista[idx].ativo = lista[idx].ativo === false ? true : false;
-            lista[idx].atualizadoEm = agoraFormatado();
-            salvarAvisos(lista);
-            renderizarAbaAvisos();
-            await sincronizarAutomaticoComGithub('Atualiza status da faixa de avisos');
-        }
-
-        async function excluirAviso(id) {
-            if (!confirm('Excluir este aviso?')) return;
-            salvarAvisos(obterAvisos().filter(a => a.id !== id));
-            renderizarAbaAvisos();
-            await sincronizarAutomaticoComGithub('Remove aviso da faixa');
-        }
-
-        async function salvarAviso(e) {
-            e.preventDefault();
-            const user = obterUsuarioLogado();
-            if (!user) return;
-
-            const tipo = document.getElementById('avisoTipo').value || 'Comunicado';
-            const exibicao = document.getElementById('avisoExibicao').value || 'topo';
-            const midia = document.getElementById('avisoMidia').value;
-            const gifUrl = document.getElementById('avisoGifUrl').value.trim();
-            const texto = document.getElementById('avisoTexto').value.trim();
-            const textoCompleto = document.getElementById('avisoTextoCompleto').value.trim();
-            const area = document.getElementById('avisoArea').value;
-            const inicio = document.getElementById('avisoInicio').value;
-            const fim = document.getElementById('avisoFim').value;
-            const linkBruto = document.getElementById('avisoLinkUrl').value.trim();
-            const linkTexto = document.getElementById('avisoLinkTexto').value.trim();
-            const ativo = document.getElementById('avisoAtivo').value === 'true';
-
-            if (!texto || !inicio || !fim) {
-                alert('Preencha o texto do aviso e as datas/horas de início e fim.');
-                return;
-            }
-
-            const dIni = parseDataHoraLocal(inicio);
-            const dFim = parseDataHoraLocal(fim);
-            if (dIni && dFim && dFim < dIni) {
-                alert('A data e hora de fim não pode ser anterior à de início.');
-                return;
-            }
-
-            let linkUrl = '';
-            if (linkBruto) {
-                linkUrl = normalizarUrlPublicacao(linkBruto);
-                if (!linkUrl) {
-                    alert('Informe um link válido começando com http:// ou https://.');
-                    return;
-                }
-            }
-
-            const editId = document.getElementById('editAvisoId').value;
-            const lista = obterAvisos();
-            const registro = {
-                id: editId || ('av_' + Date.now()),
-                tipo,
-                exibicao,
-                midia,
-                gifUrl: midia === 'GIF' ? gifUrl : '',
-                texto,
-                textoCompleto,
-                area,
-                inicio,
-                fim,
-                linkUrl,
-                linkTexto: linkUrl ? (linkTexto || 'Saiba mais') : '',
-                ativo,
-                autor: user.nome,
-                atualizadoEm: agoraFormatado()
-            };
-
-            if (editId) {
-                const idx = lista.findIndex(a => a.id === editId);
-                if (idx !== -1) lista[idx] = registro;
-            } else {
-                lista.unshift(registro);
-            }
-
-            salvarAvisos(lista);
-            atualizarUltimoAcesso(user.id);
-            limparFormAviso();
-            fecharFormularioAviso();
-            renderizarAbaAvisos();
-
-            const sync = await sincronizarAutomaticoComGithub('Atualiza faixa de avisos via painel');
-            if (sync.ok) {
-                alert('Aviso salvo e sincronizado automaticamente no site!');
-            } else {
-                alert('Aviso salvo com sucesso!');
-            }
-        }
-
-        function renderizarAbaAvisos() {
-            const tbody = document.getElementById('corpoTabelaAvisos');
-            if (!tbody) return;
-            const lista = obterAvisos();
-            const agora = new Date();
-
-            if (lista.length === 0) {
-                tbody.innerHTML = '<tr><td colspan="8" style="color:#9ca3af;">Nenhum aviso cadastrado ainda. Clique em <strong>➕ Novo Aviso</strong> para criar.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = lista.map(av => {
-                const st = obterStatusVisualAviso(av, agora);
-                const linkHtml = av.linkUrl
-                    ? `<a href="${av.linkUrl}" target="_blank" rel="noopener noreferrer" class="link-publicacao-card">${av.linkTexto || av.linkUrl}</a>`
-                    : '<span style="color:#9ca3af; font-size:11px;">Sem link</span>';
-                const labelPausa = av.ativo === false ? '▶️ Ativar' : '⏸️ Pausar';
-                const midiaHtml = av.midia === 'GIF'
-                    ? (av.gifUrl ? `<img src="${av.gifUrl}" alt="GIF" class="previa-gif-pequena">` : 'GIF')
-                    : (av.midia || '—');
-
-                return `
-                    <tr>
-                        <td><span class="tag-tipo">${av.tipo || 'Comunicado'}</span> <span style="margin-left:4px;">${midiaHtml}</span></td>
-                        <td><strong>${av.texto}</strong><div style="font-size:11px; color:#9ca3af;">Por ${av.autor || 'Admin'}</div></td>
-                        <td>${rotuloExibicaoAviso(av.exibicao)}</td>
-                        <td>${formatarDataHoraBr(av.inicio)}</td>
-                        <td>${formatarDataHoraBr(av.fim)}</td>
-                        <td>${linkHtml}</td>
-                        <td><span class="tag-status ${st.classe}">${st.rotulo}</span></td>
-                        <td>
-                            <div class="acoes-item">
-                                <button type="button" class="btn-emoji" onclick="editarAviso('${av.id}')">✏️ <span>Editar</span></button>
-                                <button type="button" class="btn-emoji" onclick="alternarAtivoAviso('${av.id}')">${labelPausa}</button>
-                                <button type="button" class="btn-emoji" onclick="excluirAviso('${av.id}')">🗑️ <span>Excluir</span></button>
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        /* CONEXÃO GITHUB E SINCRONIZAÇÃO AUTOMÁTICA */
         function obterConfigGithub() {
             return JSON.parse(localStorage.getItem('fs_v8_github_cfg') || 'null');
         }
@@ -2362,29 +1753,13 @@
         }
 
         function montarPayloadDadosSite(caminhoRepo = 'dados.json') {
-            const agora = new Date();
             const blogPublicados = obterPostsBlog().filter((p) => p && p.status === 'Publicado');
             const instaPublicados = obterCardsInsta().filter((c) => c && c.status === 'Publicado').slice(-3);
-            const avisosAtivosAgora = obterAvisos()
-                .filter((av) => avisoEstaAtivoAgora(av, agora))
-                .map((av) => ({
-                    id: av.id,
-                    tipo: av.tipo || 'Comunicado',
-                    exibicao: av.exibicao || 'topo',
-                    midia: av.midia !== undefined ? av.midia : '📢',
-                    gifUrl: av.gifUrl || '',
-                    texto: av.texto,
-                    textoCompleto: av.textoCompleto || '',
-                    area: av.area || '',
-                    inicio: av.inicio,
-                    fim: av.fim,
-                    linkUrl: av.linkUrl || '',
-                    linkTexto: av.linkTexto || ''
-                }));
+            const avisosPublicados = obterAvisos().filter((a) => a && a.status === 'Publicado');
             const payload = {
                 blog: blogPublicados,
                 instagram: instaPublicados,
-                avisos: avisosAtivosAgora
+                avisos: avisosPublicados
             };
             if (caminhoRepo && caminhoRepo.toLowerCase().endsWith('.js')) {
                 return 'window.DADOS_SITE_FS = ' + JSON.stringify(payload, null, 2) + ';';
@@ -2455,13 +1830,14 @@
             }
         }
 
-        /**
-         * Comprime imagem Base64 ou File para manter o tamanho leve e sem cortes.
-         */
         function comprimirDataUrlImagem(srcData, larguraMax = 900, qualidade = 0.75) {
             return new Promise((resolve) => {
                 if (!srcData || typeof srcData !== 'string' || !srcData.startsWith('data:image/')) {
                     resolve(srcData || '');
+                    return;
+                }
+                if (srcData.startsWith('data:image/gif')) {
+                    resolve(srcData);
                     return;
                 }
                 const img = new Image();
@@ -2484,9 +1860,6 @@
             });
         }
 
-        /**
-         * Gera e baixa o arquivo dados.json (disponível somente na aba Conexão GitHub).
-         */
         function gerarEDownloadDadosJson() {
             const conteudo = montarPayloadDadosSite('dados.json');
             const blob = new Blob([conteudo], { type: 'application/json' });
@@ -2539,7 +1912,6 @@
             const membros = obterMembros();
             let encontrado = membros.find(m => m.usuario.toLowerCase() === usuario && m.senha && m.senha === senha);
 
-            // Permite primeiro acesso se o membro ainda não tiver senha configurada e informar uma senha
             if (!encontrado && senha) {
                 const semSenha = membros.find(m => m.usuario.toLowerCase() === usuario && !m.senha);
                 if (semSenha) {
@@ -2625,6 +1997,7 @@
             const caixaOnline = document.getElementById('blocoQuemEstaOnlineMasterCeo');
             const avisoBlog = document.getElementById('avisoPermissaoBlog');
             const avisoInsta = document.getElementById('avisoPermissaoInsta');
+            const avisoAvisos = document.getElementById('avisoPermissaoAvisos');
             const avisoMembros = document.getElementById('avisoPermissaoMembros');
 
             btnMembros.style.display = perm.verGestaoMembros ? 'flex' : 'none';
@@ -2646,9 +2019,11 @@
                 const msg = `🔒 Perfil <strong>${perfil}</strong>: você pode visualizar os demais itens, mas somente pode mexer/alterar/ocultar os seus próprios posts.`;
                 avisoBlog.style.display = 'block'; avisoBlog.innerHTML = msg;
                 avisoInsta.style.display = 'block'; avisoInsta.innerHTML = msg;
+                if (avisoAvisos) { avisoAvisos.style.display = 'block'; avisoAvisos.innerHTML = msg; }
             } else {
                 avisoBlog.style.display = 'none';
                 avisoInsta.style.display = 'none';
+                if (avisoAvisos) avisoAvisos.style.display = 'none';
             }
 
             if (perfil === PERFIS.CEO) {
@@ -2751,7 +2126,6 @@
             return `<div class="acoes-item">${btns.join('')}</div>`;
         }
 
-        /* AGENDA: FILTRO 🔍 (SEMANA, MÊS OU PERÍODO, STATUS, RESPONSÁVEL) + AÇÕES QUANDO HÁ AGENDAMENTO */
         function alternarPainelFiltroAgenda() {
             const box = document.getElementById('painelFiltroAgenda');
             const btn = document.getElementById('btnToggleFiltroAgenda');
@@ -2798,7 +2172,7 @@
         function preencherSelectResponsavel() {
             const sel = document.getElementById('filtroResponsavelAgenda');
             const atual = sel.value;
-            const todos = [...obterPostsBlog(), ...obterCardsInsta()];
+            const todos = [...obterPostsBlog(), ...obterCardsInsta(), ...obterAvisos()];
             const nomes = [...new Set(todos.map(x => x.autor).filter(Boolean))];
             sel.innerHTML = `<option value="Todos">Todos</option>` + nomes.map(n => `<option value="${n}">${n}</option>`).join('');
             if (nomes.includes(atual)) sel.value = atual;
@@ -2914,11 +2288,7 @@
         }
 
         function clicarDiaAgenda(iso) {
-            if (diaAgendaSelecionado === iso) {
-                diaAgendaSelecionado = null;
-            } else {
-                diaAgendaSelecionado = iso;
-            }
+            diaAgendaSelecionado = (diaAgendaSelecionado === iso) ? null : iso;
             renderizarAgendaSemanaAtual();
         }
 
@@ -3056,7 +2426,6 @@
             }
         }
 
-        /* LEMBRETES DO DIA */
         function alternarGavetaLembrete(id) {
             lembreteExpandidoId = (lembreteExpandidoId === id) ? null : id;
             renderizarLembretes();
@@ -3147,11 +2516,11 @@
             }).join('');
         }
 
-        /* TABELA DE HISTÓRICO GERAL */
         function renderizarTabelaHistoricoGeral() {
             const todos = [
                 ...obterPostsBlog().map(p => ({ ...p, tipo: 'Blog' })),
-                ...obterCardsInsta().map(i => ({ ...i, tipo: 'Instagram' }))
+                ...obterCardsInsta().map(i => ({ ...i, tipo: 'Instagram' })),
+                ...obterAvisos().map(a => ({ ...a, tipo: 'Aviso', titulo: a.titulo }))
             ].sort((a, b) => (b.dataIso || '').localeCompare(a.dataIso || ''));
 
             const tbody = document.getElementById('corpoTabelaHistorico');
@@ -3160,7 +2529,7 @@
                 return;
             }
             tbody.innerHTML = todos.map(item => {
-                const ico = item.tipo === 'Blog' ? '📝' : '📸';
+                const ico = item.tipo === 'Blog' ? '📝' : (item.tipo === 'Instagram' ? '📸' : '📢');
                 const rotulo = item.tipo === 'Instagram' ? obterRotuloCardInstagram(item) : item.titulo;
                 return `
                     <tr>
@@ -3175,7 +2544,6 @@
             }).join('');
         }
 
-        /* UPLOAD COM COMPRESSÃO E EDITOR WORD */
         function processarUploadImagem(inputEl, hiddenId, previewId) {
             const file = inputEl.files && inputEl.files[0];
             if (!file) return;
@@ -3190,7 +2558,6 @@
             reader.readAsDataURL(file);
         }
 
-        /* EDITOR WORD — formatação, seleção e colagem limpa */
         let selecaoEditorWordSalva = null;
 
         function obterEditorWord() {
@@ -3237,17 +2604,9 @@
             executarComandoWord('formatBlock', tags[estilo] || '<p>');
         }
 
-        function aplicarCorTextoWord(cor) {
-            executarComandoWord('foreColor', cor);
-        }
-
-        function aplicarFundoTextoWord(cor) {
-            executarComandoWord('hiliteColor', cor);
-        }
-
-        function limparFundoTextoWord() {
-            executarComandoWord('hiliteColor', 'transparent');
-        }
+        function aplicarCorTextoWord(cor) { executarComandoWord('foreColor', cor); }
+        function aplicarFundoTextoWord(cor) { executarComandoWord('hiliteColor', cor); }
+        function limparFundoTextoWord() { executarComandoWord('hiliteColor', 'transparent'); }
 
         function aplicarListaWord(tipo) {
             executarComandoWord(tipo === 'ol' ? 'insertOrderedList' : 'insertUnorderedList');
@@ -3293,9 +2652,7 @@
             salvarSelecaoEditorWord();
         }
 
-        function inserirLinhaWord() {
-            executarComandoWord('insertHTML', '<hr>');
-        }
+        function inserirLinhaWord() { executarComandoWord('insertHTML', '<hr>'); }
 
         function limparFormatacaoWord() {
             restaurarSelecaoEditorWord();
@@ -3350,7 +2707,6 @@
                     if (tag === 'DIV') tag = 'P';
                     if (tag === 'FONT') tag = 'SPAN';
 
-                    // Itens de listas do Word frequentemente vêm como parágrafos MsoListParagraph.
                     const ehItemListaWord = tagOriginal === 'P' && /mso-list/i.test(no.getAttribute('style') || '');
                     if (ehItemListaWord) tag = 'LI';
 
@@ -3380,14 +2736,17 @@
                         } catch (err) {}
                     }
 
-                    // Remove marcador artificial de lista gerado pelo Word, mantendo o texto.
                     if (tagOriginal === 'SPAN' && /mso-list:ignore/i.test(no.getAttribute('style') || '')) return;
 
                     if (tag === 'LI' && destino.lastElementChild && destino.lastElementChild.tagName === 'UL') {
                         destino.lastElementChild.appendChild(novo);
                         converterNos(no, novo);
-                    } else if (tag === 'LI')
-                        } else {
+                    } else if (tag === 'LI') {
+                        const ul = document.createElement('ul');
+                        destino.appendChild(ul);
+                        ul.appendChild(novo);
+                        converterNos(no, novo);
+                    } else {
                         destino.appendChild(novo);
                         converterNos(no, novo);
                     }
@@ -3396,167 +2755,175 @@
 
             const fragmento = document.createDocumentFragment();
             converterNos(doc.body, fragmento);
-            const container = document.createElement('div');
-            container.appendChild(fragmento);
-            return container.innerHTML;
+            return fragmento;
         }
 
-        function configurarEventosEditorWord() {
+        function inicializarColagemEditorWord() {
             const editor = obterEditorWord();
-            if (!editor || editor.dataset.configuradoWord === '1') return;
-            editor.dataset.configuradoWord = '1';
+            if (!editor || editor.dataset.colagemConfigurada === 'true') return;
+            editor.dataset.colagemConfigurada = 'true';
 
-            ['mouseup', 'keyup', 'input', 'focus'].forEach(ev => {
-                editor.addEventListener(ev, salvarSelecaoEditorWord);
-            });
-            document.addEventListener('selectionchange', () => {
-                const sel = window.getSelection();
-                if (sel && sel.rangeCount && editor.contains(sel.getRangeAt(0).commonAncestorContainer)) {
-                    salvarSelecaoEditorWord();
-                }
-            });
+            editor.addEventListener('mouseup', salvarSelecaoEditorWord);
+            editor.addEventListener('keyup', salvarSelecaoEditorWord);
+            editor.addEventListener('input', salvarSelecaoEditorWord);
+            editor.addEventListener('blur', salvarSelecaoEditorWord);
 
-            editor.addEventListener('paste', (e) => {
-                const clipboard = e.clipboardData || window.clipboardData;
+            const barra = document.getElementById('barraFerramentasEditorWord');
+            if (barra) {
+                barra.querySelectorAll('button, select, input').forEach(controle => {
+                    controle.addEventListener('mousedown', salvarSelecaoEditorWord);
+                    controle.addEventListener('click', salvarSelecaoEditorWord);
+                });
+            }
+
+            editor.addEventListener('paste', function(evento) {
+                const clipboard = evento.clipboardData;
                 if (!clipboard) return;
-                const html = clipboard.getData('text/html');
-                if (html) {
-                    e.preventDefault();
-                    const limpo = limparHtmlColadoWord(html);
-                    restaurarSelecaoEditorWord();
-                    document.execCommand('insertHTML', false, limpo);
-                    salvarSelecaoEditorWord();
+
+                const htmlClipboard = clipboard.getData('text/html');
+                const textoClipboard = clipboard.getData('text/plain') || '';
+                if (!htmlClipboard) {
+                    evento.preventDefault();
+                    document.execCommand('insertText', false, textoClipboard);
+                    return;
                 }
+
+                const fragmento = limparHtmlColadoWord(htmlClipboard);
+                evento.preventDefault();
+                restaurarSelecaoEditorWord();
+                const sel = window.getSelection();
+                if (sel && sel.rangeCount && editor.contains(sel.anchorNode)) {
+                    const range = sel.getRangeAt(0);
+                    range.deleteContents();
+                    range.insertNode(fragmento);
+                    range.collapse(false);
+                    sel.removeAllRanges();
+                    sel.addRange(range);
+                } else {
+                    editor.appendChild(fragmento);
+                }
+                salvarSelecaoEditorWord();
             });
         }
 
-        function abrirFormularioBlog() {
-            limparFormBlog();
-            document.getElementById('boxFormularioBlog').style.display = 'block';
-            configurarEventosEditorWord();
-        }
+        function abrirFormularioBlog() { limparFormBlog(); document.getElementById('boxFormularioBlog').style.display = 'block'; }
         function fecharFormularioBlog() { document.getElementById('boxFormularioBlog').style.display = 'none'; }
-
         function limparFormBlog() {
             document.getElementById('formBlog').reset();
             document.getElementById('editBlogId').value = '';
             document.getElementById('postImagemBase64').value = '';
             document.getElementById('editorConteudoWord').innerHTML = '';
-            selecaoEditorWordSalva = null;
             const img = document.getElementById('previaBlogImg');
             img.src = ''; img.style.display = 'none';
-            acaoSubmitBlogAtual = 'Publicado';
+        }
+        function definirAcaoSubmitBlog(acao) { acaoSubmitBlogAtual = acao; }
+        function submeterArtigoComStatus(statusDesejado) {
+            acaoSubmitBlogAtual = statusDesejado;
+            if (document.getElementById('formBlog').reportValidity()) salvarArtigoBlog({ preventDefault: () => {} }, statusDesejado);
+        }
+        function previaFormularioBlog() {
+            const titulo = document.getElementById('postTitulo').value || 'Sem título';
+            const resumo = document.getElementById('postResumo').value || '';
+            const img = document.getElementById('postImagemBase64').value;
+            const html = document.getElementById('editorConteudoWord').innerHTML || '';
+            abrirModalGenerico(`👁️ Prévia do Artigo`, `
+                <h2 style="font-size:21px; margin-bottom:8px;">${titulo}</h2>
+                <p style="font-size:12px; color:#9ca3af;"><strong>Resumo:</strong> ${resumo}</p>
+                ${img ? `<img src="${img}" alt="Capa" class="previa-img">` : ''}
+                <div class="previa-texto">${html}</div>
+            `);
         }
 
-        function definirAcaoSubmitBlog(status) { acaoSubmitBlogAtual = status; }
-        function submeterArtigoComStatus(status) {
-            acaoSubmitBlogAtual = status;
-            document.getElementById('formBlog').requestSubmit();
-        }
-
-        async function salvarArtigoBlog(e) {
+        async function salvarArtigoBlog(e, statusForcado = null) {
             e.preventDefault();
             const user = obterUsuarioLogado();
             if (!user) return;
             const editId = document.getElementById('editBlogId').value;
-            const titulo = document.getElementById('postTitulo').value.trim();
-            const area = document.getElementById('postArea').value;
-            const dataTexto = document.getElementById('postData').value.trim();
-            const resumo = document.getElementById('postResumo').value.trim();
-            const conteudoHtml = document.getElementById('editorConteudoWord').innerHTML.trim();
-            const imagem = document.getElementById('postImagemBase64').value;
-            const status = acaoSubmitBlogAtual || 'Publicado';
-
-            if (!titulo || !area || !dataTexto || !resumo || !conteudoHtml) {
-                alert('Preencha título, área, data, resumo e conteúdo do artigo.');
-                return;
-            }
-
-            let dataIso = obterDataAtualISO();
-            const partes = dataTexto.split('/');
-            if (partes.length === 3) dataIso = `${partes[2]}-${partes[1].padStart(2, '0')}-${partes[0].padStart(2, '0')}`;
-
             const posts = obterPostsBlog();
+            const statusFinal = statusForcado || acaoSubmitBlogAtual || 'Publicado';
+            let autor = user.nome, autorPerfil = user.perfil, autorId = user.id;
+
             if (editId) {
                 const existente = posts.find(p => p.id === editId);
-                if (!existente || !podeMexerNoItem(existente)) { alert('Sem permissão para editar este artigo.'); return; }
-                const atualizado = {
-                    ...existente,
-                    titulo,
-                    area,
-                    data: dataTexto,
-                    dataIso,
-                    imagem: imagem || existente.imagem || '',
-                    resumo,
-                    conteudoHtml,
-                    status,
-                    atualizadoEm: agoraFormatado()
-                };
-                salvarPostsBlog(posts.map(p => p.id === editId ? atualizado : p));
-            } else {
-                posts.unshift({
-                    id: 'b_' + Date.now(),
-                    titulo,
-                    area,
-                    data: dataTexto,
-                    dataIso,
-                    imagem: imagem || '',
-                    resumo,
-                    conteudoHtml,
-                    status,
-                    autor: user.nome,
-                    autorPerfil: user.perfil,
-                    autorId: user.id,
-                    atualizadoEm: agoraFormatado()
-                });
-                salvarPostsBlog(posts);
+                if (existente) {
+                    if (!podeMexerNoItem(existente)) { alert('Somente quem publicou pode alterar este artigo (exceto CEO e Master).'); return; }
+                    autor = existente.autor || autor; autorPerfil = existente.autorPerfil || autorPerfil; autorId = existente.autorId || autorId;
+                }
             }
 
+            const dataStr = document.getElementById('postData').value.trim();
+            const parts = dataStr.split('/');
+            const iso = parts.length === 3 ? `${parts[2]}-${parts[1].padStart(2,'0')}-${parts[0].padStart(2,'0')}` : obterDataAtualISO();
+
+            const imgBruta = document.getElementById('postImagemBase64').value || (editId ? (posts.find(x => x.id === editId)?.imagem || '') : '');
+            const imgOtimizada = await comprimirDataUrlImagem(imgBruta);
+
+            const artigo = {
+                id: editId || ('b_' + Date.now()),
+                tipo: 'Blog',
+                titulo: document.getElementById('postTitulo').value.trim(),
+                area: document.getElementById('postArea').value,
+                data: dataStr,
+                dataIso: iso,
+                imagem: imgOtimizada,
+                resumo: document.getElementById('postResumo').value.trim(),
+                conteudoHtml: document.getElementById('editorConteudoWord').innerHTML.trim(),
+                status: statusFinal,
+                autor, autorPerfil, autorId,
+                atualizadoEm: agoraFormatado()
+            };
+
+            if (editId) {
+                const idx = posts.findIndex(p => p.id === editId);
+                if (idx !== -1) posts[idx] = artigo;
+            } else {
+                posts.unshift(artigo);
+            }
+
+            salvarPostsBlog(posts);
             atualizarUltimoAcesso(user.id);
             limparFormBlog();
             fecharFormularioBlog();
             renderizarTudo();
 
-            const sync = await sincronizarAutomaticoComGithub(`Atualiza blog (${status}): ${titulo}`);
-            if (sync.ok) {
-                alert('Artigo salvo e sincronizado automaticamente no site!');
+            if (statusFinal === 'Publicado') {
+                const sync = await sincronizarAutomaticoComGithub(`Publica artigo no blog: ${artigo.titulo}`);
+                if (sync.ok) {
+                    alert('Artigo publicado e sincronizado automaticamente no site!');
+                } else {
+                    alert('Artigo publicado e salvo!');
+                }
             } else {
-                alert('Artigo salvo com sucesso!');
+                alert('Artigo salvo como rascunho!');
             }
         }
 
-        function renderizarBlog() {
+        function renderizarAbaBlog() {
             const posts = obterPostsBlog();
-            const atuais = posts.filter(p => p.status !== 'Oculto');
-            const cont = document.getElementById('listaPublicacoesBlog');
-            if (atuais.length === 0) {
-                cont.innerHTML = '<p style="color:#9ca3af; font-size:12px;">Nenhum artigo ativo no blog no momento.</p>';
-            } else {
-                cont.innerHTML = atuais.map(p => {
-                    const cls = p.status === 'Rascunho' ? 'rascunho' : '';
-                    return `
-                        <div class="item-gerenciado ${cls}">
-                            <div class="item-info">
-                                <div class="item-topo-meta">
-                                    <span class="tag-tipo">${p.area}</span>
-                                    <span class="tag-status ${classeStatusPost(p.status)}">${p.status}</span>
-                                    <span style="font-size:11px; color:#9ca3af;">📅 ${p.data}</span>
-                                </div>
-                                <h4>${p.titulo}</h4>
-                                <div class="item-resumo">${p.resumo}</div>
-                                <div class="item-autor-data">✍️ Por <strong>${p.autor}</strong> (${p.autorPerfil || 'Equipe'})</div>
+            const pubEl = document.getElementById('listaPublicacoesBlog');
+            const publicados = posts.filter(p => p.status === 'Publicado');
+            pubEl.innerHTML = publicados.length === 0
+                ? '<p style="color:#9ca3af; font-size:12px;">Nenhum artigo publicado ainda. Clique em <strong>➕ Novo</strong> para criar o primeiro.</p>'
+                : publicados.map(p => `
+                    <div class="item-gerenciado">
+                        <div class="item-info">
+                            <div class="item-topo-meta">
+                                <span class="tag-status status-publicado">${p.status}</span>
+                                <span>${p.area} · ${p.data}</span>
                             </div>
-                            ${gerarBotoesPost('Blog', p)}
+                            <h4>${p.titulo}</h4>
+                            <p class="item-resumo">${p.resumo}</p>
+                            <div class="item-autor-data">👤 Publicado por: <strong>${p.autor}</strong></div>
                         </div>
-                    `;
-                }).join('');
-            }
+                        ${gerarBotoesPost('Blog', p)}
+                    </div>
+                `).join('');
 
-            const tbodyHist = document.getElementById('corpoTabelaBlogHistorico');
-            if (posts.length === 0) {
-                tbodyHist.innerHTML = '<tr><td colspan="5" style="color:#9ca3af;">Nenhum artigo no histórico do blog.</td></tr>';
-            } else {
-                tbodyHist.innerHTML = posts.map(p => `
+            const tbody = document.getElementById('corpoTabelaBlogHistorico');
+            const hist = posts.filter(p => p.status === 'Publicado' || p.status === 'Oculto');
+            tbody.innerHTML = hist.length === 0
+                ? '<tr><td colspan="5" style="color:#9ca3af;">Sem registros no histórico ainda.</td></tr>'
+                : hist.map(p => `
                     <tr>
                         <td>${p.data}</td>
                         <td><strong>${p.titulo}</strong></td>
@@ -3565,30 +2932,356 @@
                         <td>${gerarBotoesPost('Blog', p)}</td>
                     </tr>
                 `).join('');
+        }
+
+        async function alterarStatusPost(tipo, id, novoStatus) {
+            const user = obterUsuarioLogado();
+            if (!user) return;
+            if (tipo === 'Blog') {
+                const lista = obterPostsBlog();
+                const idx = lista.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                if (!podeMexerNoItem(lista[idx])) { alert('Somente quem publicou pode mexer neste post (exceto CEO e Master).'); return; }
+                lista[idx].status = novoStatus; lista[idx].atualizadoEm = agoraFormatado();
+                salvarPostsBlog(lista);
+            } else if (tipo === 'Aviso') {
+                const lista = obterAvisos();
+                const idx = lista.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                if (!podeMexerNoItem(lista[idx])) { alert('Somente quem publicou pode mexer neste aviso (exceto CEO e Master).'); return; }
+                lista[idx].status = novoStatus; lista[idx].atualizadoEm = agoraFormatado();
+                salvarAvisos(lista);
+            } else {
+                const lista = obterCardsInsta();
+                const idx = lista.findIndex(x => x.id === id);
+                if (idx === -1) return;
+                if (!podeMexerNoItem(lista[idx])) { alert('Somente quem publicou pode mexer neste card (exceto CEO e Master).'); return; }
+                lista[idx].status = novoStatus; lista[idx].atualizadoEm = agoraFormatado();
+                salvarCardsInsta(lista);
+                aplicarLimiteTresCardsVisiveis();
+            }
+            atualizarUltimoAcesso(user.id);
+            renderizarTudo();
+            await sincronizarAutomaticoComGithub(`Altera status (${tipo}) para ${novoStatus}`);
+        }
+
+        async function excluirPost(tipo, id) {
+            const user = obterUsuarioLogado();
+            if (!user) return;
+            if (tipo === 'Blog') {
+                const lista = obterPostsBlog();
+                const alvo = lista.find(x => x.id === id);
+                if (!alvo || !podeMexerNoItem(alvo)) { alert('Somente quem publicou pode excluir este item (exceto CEO e Master).'); return; }
+                if (!confirm('Excluir este item?')) return;
+                salvarPostsBlog(lista.filter(x => x.id !== id));
+            } else if (tipo === 'Aviso') {
+                const lista = obterAvisos();
+                const alvo = lista.find(x => x.id === id);
+                if (!alvo || !podeMexerNoItem(alvo)) { alert('Somente quem publicou pode excluir este aviso (exceto CEO e Master).'); return; }
+                if (!confirm('Excluir este aviso?')) return;
+                salvarAvisos(lista.filter(x => x.id !== id));
+            } else {
+                const lista = obterCardsInsta();
+                const alvo = lista.find(x => x.id === id);
+                if (!alvo || !podeMexerNoItem(alvo)) { alert('Somente quem publicou pode excluir este card (exceto CEO e Master).'); return; }
+                if (!confirm('Excluir este card?')) return;
+                salvarCardsInsta(lista.filter(x => x.id !== id));
+            }
+            atualizarUltimoAcesso(user.id);
+            renderizarTudo();
+            await sincronizarAutomaticoComGithub(`Remove item (${tipo})`);
+        }
+
+        function editarItem(tipo, id) {
+            if (tipo === 'Blog') {
+                const p = obterPostsBlog().find(x => x.id === id);
+                if (!p) return;
+                if (!podeMexerNoItem(p)) { alert('Somente quem publicou pode editar este artigo (exceto CEO e Master).'); return; }
+                trocarAba('abaBlog', document.querySelector('.nav-lateral-btn[data-aba="abaBlog"]'));
+                document.getElementById('boxFormularioBlog').style.display = 'block';
+                document.getElementById('editBlogId').value = p.id;
+                document.getElementById('postTitulo').value = p.titulo;
+                document.getElementById('postArea').value = p.area || '';
+                document.getElementById('postData').value = p.data || '';
+                document.getElementById('postImagemBase64').value = p.imagem || '';
+                document.getElementById('postResumo').value = p.resumo || '';
+                document.getElementById('editorConteudoWord').innerHTML = p.conteudoHtml || '';
+                const imgPrev = document.getElementById('previaBlogImg');
+                if (p.imagem) { imgPrev.src = p.imagem; imgPrev.style.display = 'block'; } else imgPrev.style.display = 'none';
+                voltarAoTopo();
+            } else if (tipo === 'Aviso') {
+                editarAviso(id);
+            } else {
+                const c = obterCardsInsta().find(x => x.id === id);
+                if (!c) return;
+                if (!podeMexerNoItem(c)) { alert('Somente quem publicou pode editar este card (exceto CEO e Master).'); return; }
+                trocarAba('abaInstagram', document.querySelector('.nav-lateral-btn[data-aba="abaInstagram"]'));
+                document.getElementById('boxFormularioInsta').style.display = 'block';
+                document.getElementById('editInstaId').value = c.id;
+                document.getElementById('instaLink').value = c.linkPublicacao || '';
+                document.getElementById('instaImagemBase64').value = c.imagem || '';
+                document.getElementById('instaStatus').value = c.status || 'Publicado';
+                const imgPrev = document.getElementById('previaInstaImg');
+                if (c.imagem) { imgPrev.src = c.imagem; imgPrev.style.display = 'block'; } else imgPrev.style.display = 'none';
+                voltarAoTopo();
             }
         }
 
-        /* INSTAGRAM (MÁX. 3 CARDS VISÍVEIS EM LINHA ÚNICA + TABELA DE HISTÓRICO) */
-        function aplicarLimiteTresCardsVisiveis() {
-            const cards = obterCardsInsta();
-            const publicados = cards.filter(c => c.status === 'Publicado');
-            if (publicados.length <= 3) return;
-            const excedentes = publicados.slice(3).map(c => c.id);
-            salvarCardsInsta(cards.map(c => excedentes.includes(c.id) ? { ...c, status: 'Oculto' } : c));
+        function alternarCampoGifAviso() {
+            const modo = document.getElementById('avisoIconeSelecao').value;
+            const boxGif = document.getElementById('boxGifAviso');
+            if (!boxGif) return;
+            boxGif.style.display = (modo === 'gif') ? 'block' : 'none';
         }
 
-        function abrirFormularioInsta() {
-            limparFormInsta();
-            document.getElementById('boxFormularioInsta').style.display = 'block';
+        function atualizarPreviaGifUrl() {
+            const url = normalizarUrlPublicacao(document.getElementById('avisoGifUrl').value);
+            const img = document.getElementById('previaAvisoGif');
+            if (!img) return;
+            if (url) {
+                document.getElementById('avisoGifBase64').value = url;
+                img.src = url;
+                img.style.display = 'block';
+            }
         }
+
+        function abrirFormularioAviso() {
+            limparFormAviso();
+            document.getElementById('tituloFormAviso').innerText = 'Novo Aviso';
+            document.getElementById('boxFormularioAviso').style.display = 'block';
+        }
+
+        function fecharFormularioAviso() {
+            document.getElementById('boxFormularioAviso').style.display = 'none';
+        }
+
+        function limparFormAviso() {
+            document.getElementById('formAviso').reset();
+            document.getElementById('editAvisoId').value = '';
+            document.getElementById('avisoTipo').value = 'Informativo';
+            document.getElementById('avisoArea').value = 'Geral';
+            document.getElementById('avisoExibicao').value = 'Topo do site';
+            document.getElementById('avisoStatus').value = 'Publicado';
+            document.getElementById('avisoIconeSelecao').value = '📢';
+            document.getElementById('avisoGifBase64').value = '';
+            document.getElementById('avisoGifUrl').value = '';
+            const img = document.getElementById('previaAvisoGif');
+            if (img) { img.src = ''; img.style.display = 'none'; }
+            alternarCampoGifAviso();
+        }
+
+        function editarAviso(id) {
+            const a = obterAvisos().find(x => x.id === id);
+            if (!a) return;
+            if (!podeMexerNoItem(a)) {
+                alert('Somente quem publicou pode editar este aviso (exceto CEO e Master).');
+                return;
+            }
+            trocarAba('abaAvisos', document.querySelector('.nav-lateral-btn[data-aba="abaAvisos"]'));
+            document.getElementById('boxFormularioAviso').style.display = 'block';
+            document.getElementById('tituloFormAviso').innerText = 'Editar Aviso';
+            document.getElementById('editAvisoId').value = a.id;
+            document.getElementById('avisoTipo').value = a.tipoAviso || 'Informativo';
+            document.getElementById('avisoArea').value = a.area || 'Geral';
+            document.getElementById('avisoTitulo').value = a.titulo || '';
+            document.getElementById('avisoExibicao').value = a.exibicao || 'Topo do site';
+            document.getElementById('avisoStatus').value = a.status || 'Publicado';
+            document.getElementById('avisoTextoCompleto').value = a.textoCompleto || '';
+
+            const tipoIcone = a.iconeTipo || '📢';
+            document.getElementById('avisoIconeSelecao').value = tipoIcone;
+            alternarCampoGifAviso();
+
+            const gifSrc = a.gifUrl || a.gifBase64 || '';
+            document.getElementById('avisoGifBase64').value = a.gifBase64 || gifSrc || '';
+            document.getElementById('avisoGifUrl').value = a.gifUrl || '';
+            const img = document.getElementById('previaAvisoGif');
+            if (tipoIcone === 'gif' && gifSrc && img) {
+                img.src = gifSrc;
+                img.style.display = 'block';
+            } else if (img) {
+                img.src = '';
+                img.style.display = 'none';
+            }
+            voltarAoTopo();
+        }
+
+        async function salvarAviso(e) {
+            e.preventDefault();
+            const user = obterUsuarioLogado();
+            if (!user) return;
+
+            const editId = document.getElementById('editAvisoId').value;
+            const avisos = obterAvisos();
+            const tipoAviso = document.getElementById('avisoTipo').value;
+            const area = document.getElementById('avisoArea').value;
+            const titulo = document.getElementById('avisoTitulo').value.trim();
+            const exibicao = document.getElementById('avisoExibicao').value;
+            const status = document.getElementById('avisoStatus').value;
+            const iconeTipo = document.getElementById('avisoIconeSelecao').value;
+            const textoCompleto = document.getElementById('avisoTextoCompleto').value.trim();
+            const gifUrlDigitada = normalizarUrlPublicacao(document.getElementById('avisoGifUrl').value);
+            const gifBase64Digitado = document.getElementById('avisoGifBase64').value || '';
+
+            if (!titulo || !textoCompleto) {
+                alert('Preencha o título e o texto completo do aviso.');
+                return;
+            }
+
+            let autor = user.nome, autorPerfil = user.perfil, autorId = user.id;
+            let existente = null;
+            if (editId) {
+                existente = avisos.find(x => x.id === editId);
+                if (existente) {
+                    if (!podeMexerNoItem(existente)) {
+                        alert('Somente quem publicou pode alterar este aviso (exceto CEO e Master).');
+                        return;
+                    }
+                    autor = existente.autor || autor;
+                    autorPerfil = existente.autorPerfil || autorPerfil;
+                    autorId = existente.autorId || autorId;
+                }
+            }
+
+            const gifFinal = iconeTipo === 'gif'
+                ? await comprimirDataUrlImagem(gifBase64Digitado || gifUrlDigitada || (existente ? (existente.gifBase64 || existente.gifUrl || '') : ''))
+                : '';
+
+            const iso = existente?.dataIso || obterDataAtualISO();
+            const registro = {
+                id: editId || ('a_' + Date.now()),
+                tipo: 'Aviso',
+                tipoAviso,
+                area,
+                titulo,
+                exibicao,
+                status,
+                iconeTipo,
+                iconeEmoji: (iconeTipo !== 'sem' && iconeTipo !== 'gif') ? iconeTipo : '',
+                gifUrl: gifUrlDigitada,
+                gifBase64: gifFinal,
+                textoCompleto,
+                resumo: textoCompleto,
+                data: existente?.data || formatarDataBr(iso),
+                dataIso: iso,
+                autor,
+                autorPerfil,
+                autorId,
+                atualizadoEm: agoraFormatado()
+            };
+
+            if (editId) {
+                const idx = avisos.findIndex(x => x.id === editId);
+                if (idx !== -1) avisos[idx] = registro;
+            } else {
+                avisos.unshift(registro);
+            }
+
+            salvarAvisos(avisos);
+            atualizarUltimoAcesso(user.id);
+            limparFormAviso();
+            fecharFormularioAviso();
+            renderizarTudo();
+
+            const sync = await sincronizarAutomaticoComGithub(`Atualiza aviso (${status}): ${registro.titulo}`);
+            if (sync.ok) {
+                alert('Aviso salvo e sincronizado automaticamente no site!');
+            } else {
+                alert('Aviso salvo com sucesso!');
+            }
+        }
+
+        function renderizarMidiaAviso(aviso) {
+            if (aviso.iconeTipo === 'gif') {
+                const src = aviso.gifBase64 || aviso.gifUrl || '';
+                if (src) {
+                    return `<img src="${src}" alt="GIF do aviso" style="max-width:72px; max-height:48px; object-fit:contain; border-radius:4px; vertical-align:middle; margin-right:6px;">`;
+                }
+                return '';
+            }
+            if (aviso.iconeTipo === 'sem') return '';
+            return `<span style="font-size:15px;">${aviso.iconeEmoji || '📢'}</span>`;
+        }
+
+        function renderizarAbaAvisos() {
+            const avisos = obterAvisos();
+            const ativos = avisos.filter(a => a.status === 'Publicado');
+            const contAtivos = document.getElementById('listaAvisosAtivos');
+
+            if (contAtivos) {
+                contAtivos.innerHTML = ativos.length === 0
+                    ? '<p style="color:#9ca3af; font-size:12px;">Nenhum aviso publicado no momento. Clique em <strong>➕ Novo Aviso</strong> para cadastrar.</p>'
+                    : ativos.map(a => `
+                        <div class="item-gerenciado">
+                            <div class="item-info">
+                                <div class="item-topo-meta">
+                                    ${renderizarMidiaAviso(a)}
+                                    <span class="tag-tipo">${a.tipoAviso || 'Informativo'}</span>
+                                    <span class="tag-tipo">${a.area || 'Geral'}</span>
+                                    <span class="tag-status status-publicado">${a.status}</span>
+                                    <span style="font-size:11px; color:var(--cor-dourado);">🖥️ ${a.exibicao || 'Topo do site'}</span>
+                                </div>
+                                <h4>${a.titulo}</h4>
+                                <p class="item-resumo">${a.textoCompleto || ''}</p>
+                                <div class="item-autor-data">👤 Por <strong>${a.autor}</strong> · 🕒 ${a.atualizadoEm || a.data}</div>
+                            </div>
+                            ${gerarBotoesPost('Aviso', a)}
+                        </div>
+                    `).join('');
+            }
+
+            const tbody = document.getElementById('corpoTabelaAvisos');
+            if (tbody) {
+                tbody.innerHTML = avisos.length === 0
+                    ? '<tr><td colspan="7" style="color:#9ca3af;">Nenhum aviso cadastrado até o momento.</td></tr>'
+                    : avisos.map(a => `
+                        <tr>
+                            <td>${a.data || formatarDataBr(a.dataIso)}</td>
+                            <td>
+                                <div><strong>${a.tipoAviso || 'Informativo'}</strong></div>
+                                <div style="font-size:11px; color:#9ca3af;">${a.area || 'Geral'}</div>
+                            </td>
+                            <td>
+                                <div style="display:flex; align-items:center; gap:6px;">
+                                    ${renderizarMidiaAviso(a)}
+                                    <strong>${a.titulo}</strong>
+                                </div>
+                            </td>
+                            <td>${a.exibicao || 'Topo do site'}</td>
+                            <td>${a.autor}</td>
+                            <td><span class="tag-status ${classeStatusPost(a.status)}">${a.status}</span></td>
+                            <td>${gerarBotoesPost('Aviso', a)}</td>
+                        </tr>
+                    `).join('');
+            }
+        }
+
+        function abrirFormularioInsta() { limparFormInsta(); document.getElementById('boxFormularioInsta').style.display = 'block'; }
         function fecharFormularioInsta() { document.getElementById('boxFormularioInsta').style.display = 'none'; }
-
         function limparFormInsta() {
             document.getElementById('formInsta').reset();
             document.getElementById('editInstaId').value = '';
+            document.getElementById('instaLink').value = '';
             document.getElementById('instaImagemBase64').value = '';
             const img = document.getElementById('previaInstaImg');
             img.src = ''; img.style.display = 'none';
+        }
+
+        function aplicarLimiteTresCardsVisiveis() {
+            const lista = obterCardsInsta();
+            const publicados = lista.filter(c => c.status === 'Publicado');
+            if (publicados.length > 3) {
+                const idsManter = new Set(publicados.slice(-3).map(x => x.id));
+                salvarCardsInsta(lista.map(c => (c.status === 'Publicado' && !idsManter.has(c.id)) ? { ...c, status: 'Oculto' } : c));
+            }
+        }
+
+        function renderizarImagemCardInstagram(card, linkSeguro, estiloExtra = '') {
+            if (!card.imagem) return '';
+            const rotulo = obterRotuloCardInstagram(card);
+            const imgTag = `<img src="${card.imagem}" alt="${rotulo}" class="previa-img" style="${estiloExtra}">`;
+            if (!linkSeguro) return imgTag;
+            return `<a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="link-imagem-card" title="Abrir publicação no Instagram">${imgTag}</a>`;
         }
 
         async function salvarCardInstagram(e) {
@@ -3596,66 +3289,56 @@
             const user = obterUsuarioLogado();
             if (!user) return;
             const editId = document.getElementById('editInstaId').value;
-            const linkPublicacao = normalizarUrlPublicacao(document.getElementById('instaLink').value);
-            const status = document.getElementById('instaStatus').value;
-            const imagemUpload = document.getElementById('instaImagemBase64').value;
-
-            if (!linkPublicacao) {
-                alert('Informe um link válido da publicação no Instagram (começando com https://).');
+            const lista = obterCardsInsta();
+            const statusEscolhido = document.getElementById('instaStatus').value;
+            const linkValidado = normalizarUrlPublicacao(document.getElementById('instaLink').value);
+            if (!linkValidado) {
+                alert('Informe um link válido da publicação no Instagram começando com http:// ou https://.');
                 return;
             }
 
-            const cards = obterCardsInsta();
+            let autor = user.nome, autorPerfil = user.perfil, autorId = user.id;
+
             if (editId) {
-                const existente = cards.find(c => c.id === editId);
-                if (!existente || !podeMexerNoItem(existente)) { alert('Sem permissão para editar este card.'); return; }
-                const imagemFinal = imagemUpload || existente.imagem || '';
-                if (!imagemFinal) { alert('Envie uma imagem para o card.'); return; }
-                const atualizado = {
-                    ...existente,
-                    titulo: obterRotuloCardInstagram({ ...existente, linkPublicacao }),
-                    linkPublicacao,
-                    imagem: imagemFinal,
-                    status,
-                    atualizadoEm: agoraFormatado()
-                };
-                salvarCardsInsta(cards.map(c => c.id === editId ? atualizado : c));
+                const existente = lista.find(x => x.id === editId);
+                if (existente) {
+                    if (!podeMexerNoItem(existente)) { alert('Somente quem publicou pode alterar este card (exceto CEO e Master).'); return; }
+                    autor = existente.autor || autor; autorPerfil = existente.autorPerfil || autorPerfil; autorId = existente.autorId || autorId;
+                }
+            }
+
+            const imgBase64 = document.getElementById('instaImagemBase64').value || (editId ? (lista.find(x => x.id === editId)?.imagem || '') : '');
+            if (!imgBase64) { alert('Selecione uma imagem do celular ou computador.'); return; }
+            const imgOtimizada = await comprimirDataUrlImagem(imgBase64);
+
+            const card = {
+                id: editId || ('i_' + Date.now()),
+                tipo: 'Instagram',
+                titulo: linkValidado,
+                linkPublicacao: linkValidado,
+                data: formatarDataBr(obterDataAtualISO()),
+                dataIso: obterDataAtualISO(),
+                imagem: imgOtimizada,
+                status: statusEscolhido,
+                autor, autorPerfil, autorId,
+                atualizadoEm: agoraFormatado()
+            };
+
+            if (editId) {
+                const idx = lista.findIndex(x => x.id === editId);
+                if (idx !== -1) lista[idx] = card;
             } else {
-                if (!imagemUpload) { alert('Envie uma imagem para o card.'); return; }
-                const iso = obterDataAtualISO();
-                cards.unshift({
-                    id: 'i_' + Date.now(),
-                    titulo: obterRotuloCardInstagram({ linkPublicacao }),
-                    data: formatarDataBr(iso),
-                    dataIso: iso,
-                    linkPublicacao,
-                    imagem: imagemUpload,
-                    status,
-                    autor: user.nome,
-                    autorPerfil: user.perfil,
-                    autorId: user.id,
-                    atualizadoEm: agoraFormatado()
-                });
-                salvarCardsInsta(cards);
+                lista.push(card);
             }
 
-            if (status === 'Publicado') {
-                const atualizados = obterCardsInsta();
-                const alvoId = editId || atualizados[0].id;
-                let contPub = 0;
-                salvarCardsInsta(atualizados.map(c => {
-                    if (c.id === alvoId) { contPub++; return { ...c, status: 'Publicado' }; }
-                    if (c.status === 'Publicado') { contPub++; return contPub > 3 ? { ...c, status: 'Oculto' } : c; }
-                    return c;
-                }));
-            }
-
+            salvarCardsInsta(lista);
+            aplicarLimiteTresCardsVisiveis();
             atualizarUltimoAcesso(user.id);
             limparFormInsta();
             fecharFormularioInsta();
             renderizarTudo();
 
-            const sync = await sincronizarAutomaticoComGithub('Atualiza cards do Instagram via painel');
+            const sync = await sincronizarAutomaticoComGithub('Atualiza card do Instagram via painel');
             if (sync.ok) {
                 alert('Card salvo e sincronizado automaticamente no site!');
             } else {
@@ -3663,322 +3346,227 @@
             }
         }
 
-        function renderizarInstagram() {
-            aplicarLimiteTresCardsVisiveis();
-            const cards = obterCardsInsta();
-            const visiveis = cards.filter(c => c.status === 'Publicado').slice(0, 3);
-            const contAtuais = document.getElementById('listaCardsAtuaisInstagram');
+        function renderizarAbaInstagram() {
+            const lista = obterCardsInsta();
+            const atuais = lista.filter(c => c.status === 'Publicado').slice(-3);
 
-            if (visiveis.length === 0) {
-                contAtuais.innerHTML = '<p style="color:#9ca3af; font-size:12px;">Nenhum card publicado visível no site no momento.</p>';
-            } else {
-                contAtuais.innerHTML = visiveis.map(c => {
+            const atuaisEl = document.getElementById('listaCardsAtuaisInstagram');
+            atuaisEl.innerHTML = atuais.length === 0
+                ? '<p style="color:#9ca3af; font-size:12px;">Nenhum card criado ainda. Clique em <strong>➕ Novo</strong> para adicionar.</p>'
+                : atuais.map(c => {
                     const linkSeguro = normalizarUrlPublicacao(c.linkPublicacao);
+                    const rotuloCard = obterRotuloCardInstagram(c);
                     const linkHtml = linkSeguro
-                        ? `<a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="link-publicacao-card">${linkSeguro}</a>`
+                        ? `<a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="link-publicacao-card">🔗 ${rotuloCard}</a>`
                         : '';
-                    const imagemHtml = c.imagem
-                        ? (linkSeguro
-                            ? `<a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="link-imagem-card" title="Abrir publicação no Instagram"><img src="${c.imagem}" alt="Card Instagram" style="width:100%; max-height:140px; object-fit:contain; border-radius:4px; display:block; background:#0b0d14; padding:4px;"></a>`
-                            : `<img src="${c.imagem}" alt="Card Instagram" style="width:100%; max-height:140px; object-fit:contain; border-radius:4px; margin:8px 0; display:block; background:#0b0d14; padding:4px;">`)
-                        : '';
+                    const imagemClicavelHtml = renderizarImagemCardInstagram(c, linkSeguro, 'max-height:130px; margin:0;');
                     return `
                         <div class="card-visivel-item">
                             <div>
                                 <div class="item-topo-meta">
-                                    <span class="tag-status status-publicado">Publicado</span>
-                                    <span style="font-size:11px; color:#9ca3af;">📅 ${c.data}</span>
+                                    <span class="tag-status status-publicado">Visível no Site</span>
+                                    <span>🕒 ${c.atualizadoEm}</span>
                                 </div>
                                 ${linkHtml}
-                                ${imagemHtml}
-                                <div class="item-autor-data">📸 Por <strong>${c.autor}</strong></div>
+                                ${imagemClicavelHtml}
+                                <div class="item-autor-data">👤 Responsável: <strong>${c.autor}</strong></div>
                             </div>
                             ${gerarBotoesPost('Instagram', c)}
                         </div>
                     `;
                 }).join('');
-            }
 
-            const tbodyHist = document.getElementById('corpoTabelaInstaHistorico');
-            if (cards.length === 0) {
-                tbodyHist.innerHTML = '<tr><td colspan="5" style="color:#9ca3af;">Nenhum card no histórico do Instagram.</td></tr>';
-            } else {
-                tbodyHist.innerHTML = cards.map(c => {
-                    const linkSeguro = normalizarUrlPublicacao(c.linkPublicacao);
-                    const rotulo = obterRotuloCardInstagram(c);
-                    const tituloCelula = linkSeguro
-                        ? `<a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="link-publicacao-card">${rotulo}</a>`
-                        : `<strong>${rotulo}</strong>`;
-                    return `
-                        <tr>
-                            <td>${c.data}</td>
-                            <td>${tituloCelula}</td>
-                            <td>${c.autor}</td>
-                            <td><span class="tag-status ${classeStatusPost(c.status)}">${c.status}</span></td>
-                            <td>${gerarBotoesPost('Instagram', c)}</td>
-                        </tr>
-                    `;
-                }).join('');
-            }
-        }
-
-        async function alterarStatusPost(tipo, id, novoStatus) {
-            if (tipo === 'Blog') {
-                const posts = obterPostsBlog();
-                const alvo = posts.find(p => p.id === id);
-                if (!alvo || !podeMexerNoItem(alvo)) { alert('Sem permissão para alterar este artigo.'); return; }
-                salvarPostsBlog(posts.map(p => p.id === id ? { ...p, status: novoStatus, atualizadoEm: agoraFormatado() } : p));
-            } else {
-                const cards = obterCardsInsta();
-                const alvo = cards.find(c => c.id === id);
-                if (!alvo || !podeMexerNoItem(alvo)) { alert('Sem permissão para alterar este card.'); return; }
-                if (novoStatus === 'Publicado') {
-                    let contPub = 0;
-                    salvarCardsInsta(cards.map(c => {
-                        if (c.id === id) { contPub++; return { ...c, status: 'Publicado', atualizadoEm: agoraFormatado() }; }
-                        if (c.status === 'Publicado') { contPub++; return contPub > 3 ? { ...c, status: 'Oculto' } : c; }
-                        return c;
-                    }));
-                } else {
-                    salvarCardsInsta(cards.map(c => c.id === id ? { ...c, status: novoStatus, atualizadoEm: agoraFormatado() } : c));
-                }
-            }
-            renderizarTudo();
-            await sincronizarAutomaticoComGithub(`Altera status de ${tipo} para ${novoStatus}`);
-        }
-
-        async function excluirPost(tipo, id) {
-            if (!confirm('Excluir este item?')) return;
-            if (tipo === 'Blog') {
-                const alvo = obterPostsBlog().find(p => p.id === id);
-                if (!alvo || !podeMexerNoItem(alvo)) { alert('Sem permissão para excluir este artigo.'); return; }
-                salvarPostsBlog(obterPostsBlog().filter(p => p.id !== id));
-            } else {
-                const alvo = obterCardsInsta().find(c => c.id === id);
-                if (!alvo || !podeMexerNoItem(alvo)) { alert('Sem permissão para excluir este card.'); return; }
-                salvarCardsInsta(obterCardsInsta().filter(c => c.id !== id));
-            }
-            renderizarTudo();
-            await sincronizarAutomaticoComGithub(`Exclui item de ${tipo}`);
-        }
-
-        function editarItem(tipo, id) {
-            if (tipo === 'Blog') {
-                const p = obterPostsBlog().find(x => x.id === id);
-                if (!p) return;
-                if (!podeMexerNoItem(p)) { alert('Somente quem publicou pode editar este artigo.'); return; }
-                trocarAba('abaBlog', document.querySelector('.nav-lateral-btn[data-aba="abaBlog"]'));
-                abrirFormularioBlog();
-                document.getElementById('editBlogId').value = p.id;
-                document.getElementById('postTitulo').value = p.titulo;
-                document.getElementById('postArea').value = p.area;
-                document.getElementById('postData').value = p.data;
-                document.getElementById('postResumo').value = p.resumo;
-                document.getElementById('editorConteudoWord').innerHTML = p.conteudoHtml || '';
-                document.getElementById('postImagemBase64').value = p.imagem || '';
-                const img = document.getElementById('previaBlogImg');
-                if (p.imagem) { img.src = p.imagem; img.style.display = 'block'; }
-            } else {
-                const c = obterCardsInsta().find(x => x.id === id);
-                if (!c) return;
-                if (!podeMexerNoItem(c)) { alert('Somente quem publicou pode editar este card.'); return; }
-                trocarAba('abaInstagram', document.querySelector('.nav-lateral-btn[data-aba="abaInstagram"]'));
-                abrirFormularioInsta();
-                document.getElementById('editInstaId').value = c.id;
-                document.getElementById('instaLink').value = c.linkPublicacao || '';
-                document.getElementById('instaStatus').value = c.status;
-                document.getElementById('instaImagemBase64').value = c.imagem || '';
-                const img = document.getElementById('previaInstaImg');
-                if (c.imagem) { img.src = c.imagem; img.style.display = 'block'; }
-            }
-        }
-
-        function visualizarPreviaItem(tipo, id) {
-            if (tipo === 'Blog') {
-                const p = obterPostsBlog().find(x => x.id === id);
-                if (!p) return;
-                const imgHtml = p.imagem ? `<img src="${p.imagem}" class="previa-img" alt="${p.titulo}">` : '';
-                abrirModalGenerico(p.titulo, `
-                    <p style="font-size:12px; color:var(--cor-dourado); margin-bottom:8px;">Área: ${p.area} · Data: ${p.data} · Por ${p.autor}</p>
-                    ${imgHtml}
-                    <p style="font-style:italic; color:#cbd5e1; margin-bottom:10px;">${p.resumo}</p>
-                    <div class="previa-texto">${p.conteudoHtml || ''}</div>
-                `);
-            } else {
-                const c = obterCardsInsta().find(x => x.id === id);
-                if (!c) return;
-                const linkSeguro = normalizarUrlPublicacao(c.linkPublicacao);
-                const rotulo = obterRotuloCardInstagram(c);
-                const imgHtml = c.imagem ? `<img src="${c.imagem}" class="previa-img" alt="${rotulo}">` : '';
-                abrirModalGenerico(rotulo, `
-                    <p style="font-size:12px; color:var(--cor-dourado); margin-bottom:8px;">Data: ${c.data} · Por ${c.autor}</p>
-                    ${imgHtml}
-                    ${linkSeguro ? `<p style="font-size:12px; margin-top:10px;">Link da publicação: <a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" style="color:var(--cor-dourado);">${linkSeguro}</a></p>` : ''}
-                `);
-            }
-        }
-
-        function previaFormularioBlog() {
-            const titulo = document.getElementById('postTitulo').value.trim() || 'Prévia do Artigo';
-            const area = document.getElementById('postArea').value || 'Área';
-            const dataTexto = document.getElementById('postData').value.trim() || formatarDataBr(obterDataAtualISO());
-            const resumo = document.getElementById('postResumo').value.trim();
-            const html = document.getElementById('editorConteudoWord').innerHTML.trim();
-            const imgSrc = document.getElementById('postImagemBase64').value;
-            const imgHtml = imgSrc ? `<img src="${imgSrc}" class="previa-img" alt="${titulo}">` : '';
-            abrirModalGenerico(titulo, `
-                <p style="font-size:12px; color:var(--cor-dourado); margin-bottom:8px;">Área: ${area} · Data: ${dataTexto}</p>
-                ${imgHtml}
-                ${resumo ? `<p style="font-style:italic; color:#cbd5e1; margin-bottom:10px;">${resumo}</p>` : ''}
-                <div class="previa-texto">${html || '<p style="color:#9ca3af;">Sem conteúdo ainda.</p>'}</div>
-            `);
-        }
-
-        /* GESTÃO DE ADMS (MASTER E ADVOGADA CEO) + CONTA & PERFIL */
-        function renderizarMembros() {
-            const user = obterUsuarioLogado();
-            const perm = permissoesDoPerfil(user ? user.perfil : '');
-            const tbody = document.getElementById('corpoTabelaMembros');
-            if (!tbody) return;
-            if (!perm.verGestaoMembros) { tbody.innerHTML = ''; return; }
-
-            const membros = obterMembros();
-            tbody.innerHTML = membros.map(m => {
-                const ehMasterAlvo = (m.perfil === PERFIS.MASTER);
-                const ceoNaoPodeMexerNoMaster = (user.perfil === PERFIS.CEO && ehMasterAlvo);
-                const podeEditar = perm.podeEditarOuExcluirPerfisExistentes && !ceoNaoPodeMexerNoMaster;
-                const podeBloquear = !m.protegido && !ceoNaoPodeMexerNoMaster;
-                const podeExcluir = !m.protegido && perm.podeEditarOuExcluirPerfisExistentes && !ceoNaoPodeMexerNoMaster;
-
-                let senhaHtml = '<span style="color:#9ca3af;">••••••••</span>';
-                if (perm.podeVerEEditarTodasSenhas) {
-                    const revelada = senhasReveladasMaster.has(m.id);
-                    const valorExibido = revelada ? (m.senha || '(sem senha)') : '••••••••';
-                    senhaHtml = `
-                        <span class="senha-celula-box">
-                            <span id="textoSenha_${m.id}">${valorExibido}</span>
-                            <button type="button" class="btn-mascara-senha" onclick="alternarMascaraSenhaTabela('${m.id}')" title="Mostrar/Ocultar senha" aria-label="Mostrar/Ocultar senha">🎭</button>
-                        </span>
-                    `;
-                }
-
-                const labelBloqueio = m.status === 'Bloqueado' ? '🔓 Desbloquear' : '🔒 Bloquear';
-                const acoes = [];
-                if (podeEditar) {
-                    acoes.push(`<button type="button" class="btn-emoji" onclick="editarMembro('${m.id}')">✏️ <span>Editar</span></button>`);
-                }
-                if (podeBloquear) {
-                    acoes.push(`<button type="button" class="btn-emoji" onclick="alternarBloqueioMembro('${m.id}')">${labelBloqueio}</button>`);
-                }
-                if (podeExcluir) {
-                    acoes.push(`<button type="button" class="btn-emoji" onclick="excluirMembro('${m.id}')">🗑️ <span>Excluir</span></button>`);
-                }
-                if (acoes.length === 0) {
-                    acoes.push('<span style="font-size:11px; color:#9ca3af;">Somente visualização</span>');
-                }
-
-                return `
+            const tbody = document.getElementById('corpoTabelaInstaHistorico');
+            tbody.innerHTML = lista.length === 0
+                ? '<tr><td colspan="5" style="color:#9ca3af;">Nenhum card no histórico ainda.</td></tr>'
+                : lista.slice().reverse().map(c => `
                     <tr>
-                        <td><strong>${m.nome}</strong></td>
-                        <td>${m.usuario}</td>
-                        <td>${senhaHtml}</td>
-                        <td><span class="tag-tipo">${m.perfil}</span></td>
-                        <td>
-                            <div>Cadastro: ${m.dataCadastro || '-'}</div>
-                            <div style="font-size:11px; color:#9ca3af;">Último acesso: ${m.ultimoAcesso || '-'}</div>
-                        </td>
-                        <td><span class="tag-status ${m.status === 'Ativo' ? 'status-ativo' : 'status-bloqueado'}">${m.status}</span></td>
-                        <td><div class="acoes-item">${acoes.join('')}</div></td>
+                        <td>${c.atualizadoEm}</td>
+                        <td><strong>${obterRotuloCardInstagram(c)}</strong></td>
+                        <td>${c.autor}</td>
+                        <td><span class="tag-status ${classeStatusPost(c.status)}">${c.status}</span></td>
+                        <td>${gerarBotoesPost('Instagram', c)}</td>
                     </tr>
-                `;
-            }).join('');
+                `).join('');
         }
 
-        function alternarMascaraSenhaTabela(id) {
-            if (senhasReveladasMaster.has(id)) {
-                senhasReveladasMaster.delete(id);
-            } else {
-                senhasReveladasMaster.add(id);
+        function renderizarContaPerfil() {
+            const user = obterUsuarioLogado();
+            if (!user) return;
+            const membro = obterMembros().find(m => m.id === user.id) || user;
+            document.getElementById('meuNomePerfil').value = membro.nome || '';
+            document.getElementById('meuUsuarioPerfil').value = membro.usuario || '';
+            document.getElementById('meuNivelPerfil').value = membro.perfil || '';
+            document.getElementById('minhaNovaSenhaPerfil').value = '';
+            document.getElementById('minhaNovaSenhaPerfil').type = 'password';
+            document.getElementById('meuCadastroPerfil').value = membro.dataCadastro || '-';
+            document.getElementById('meuUltimoAcessoPerfil').value = membro.ultimoAcesso || '-';
+        }
+
+        function alternarMascaraMinhaSenha() {
+            const input = document.getElementById('minhaNovaSenhaPerfil');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function salvarMinhaContaPerfil(e) {
+            e.preventDefault();
+            const user = obterUsuarioLogado();
+            if (!user) return;
+            const membros = obterMembros();
+            const idx = membros.findIndex(m => m.id === user.id);
+            if (idx === -1) return;
+
+            const novoNome = document.getElementById('meuNomePerfil').value.trim();
+            const novoUsuario = document.getElementById('meuUsuarioPerfil').value.trim().toLowerCase();
+            const novaSenha = document.getElementById('minhaNovaSenhaPerfil').value.trim();
+
+            if (!novoNome || !novoUsuario) {
+                alert('Informe nome completo e usuário.');
+                return;
             }
-            renderizarMembros();
-        }
+            if (membros.some(m => m.id !== user.id && m.usuario.toLowerCase() === novoUsuario)) {
+                alert('Este usuário de login já está em uso por outro administrador.');
+                return;
+            }
 
-        function alternarMascaraInputSenha() {
-            const inp = document.getElementById('membroSenha');
-            inp.type = inp.type === 'password' ? 'text' : 'password';
+            membros[idx].nome = novoNome;
+            membros[idx].usuario = novoUsuario;
+            if (novaSenha) membros[idx].senha = novaSenha;
+            membros[idx].ultimoAcesso = agoraFormatado();
+
+            salvarMembros(membros);
+
+            const novaSessao = {
+                id: membros[idx].id,
+                nome: membros[idx].nome,
+                usuario: membros[idx].usuario,
+                perfil: membros[idx].perfil
+            };
+            sessionStorage.setItem('fs_v8_logado', JSON.stringify(novaSessao));
+            localStorage.setItem('fs_v8_logado', JSON.stringify(novaSessao));
+
+            document.getElementById('nomeTopoUsuario').innerText = novaSessao.nome;
+            document.getElementById('nomeBoasVindas').innerText = novaSessao.nome;
+            renderizarTudo();
+            alert('Suas informações foram atualizadas com sucesso!');
         }
 
         function abrirFormularioMembro() {
             const user = obterUsuarioLogado();
             const perm = permissoesDoPerfil(user ? user.perfil : '');
-            if (!perm.gerenciarMembros) { alert('Apenas Master e Advogada CEO podem gerenciar ADMs.'); return; }
+            if (!perm.gerenciarMembros) return;
+
             limparFormMembro();
+            const selPerfil = document.getElementById('membroPerfil');
+            if (user.perfil === PERFIS.CEO) {
+                Array.from(selPerfil.options).forEach(opt => {
+                    opt.disabled = (opt.value === PERFIS.MASTER);
+                });
+                selPerfil.value = PERFIS.ADVOGADA;
+            } else {
+                Array.from(selPerfil.options).forEach(opt => { opt.disabled = false; });
+                selPerfil.value = PERFIS.ADVOGADA;
+            }
             document.getElementById('boxFormularioMembro').style.display = 'block';
         }
-
-        function cancelarFormMembro() { document.getElementById('boxFormularioMembro').style.display = 'none'; }
 
         function limparFormMembro() {
             document.getElementById('formMembro').reset();
             document.getElementById('editMembroId').value = '';
-            document.getElementById('membroSenha').type = 'password';
+            const inputSenha = document.getElementById('membroSenha');
+            inputSenha.type = 'password';
+        }
+
+        function cancelarFormMembro() {
+            limparFormMembro();
+            document.getElementById('boxFormularioMembro').style.display = 'none';
+        }
+
+        function alternarMascaraInputSenha() {
+            const input = document.getElementById('membroSenha');
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        function alternarMascaraSenhaTabela(idMembro) {
+            const user = obterUsuarioLogado();
+            if (!user || !permissoesDoPerfil(user.perfil).podeVerEEditarTodasSenhas) return;
+            if (senhasReveladasMaster.has(idMembro)) {
+                senhasReveladasMaster.delete(idMembro);
+            } else {
+                senhasReveladasMaster.add(idMembro);
+            }
+            renderizarTabelaMembros();
         }
 
         function editarMembro(id) {
             const user = obterUsuarioLogado();
             const perm = permissoesDoPerfil(user ? user.perfil : '');
-            const m = obterMembros().find(x => x.id === id);
-            if (!m) return;
-            if (!perm.podeEditarOuExcluirPerfisExistentes || (user.perfil === PERFIS.CEO && m.perfil === PERFIS.MASTER)) {
-                alert('Apenas o Master pode editar informações de administradores existentes.');
+            if (!perm.gerenciarMembros) return;
+
+            const alvo = obterMembros().find(m => m.id === id);
+            if (!alvo) return;
+            if (user.perfil === PERFIS.CEO && alvo.perfil === PERFIS.MASTER) {
+                alert('A Advogada CEO não pode alterar dados do perfil Master.');
                 return;
             }
-            document.getElementById('editMembroId').value = m.id;
-            document.getElementById('membroNome').value = m.nome;
-            document.getElementById('membroUsuario').value = m.usuario;
-            document.getElementById('membroSenha').value = m.senha || '';
-            document.getElementById('membroSenha').type = 'password';
-            document.getElementById('membroPerfil').value = m.perfil;
+
             document.getElementById('boxFormularioMembro').style.display = 'block';
+            document.getElementById('editMembroId').value = alvo.id;
+            document.getElementById('membroNome').value = alvo.nome;
+            document.getElementById('membroUsuario').value = alvo.usuario;
+            document.getElementById('membroSenha').value = perm.podeVerEEditarTodasSenhas ? (alvo.senha || '') : '';
+            document.getElementById('membroSenha').type = 'password';
+
+            const selPerfil = document.getElementById('membroPerfil');
+            Array.from(selPerfil.options).forEach(opt => {
+                opt.disabled = (user.perfil === PERFIS.CEO && opt.value === PERFIS.MASTER);
+            });
+            selPerfil.value = alvo.perfil;
+            voltarAoTopo();
         }
 
         function salvarMembroForm(e) {
             e.preventDefault();
             const user = obterUsuarioLogado();
             const perm = permissoesDoPerfil(user ? user.perfil : '');
-            if (!perm.gerenciarMembros) { alert('Sem permissão.'); return; }
+            if (!perm.gerenciarMembros) return;
 
             const editId = document.getElementById('editMembroId').value;
             const nome = document.getElementById('membroNome').value.trim();
             const usuario = document.getElementById('membroUsuario').value.trim().toLowerCase();
             const senha = document.getElementById('membroSenha').value.trim();
             const perfil = document.getElementById('membroPerfil').value;
-            if (!nome || !usuario || !senha) return;
+
+            if (!nome || !usuario || !senha) {
+                alert('Preencha nome, usuário e senha.');
+                return;
+            }
+            if (user.perfil === PERFIS.CEO && perfil === PERFIS.MASTER) {
+                alert('A Advogada CEO não pode criar ou alterar perfil Master.');
+                return;
+            }
 
             const membros = obterMembros();
-            if (editId) {
-                const alvo = membros.find(x => x.id === editId);
-                if (!alvo) return;
-                if (!perm.podeEditarOuExcluirPerfisExistentes || (user.perfil === PERFIS.CEO && alvo.perfil === PERFIS.MASTER)) {
-                    alert('Sem permissão para alterar este perfil.');
-                    return;
-                }
-                const atualizado = { ...alvo, nome, usuario, senha, perfil };
-                salvarMembros(membros.map(x => x.id === editId ? atualizado : x));
+            if (membros.some(m => m.id !== editId && m.usuario.toLowerCase() === usuario)) {
+                alert('Este usuário de login já está cadastrado.');
+                return;
+            }
 
-                const logado = obterUsuarioLogado();
-                if (logado && logado.id === editId) {
-                    const novaSessao = { id: atualizado.id, nome: atualizado.nome, usuario: atualizado.usuario, perfil: atualizado.perfil };
-                    sessionStorage.setItem('fs_v8_logado', JSON.stringify(novaSessao));
-                    localStorage.setItem('fs_v8_logado', JSON.stringify(novaSessao));
-                    verificarSessao();
+            if (editId) {
+                const idx = membros.findIndex(m => m.id === editId);
+                if (idx === -1) return;
+                if (user.perfil === PERFIS.CEO && membros[idx].perfil === PERFIS.MASTER) {
+                    alert('A Advogada CEO não pode alterar o perfil Master.');
                     return;
                 }
+                membros[idx] = {
+                    ...membros[idx],
+                    nome,
+                    usuario,
+                    senha,
+                    perfil
+                };
             } else {
-                if (membros.some(x => x.usuario.toLowerCase() === usuario)) {
-                    alert('Este nome de usuário já está em uso.');
-                    return;
-                }
                 membros.push({
                     id: 'u_' + Date.now(),
                     nome,
@@ -3987,92 +3575,147 @@
                     perfil,
                     status: 'Ativo',
                     dataCadastro: agoraFormatado(),
-                    ultimoAcesso: '-',
-                    protegido: false
+                    ultimoAcesso: 'Nunca acessou',
+                    protegido: (perfil === PERFIS.MASTER)
                 });
-                salvarMembros(membros);
             }
 
-            limparFormMembro();
+            salvarMembros(membros);
+            atualizarUltimoAcesso(user.id);
             cancelarFormMembro();
-            renderizarMembros();
-            renderizarQuemEstaOnline();
+            renderizarTudo();
+            alert('Administrador salvo com sucesso!');
         }
 
         function alternarBloqueioMembro(id) {
             const user = obterUsuarioLogado();
             const perm = permissoesDoPerfil(user ? user.perfil : '');
             if (!perm.gerenciarMembros) return;
+
             const membros = obterMembros();
-            const alvo = membros.find(x => x.id === id);
-            if (!alvo || alvo.protegido || (user.perfil === PERFIS.CEO && alvo.perfil === PERFIS.MASTER)) return;
-            alvo.status = alvo.status === 'Bloqueado' ? 'Ativo' : 'Bloqueado';
+            const idx = membros.findIndex(m => m.id === id);
+            if (idx === -1) return;
+            if (membros[idx].id === user.id) {
+                alert('Você não pode bloquear o seu próprio acesso.');
+                return;
+            }
+            if (user.perfil === PERFIS.CEO && membros[idx].perfil === PERFIS.MASTER) {
+                alert('A Advogada CEO não pode bloquear o perfil Master.');
+                return;
+            }
+
+            membros[idx].status = (membros[idx].status === 'Ativo') ? 'Bloqueado' : 'Ativo';
             salvarMembros(membros);
-            renderizarMembros();
-            renderizarQuemEstaOnline();
+            renderizarTudo();
         }
 
         function excluirMembro(id) {
             const user = obterUsuarioLogado();
             const perm = permissoesDoPerfil(user ? user.perfil : '');
-            const alvo = obterMembros().find(x => x.id === id);
-            if (!alvo || alvo.protegido || !perm.podeEditarOuExcluirPerfisExistentes || (user.perfil === PERFIS.CEO && alvo.perfil === PERFIS.MASTER)) return;
-            if (!confirm(`Excluir o administrador ${alvo.nome}?`)) return;
-            salvarMembros(obterMembros().filter(x => x.id !== id));
-            renderizarMembros();
-            renderizarQuemEstaOnline();
-        }
-
-        /* CONTA & PERFIL DO PRÓPRIO USUÁRIO */
-        function carregarMinhaContaPerfil() {
-            const sessao = obterUsuarioLogado();
-            if (!sessao) return;
-            const atual = obterMembros().find(m => m.id === sessao.id) || sessao;
-            document.getElementById('meuNomePerfil').value = atual.nome || '';
-            document.getElementById('meuUsuarioPerfil').value = atual.usuario || '';
-            document.getElementById('meuNivelPerfil').value = atual.perfil || '';
-            document.getElementById('minhaNovaSenhaPerfil').value = '';
-            document.getElementById('minhaNovaSenhaPerfil').type = 'password';
-            document.getElementById('meuCadastroPerfil').value = atual.dataCadastro || '-';
-            document.getElementById('meuUltimoAcessoPerfil').value = atual.ultimoAcesso || '-';
-        }
-
-        function alternarMascaraMinhaSenha() {
-            const inp = document.getElementById('minhaNovaSenhaPerfil');
-            inp.type = inp.type === 'password' ? 'text' : 'password';
-        }
-
-        function salvarMinhaContaPerfil(e) {
-            e.preventDefault();
-            const sessao = obterUsuarioLogado();
-            if (!sessao) return;
-
-            const novoNome = document.getElementById('meuNomePerfil').value.trim();
-            const novoUsuario = document.getElementById('meuUsuarioPerfil').value.trim().toLowerCase();
-            const novaSenha = document.getElementById('minhaNovaSenhaPerfil').value.trim();
-            if (!novoNome || !novoUsuario) return;
+            if (!perm.gerenciarMembros) return;
 
             const membros = obterMembros();
-            if (membros.some(m => m.id !== sessao.id && m.usuario.toLowerCase() === novoUsuario)) {
-                alert('Este nome de usuário já está sendo usado por outra conta.');
+            const alvo = membros.find(m => m.id === id);
+            if (!alvo) return;
+            if (alvo.id === user.id) {
+                alert('Você não pode excluir o seu próprio usuário.');
                 return;
             }
-
-            const idx = membros.findIndex(m => m.id === sessao.id);
-            if (idx !== -1) {
-                membros[idx].nome = novoNome;
-                membros[idx].usuario = novoUsuario;
-                if (novaSenha) membros[idx].senha = novaSenha;
-                membros[idx].ultimoAcesso = agoraFormatado();
-                salvarMembros(membros);
+            if (alvo.perfil === PERFIS.MASTER) {
+                alert('O perfil Master não pode ser excluído.');
+                return;
             }
+            if (!confirm(`Deseja excluir o administrador "${alvo.nome}"?`)) return;
 
-            const novaSessao = { ...sessao, nome: novoNome, usuario: novoUsuario };
-            sessionStorage.setItem('fs_v8_logado', JSON.stringify(novaSessao));
-            localStorage.setItem('fs_v8_logado', JSON.stringify(novaSessao));
-            document.getElementById('minhaNovaSenhaPerfil').value = '';
-            verificarSessao();
-            alert('Suas informações de conta e perfil foram atualizadas!');
+            salvarMembros(membros.filter(m => m.id !== id));
+            renderizarTudo();
+        }
+
+        function renderizarTabelaMembros() {
+            const user = obterUsuarioLogado();
+            const perm = permissoesDoPerfil(user ? user.perfil : '');
+            const tbody = document.getElementById('corpoTabelaMembros');
+            if (!tbody || !perm.verGestaoMembros) return;
+
+            const membros = obterMembros();
+            tbody.innerHTML = membros.map(m => {
+                const ehMasterAlvo = (m.perfil === PERFIS.MASTER);
+                const bloquearAcaoCeo = (user.perfil === PERFIS.CEO && ehMasterAlvo);
+                const revelada = senhasReveladasMaster.has(m.id);
+                const textoSenha = perm.podeVerEEditarTodasSenhas
+                    ? (revelada ? (m.senha || '(vazia)') : '••••••••')
+                    : '••••••••';
+                const botaoMascara = perm.podeVerEEditarTodasSenhas
+                    ? `<button type="button" class="btn-mascara-senha" onclick="alternarMascaraSenhaTabela('${m.id}')" title="Mostrar/Ocultar senha">🎭</button>`
+                    : '';
+
+                const statusCls = m.status === 'Ativo' ? 'status-ativo' : 'status-bloqueado';
+                const btnStatusLabel = m.status === 'Ativo' ? '🔒 Bloquear' : '🔓 Ativar';
+
+                return `
+                    <tr>
+                        <td><strong>${m.nome}</strong></td>
+                        <td>${m.usuario}</td>
+                        <td><span class="senha-celula-box"><span>${textoSenha}</span>${botaoMascara}</span></td>
+                        <td><span class="tag-tipo">${m.perfil}</span></td>
+                        <td>
+                            <div style="font-size:11px;">Cad.: ${m.dataCadastro || '-'}</div>
+                            <div style="font-size:11px; color:#9ca3af;">Últ.: ${m.ultimoAcesso || '-'}</div>
+                        </td>
+                        <td><span class="tag-status ${statusCls}">${m.status}</span></td>
+                        <td>
+                            <div class="acoes-item">
+                                <button type="button" class="btn-emoji" ${bloquearAcaoCeo ? 'disabled' : ''} onclick="editarMembro('${m.id}')">✏️ <span>Editar</span></button>
+                                <button type="button" class="btn-emoji" ${(bloquearAcaoCeo || m.id === user.id) ? 'disabled' : ''} onclick="alternarBloqueioMembro('${m.id}')">${btnStatusLabel}</button>
+                                <button type="button" class="btn-emoji" ${(bloquearAcaoCeo || ehMasterAlvo || m.id === user.id) ? 'disabled' : ''} onclick="excluirMembro('${m.id}')">🗑️ <span>Excluir</span></button>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function visualizarPreviaItem(tipo, id) {
+            if (tipo === 'Blog') {
+                const p = obterPostsBlog().find(x => x.id === id);
+                if (!p) return;
+                abrirModalGenerico(`📝 ${p.titulo}`, `
+                    <div class="item-topo-meta">
+                        <span class="tag-tipo">${p.area || 'Geral'}</span>
+                        <span class="tag-status ${classeStatusPost(p.status)}">${p.status}</span>
+                        <span>📅 ${p.data}</span>
+                    </div>
+                    <p style="font-size:12px; color:#cbd5e1; margin-bottom:10px;"><strong>Resumo:</strong> ${p.resumo || ''}</p>
+                    ${p.imagem ? `<img src="${p.imagem}" alt="${p.titulo}" class="previa-img">` : ''}
+                    <div class="previa-texto">${p.conteudoHtml || ''}</div>
+                `);
+            } else if (tipo === 'Instagram') {
+                const c = obterCardsInsta().find(x => x.id === id);
+                if (!c) return;
+                const linkSeguro = normalizarUrlPublicacao(c.linkPublicacao);
+                const rotulo = obterRotuloCardInstagram(c);
+                abrirModalGenerico(`📸 Card do Instagram`, `
+                    <div class="item-topo-meta">
+                        <span class="tag-status ${classeStatusPost(c.status)}">${c.status}</span>
+                        <span>🕒 ${c.atualizadoEm || c.data}</span>
+                    </div>
+                    ${linkSeguro ? `<p><a href="${linkSeguro}" target="_blank" rel="noopener noreferrer" class="link-publicacao-card">🔗 ${rotulo}</a></p>` : ''}
+                    ${renderizarImagemCardInstagram(c, linkSeguro)}
+                `);
+            } else if (tipo === 'Aviso') {
+                const a = obterAvisos().find(x => x.id === id);
+                if (!a) return;
+                abrirModalGenerico(`📢 ${a.titulo}`, `
+                    <div class="item-topo-meta">
+                        ${renderizarMidiaAviso(a)}
+                        <span class="tag-tipo">${a.tipoAviso || 'Informativo'}</span>
+                        <span class="tag-tipo">${a.area || 'Geral'}</span>
+                        <span class="tag-status ${classeStatusPost(a.status)}">${a.status}</span>
+                        <span>🖥️ ${a.exibicao || 'Topo do site'}</span>
+                    </div>
+                    <div class="previa-texto" style="white-space:pre-line;">${a.textoCompleto || ''}</div>
+                `);
+            }
         }
 
         function abrirModalGenerico(titulo, htmlCorpo) {
@@ -4080,25 +3723,33 @@
             document.getElementById('modalGenericoCorpo').innerHTML = htmlCorpo;
             document.getElementById('modalGenerico').classList.add('aberto');
         }
-        function fecharModalGenerico() { document.getElementById('modalGenerico').classList.remove('aberto'); }
-        function fecharModalBackdrop(e) { if (e.target.id === 'modalGenerico') fecharModalGenerico(); }
+
+        function fecharModalGenerico() {
+            document.getElementById('modalGenerico').classList.remove('aberto');
+        }
+
+        function fecharModalBackdrop(e) {
+            if (e.target && e.target.id === 'modalGenerico') {
+                fecharModalGenerico();
+            }
+        }
 
         function renderizarTudo() {
             renderizarQuemEstaOnline();
             renderizarLembretes();
             renderizarAgendaSemanaAtual();
             renderizarTabelaHistoricoGeral();
-            renderizarBlog();
-            renderizarInstagram();
+            renderizarAbaBlog();
+            renderizarAbaInstagram();
             renderizarAbaAvisos();
-            carregarMinhaContaPerfil();
-            renderizarMembros();
+            renderizarContaPerfil();
+            renderizarTabelaMembros();
         }
 
-        window.addEventListener('scroll', atualizarVisibilidadeVoltarTopo, { passive: true });
-        document.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('scroll', atualizarVisibilidadeVoltarTopo);
+        window.addEventListener('DOMContentLoaded', function() {
+            inicializarColagemEditorWord();
             verificarSessao();
-            configurarEventosEditorWord();
         });
     </script>
 </body>
